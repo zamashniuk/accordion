@@ -1,0 +1,66 @@
+{
+ "sampleRate": 48000,
+ "tuning": "A=440",
+ "notes": {
+  "36": {
+   "file": "bas_n036.mp3",
+   "loop": false,
+   "dur": 5.305229
+  },
+  "37": {
+   "file": "bas_n037.mp3",
+   "loop": false,
+   "dur": 5.218438
+  },
+  "38": {
+   "file": "bas_n038.mp3",
+   "loop": false,
+   "dur": 5.713208
+  },
+  "39": {
+   "file": "bas_n039.mp3",
+   "loop": false,
+   "dur": 5.8365
+  },
+  "40": {
+   "file": "bas_n040.mp3",
+   "loop": false,
+   "dur": 6.096063
+  },
+  "41": {
+   "file": "bas_n041.mp3",
+   "loop": false,
+   "dur": 5.546812
+  },
+  "42": {
+   "file": "bas_n042.mp3",
+   "loop": false,
+   "dur": 5.233792
+  },
+  "43": {
+   "file": "bas_n043.mp3",
+   "loop": false,
+   "dur": 5.153583
+  },
+  "44": {
+   "file": "bas_n044.mp3",
+   "loop": false,
+   "dur": 4.756417
+  },
+  "45": {
+   "file": "bas_n045.mp3",
+   "loop": false,
+   "dur": 5.296583
+  },
+  "46": {
+   "file": "bas_n046.mp3",
+   "loop": false,
+   "dur": 5.017208
+  },
+  "47": {
+   "file": "bas_n047.mp3",
+   "loop": false,
+   "dur": 5.204438
+  }
+ }
+}

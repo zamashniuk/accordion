@@ -1,0 +1,259 @@
+{
+ "sampleRate": 48000,
+ "tuning": "A=440",
+ "notes": {
+  "53": {
+   "file": "n053.mp3",
+   "loopStart": 0.975,
+   "loopEnd": 2.177646,
+   "dur": 2.177646,
+   "syntheticFrom": 55
+  },
+  "54": {
+   "file": "n054.mp3",
+   "loopStart": 0.925,
+   "loopEnd": 2.125021,
+   "dur": 2.125021,
+   "syntheticFrom": 55
+  },
+  "55": {
+   "file": "n055.mp3",
+   "loopStart": 0.775,
+   "loopEnd": 1.974,
+   "dur": 1.974
+  },
+  "56": {
+   "file": "n056.mp3",
+   "loopStart": 0.95,
+   "loopEnd": 2.149125,
+   "dur": 2.149125
+  },
+  "57": {
+   "file": "n057.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.2,
+   "dur": 2.2
+  },
+  "58": {
+   "file": "n058.mp3",
+   "loopStart": 0.95,
+   "loopEnd": 2.151292,
+   "dur": 2.151292
+  },
+  "59": {
+   "file": "n059.mp3",
+   "loopStart": 0.5,
+   "loopEnd": 1.698667,
+   "dur": 1.698667
+  },
+  "60": {
+   "file": "n060.mp3",
+   "loopStart": 0.75,
+   "loopEnd": 1.950187,
+   "dur": 1.950187
+  },
+  "61": {
+   "file": "n061.mp3",
+   "loopStart": 0.85,
+   "loopEnd": 2.051375,
+   "dur": 2.051375
+  },
+  "62": {
+   "file": "n062.mp3",
+   "loopStart": 0.95,
+   "loopEnd": 2.148646,
+   "dur": 2.148646
+  },
+  "63": {
+   "file": "n063.mp3",
+   "loopStart": 0.65,
+   "loopEnd": 1.848875,
+   "dur": 1.848875
+  },
+  "64": {
+   "file": "n064.mp3",
+   "loopStart": 0.675,
+   "loopEnd": 1.876354,
+   "dur": 1.876354
+  },
+  "65": {
+   "file": "n065.mp3",
+   "loopStart": 0.925,
+   "loopEnd": 2.124792,
+   "dur": 2.124792
+  },
+  "66": {
+   "file": "n066.mp3",
+   "loopStart": 0.9,
+   "loopEnd": 2.100021,
+   "dur": 2.100021
+  },
+  "67": {
+   "file": "n067.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199,
+   "dur": 2.199
+  },
+  "68": {
+   "file": "n068.mp3",
+   "loopStart": 0.525,
+   "loopEnd": 1.724125,
+   "dur": 1.724125
+  },
+  "69": {
+   "file": "n069.mp3",
+   "loopStart": 0.5,
+   "loopEnd": 1.7,
+   "dur": 1.7
+  },
+  "70": {
+   "file": "n070.mp3",
+   "loopStart": 0.875,
+   "loopEnd": 2.074146,
+   "dur": 2.074146
+  },
+  "71": {
+   "file": "n071.mp3",
+   "loopStart": 0.55,
+   "loopEnd": 1.750687,
+   "dur": 1.750687
+  },
+  "72": {
+   "file": "n072.mp3",
+   "loopStart": 0.575,
+   "loopEnd": 1.775187,
+   "dur": 1.775187
+  },
+  "73": {
+   "file": "n073.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199562,
+   "dur": 2.199562
+  },
+  "74": {
+   "file": "n074.mp3",
+   "loopStart": 0.6,
+   "loopEnd": 1.800354,
+   "dur": 1.800354
+  },
+  "75": {
+   "file": "n075.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200479,
+   "dur": 2.200479
+  },
+  "76": {
+   "file": "n076.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199833,
+   "dur": 2.199833
+  },
+  "77": {
+   "file": "n077.mp3",
+   "loopStart": 0.5,
+   "loopEnd": 1.699792,
+   "dur": 1.699792
+  },
+  "78": {
+   "file": "n078.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200021,
+   "dur": 2.200021
+  },
+  "79": {
+   "file": "n079.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200271,
+   "dur": 2.200271
+  },
+  "80": {
+   "file": "n080.mp3",
+   "loopStart": 0.525,
+   "loopEnd": 1.725333,
+   "dur": 1.725333
+  },
+  "81": {
+   "file": "n081.mp3",
+   "loopStart": 0.95,
+   "loopEnd": 2.15,
+   "dur": 2.15
+  },
+  "82": {
+   "file": "n082.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200229,
+   "dur": 2.200229
+  },
+  "83": {
+   "file": "n083.mp3",
+   "loopStart": 0.5,
+   "loopEnd": 1.699667,
+   "dur": 1.699667
+  },
+  "84": {
+   "file": "n084.mp3",
+   "loopStart": 0.6,
+   "loopEnd": 1.800188,
+   "dur": 1.800188
+  },
+  "85": {
+   "file": "n085.mp3",
+   "loopStart": 0.7,
+   "loopEnd": 1.899563,
+   "dur": 1.899563
+  },
+  "86": {
+   "file": "n086.mp3",
+   "loopStart": 0.55,
+   "loopEnd": 1.750354,
+   "dur": 1.750354
+  },
+  "87": {
+   "file": "n087.mp3",
+   "loopStart": 0.875,
+   "loopEnd": 2.074667,
+   "dur": 2.074667
+  },
+  "88": {
+   "file": "n088.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199833,
+   "dur": 2.199833
+  },
+  "89": {
+   "file": "n089.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199792,
+   "dur": 2.199792,
+   "syntheticFrom": 88
+  },
+  "90": {
+   "file": "n090.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200021,
+   "dur": 2.200021,
+   "syntheticFrom": 88
+  },
+  "91": {
+   "file": "n091.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.200271,
+   "dur": 2.200271,
+   "syntheticFrom": 88
+  },
+  "92": {
+   "file": "n092.mp3",
+   "loopStart": 1.0,
+   "loopEnd": 2.199729,
+   "dur": 2.199729,
+   "syntheticFrom": 88
+  },
+  "93": {
+   "file": "n093.mp3",
+   "loopStart": 0.9,
+   "loopEnd": 2.1,
+   "dur": 2.1,
+   "syntheticFrom": 88
+  }
+ }
+}
