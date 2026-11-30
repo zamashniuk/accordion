@@ -1,0 +1,187 @@
+{
+ "sampleRate": 44100,
+ "tuning": "A=440",
+ "keys": "100+pc major, 200+pc minor, 300+pc seventh",
+ "notes": {
+  "100": {
+   "file": "akord_maj_00.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "105": {
+   "file": "akord_maj_05.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "110": {
+   "file": "akord_maj_10.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "103": {
+   "file": "akord_maj_03.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "108": {
+   "file": "akord_maj_08.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "101": {
+   "file": "akord_maj_01.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "106": {
+   "file": "akord_maj_06.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "111": {
+   "file": "akord_maj_11.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "104": {
+   "file": "akord_maj_04.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "109": {
+   "file": "akord_maj_09.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "102": {
+   "file": "akord_maj_02.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "107": {
+   "file": "akord_maj_07.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "200": {
+   "file": "akord_min_00.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "205": {
+   "file": "akord_min_05.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "210": {
+   "file": "akord_min_10.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "203": {
+   "file": "akord_min_03.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "208": {
+   "file": "akord_min_08.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "201": {
+   "file": "akord_min_01.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "206": {
+   "file": "akord_min_06.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "211": {
+   "file": "akord_min_11.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "204": {
+   "file": "akord_min_04.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "209": {
+   "file": "akord_min_09.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "202": {
+   "file": "akord_min_02.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "207": {
+   "file": "akord_min_07.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "300": {
+   "file": "akord_7_00.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "305": {
+   "file": "akord_7_05.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "310": {
+   "file": "akord_7_10.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "303": {
+   "file": "akord_7_03.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "308": {
+   "file": "akord_7_08.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "301": {
+   "file": "akord_7_01.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "306": {
+   "file": "akord_7_06.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "311": {
+   "file": "akord_7_11.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "304": {
+   "file": "akord_7_04.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "309": {
+   "file": "akord_7_09.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "302": {
+   "file": "akord_7_02.mp3",
+   "loop": false,
+   "dur": 5.0
+  },
+  "307": {
+   "file": "akord_7_07.mp3",
+   "loop": false,
+   "dur": 5.0
+  }
+ }
+}

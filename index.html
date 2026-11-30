@@ -155,7 +155,7 @@ body[data-theme=b] footer{padding-bottom:84px}
 .melbar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13px;margin-bottom:4px}
 .melbar label{display:flex;gap:8px;align-items:center;font-weight:600}
 .melbar b{display:inline-block;min-width:52px;font-variant-numeric:tabular-nums}
-.melstaff svg{width:100%;max-width:820px;display:block;margin:0 auto}
+.melstaff svg{overflow:visible;width:100%;max-width:820px;display:block;margin:0 auto}
 .mellegend{flex-direction:row!important;flex-wrap:wrap;gap:4px 18px!important}
 .melsvg line.sl{stroke:var(--ink);stroke-width:1.2}
 .melsvg .bar{stroke:var(--ink);stroke-width:1.4}
@@ -167,6 +167,9 @@ body[data-theme=b] footer{padding-bottom:84px}
 .melsvg .sm{stroke:var(--c);stroke-width:1.7;fill:none}
 .melsvg .dt{fill:var(--c)}.melsvg .ac{fill:var(--c);font:700 19px system-ui,sans-serif}
 .melsvg .bm{stroke:var(--ink);stroke-width:4.2}
+.melsvg .ks{fill:var(--ink);font:700 19px system-ui,sans-serif;text-anchor:middle}
+.melsvg .tie{stroke:var(--ink);stroke-width:1.6;fill:none}
+.melsvg .rest{fill:var(--ink)}.melsvg .rest .rs{fill:none;stroke:var(--ink);stroke-width:1.6}
 .melsvg .ledg{stroke:var(--ink);stroke-width:1.3}
 .melsvg .dv{font:600 10px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
 .melsvg .dv.off{fill:var(--red);font-weight:800}
@@ -176,10 +179,23 @@ body[data-theme=b] footer{padding-bottom:84px}
 .beatrow{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
 .beatrow i{width:18px;height:18px;border-radius:50%;background:var(--track);display:inline-block}
 .beatrow i.on{background:var(--blue)}
+.kbctl{display:none}
+@media (min-width:881px) and (min-height:521px){
+body.melmode{--rest:max(260px,calc(100dvh - var(--navh,47px) - var(--strip,200px) + var(--melbar,0px) - 34px))}
+body.melmode #melCard{position:sticky;top:calc(var(--navh,47px) - var(--melbar,0px));z-index:4;margin-bottom:14px}
+body.melmode #melStaff{overflow:hidden auto;max-height:max(150px,calc(100dvh - var(--navh,47px) - 375px))}
+body.melmode #tab-tr .kbctl{display:flex;align-items:center;gap:8px;height:40px;margin-bottom:6px;font-size:14px;color:var(--muted)}
+body.melmode #tab-tr .kbctl .btn{padding:6px 14px;font-size:14px;line-height:1.3}
+body.melmode #tab-tr .kbctl .sq{width:40px;padding:4px 0;font-size:20px;line-height:1.2}
+body.melmode #tab-tr .kbwrap{height:calc(var(--rest) - 46px);max-height:none;box-sizing:border-box}
+body.melmode #tab-tr .side .card{top:calc(var(--navh,47px) + var(--strip,200px) - var(--melbar,0px) + 14px);max-height:var(--rest);overflow:auto;box-sizing:border-box}
+body.melmode #tab-tr .qbox{min-height:0}
+}
 /* melody on a phone: the notes stay pinned under the tabs, the keyboard fills the rest of the screen */
 #trSetBtn{display:none}
 .melctl .row{align-items:center;flex-wrap:nowrap}
 .melctl #melMsg{flex:1;min-width:0;line-height:1.25}
+@media(max-width:560px){.melctl .row:has(#melKb){flex-wrap:wrap}.melctl .row:has(#melKb) #melMsg{flex:1 1 100%}}
 .melctl .beatrow{margin:0;gap:6px}.melctl .beatrow i{width:11px;height:11px}
 .melctl #melRes{margin-top:4px;line-height:1.35}
 @media (max-width:880px), (orientation:landscape) and (max-height:520px){
@@ -194,13 +210,46 @@ body.melmode #tab-tr .side .card{position:static}
 body.melmode #tab-tr .qbox{display:none}
 body.melmode #tab-tr .kbwrap{max-height:calc(100dvh - var(--strip,200px) - var(--navh,47px) - 14px);min-height:170px}
 body.melmode.kbhide #trKb{display:none}
+body.melmode #melStaff{overflow:hidden auto;max-height:max(150px,calc(100dvh - var(--navh,47px) - 320px))}
+body.melmode.kbhide #melStaff{max-height:max(150px,calc(100dvh - var(--navh,47px) - 130px))}
 }
 @media (orientation:landscape) and (max-height:520px){
 body.melmode #tab-tr.on{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0 10px;align-items:start}
 body.melmode #tab-tr>#trSetBtn,body.melmode #tab-tr>.toolbar{grid-column:1/-1}
 body.melmode #tab-tr .kbwrap{max-height:calc(100dvh - var(--navh,47px) - 12px)}
 body.melmode.kbhide #tab-tr.on{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
+body.melmode #melStaff,body.melmode.kbhide #melStaff{max-height:max(130px,calc(100dvh - var(--navh,47px) - 120px))}
 }.beatrow i.acc.on{background:var(--gold)}.beatrow.ci i.on{background:var(--muted)}
+/* bass and chord: the notes are in the melody card; on a computer the tall left keyboard stands beside them */
+.basvg .ts{font:700 27px "Times New Roman",Times,serif}
+.basvg .cl{font:400 18px "Times New Roman",Times,serif;fill:var(--ink);text-anchor:middle}
+.basvg .bn{font:600 10px system-ui,sans-serif;fill:var(--muted)}
+.basvg .ac{text-anchor:middle}
+body.bamode #melCard .melbar,body.bamode #tab-tr .qbox{display:none}
+body.bamode #micBox .meter{display:none}
+.batag{flex:none;border-radius:999px;padding:2px 10px;background:#8B1A2B;color:#fff;font-size:13px;font-weight:700}
+.bactl .row{flex-wrap:wrap}
+#baMsg{flex:1 1 170px;min-width:0;min-height:2.5em;line-height:1.25;display:flex;align-items:center}
+#baMsg.bad{color:var(--red);font-weight:600}#baMsg.ok{color:var(--green);font-weight:600}
+@media (min-width:881px) and (min-height:521px){
+body.bamode #tab-tr.on{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:0 18px;align-items:start}
+body.bamode #tab-tr>*{grid-column:1/-1;min-width:0}
+body.bamode #tab-tr>.pagehead{grid-row:1}body.bamode #tab-tr>.instsw{grid-row:2}body.bamode #tab-tr>.toolbar{grid-row:3}
+body.bamode #tab-tr>.split{display:contents}
+body.bamode #trKb{grid-column:1;grid-row:4/span 2;min-width:0;position:sticky;top:calc(var(--navh,47px) + 14px)}
+body.melmode.bamode #tab-tr>#melCard{grid-column:2;grid-row:4;position:static}
+body.bamode #tab-tr .split>.side{grid-column:2;grid-row:5;min-width:0}
+body.melmode.bamode #tab-tr .kbwrap{height:calc(100dvh - var(--navh,47px) - 74px)}
+body.melmode.bamode #tab-tr .side .card{position:static;max-height:none}
+body.melmode.bamode #melStaff{max-height:max(280px,calc(100dvh - var(--navh,47px) - 190px))}
+}
+@media (max-width:880px), (orientation:landscape) and (max-height:520px){
+body.melmode.bamode #melStaff{max-height:min(var(--ba2,240px),36dvh)}
+body.melmode.bamode #tab-tr .split{grid-template-columns:minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:520px){
+body.melmode.bamode #melStaff{max-height:min(var(--ba2,240px),calc(100dvh - var(--navh,47px) - 100px))}
+}
 
 /* ===== Redesign (22.11.2026): calm warm neutrals, one bright orange "spotlight" element per page ===== */
 body{background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -306,6 +355,7 @@ nav button{font-family:var(--fb);font-weight:700}
 #tab-rh .desc summary,#tab-lh .desc summary{color:var(--cream)}
 #tab-rh .bignote,#tab-lh .bignote{font-size:40px;font-weight:600;letter-spacing:-.03em;margin:2px 0 4px;display:inline-block}
 #tab-rh .bignote.pop,#tab-lh .bignote.pop{animation:pop .35s ease}
+#lhKind.chord{font:700 32px/1.1 var(--fh)}   /* chord signs M, m, 7 */
 #rhStaff:not(:empty){background:var(--cream);border-radius:16px;padding:6px 8px;margin-top:10px;color:var(--ink)}
 #tab-rh .legend,#tab-lh .legend{color:var(--cream)}
 /* trainer feedback */
@@ -321,6 +371,7 @@ nav button{font-family:var(--fb);font-weight:700}
 @media(max-width:560px){
   .pagehead{display:none}
   #tab-rh .bignote,#tab-lh .bignote{font-size:26px}
+  #lhKind.chord{font-size:24px}
   #rhStaff:not(:empty){margin-top:0;padding:2px 4px}
 }
 @media(prefers-reduced-motion:reduce){.ticker .tk,.scrollhint i{animation:none}.rv{opacity:1;transform:none}.tilt{transition:none}}
@@ -392,6 +443,7 @@ nav button{font-family:var(--fb);font-weight:700}
 .feats li{padding:8px 0;font-size:14px}
 @media(max-width:560px){.shead .kick,.shead p{display:none}.shead{margin:0 0 14px}.metro{width:70px;margin-top:-4px}.path>p{line-height:1.45}}
 @media(max-width:560px){.disp{font-size:24px}.kbpick{--as:.24}.path .acts .btn{padding:11px 18px}}
+@media(max-width:374px){.path .ttl{gap:10px}.path h3{font-size:min(27px,7vw)}.metro{width:56px}}
 
 /* ===== Start page v4 (22.11.2026): hero as in v2 with the project's 3D keyboards, two big paths below ===== */
 .hhero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px;align-items:stretch;margin:0 0 34px}
@@ -471,7 +523,19 @@ nav button{font-family:var(--fb);font-weight:700}
 .way:hover .arr{transform:translateX(3px)}
 .path.train .acts{display:none}
 /* arrival on the trainer: point at the options */
-.toolbar.callout{animation:callout 1.9s ease}
+.instsw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:2px 0 16px}
+.isw{display:inline-flex;align-items:center;gap:13px;max-width:100%;border:2px solid var(--acc);border-radius:999px;padding:10px 24px 10px 12px;background:var(--card);color:var(--ink);font:700 17px/1.25 var(--fb);text-align:left;cursor:pointer;box-shadow:0 0 0 5px rgba(255,106,26,.28),0 12px 24px -14px rgba(139,26,43,.9);transition:transform .12s,background .2s,color .2s}
+.isw:hover{transform:translateY(-1px)}.isw:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.isw:disabled{opacity:.5;cursor:default;transform:none}
+.iswk{flex:none;position:relative;width:54px;height:32px;border-radius:99px;background:#A99F92;transition:background .2s}
+.iswk::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .2s}
+.isw.on{background:var(--card);color:var(--ink);border-color:var(--green);box-shadow:0 0 0 5px rgba(46,154,91,.16)}
+.isw.on .iswk{background:var(--green)}.isw.on .iswk::after{transform:translateX(22px)}
+.isws{flex:1 1 260px;color:var(--muted);line-height:1.4}
+@media(max-width:560px){.isw{font-size:15px;padding-right:18px}.isws{flex-basis:100%}}
+@media (orientation:landscape) and (max-height:520px){body.melmode #tab-tr>.instsw{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.isw,.iswk,.iswk::after{transition:none}}
+.isw.callout{animation:callout 1.9s ease}
 @keyframes callout{0%,100%{box-shadow:none}20%,60%{box-shadow:0 0 0 3px var(--acc),0 0 0 9px var(--accsoft)}40%,80%{box-shadow:0 0 0 2px var(--acc)}}
 @media(max-width:960px){.hspot{min-height:300px}.h3d .k3>div,.h3d .kb3d>div,.h3d .kp3d>div{height:230px}}
 @media(max-width:560px){
@@ -628,6 +692,7 @@ nav button{font-family:var(--fb);font-weight:700}
 <!-- RIGHT HAND -->
 <section class="tab" id="tab-rh">
   <div class="pagehead"><span class="k" data-i18n="nav_learn"></span><h2 data-i18n="t_rh"></h2></div>
+  <div class="instsw"><button type="button" class="isw" data-isw="rh"><span class="iswk" aria-hidden="true"></span><span class="iswt"></span></button><span class="isws small" role="status"></span></div>
   <div class="toolbar">
     <label><span data-i18n="r_inst"></span><select id="selInst"></select></label>
     <label id="lblView"><span data-i18n="r_view"></span><select id="selView"></select></label>
@@ -662,6 +727,7 @@ nav button{font-family:var(--fb);font-weight:700}
 <!-- LEFT HAND -->
 <section class="tab" id="tab-lh">
   <div class="pagehead"><span class="k" data-i18n="nav_learn"></span><h2 data-i18n="t_lh"></h2></div>
+  <div class="instsw"><button type="button" class="isw" data-isw="lh"><span class="iswk" aria-hidden="true"></span><span class="iswt"></span></button><span class="isws small" role="status"></span></div>
   <div class="toolbar">
     <label><span data-i18n="r_lab"></span><select id="selLabL"></select></label>
     <label><span data-i18n="r_zoom"></span><input type="range" id="rngZoomL" min="0.2" max="2.2" step="0.05"></label>
@@ -675,8 +741,6 @@ nav button{font-family:var(--fb);font-weight:700}
     <div class="side"><div class="card">
       <div class="muted small" id="lhKind"></div>
       <div class="bignote" id="lhName"></div>
-      <div id="lhNotes" class="small"></div>
-      <div id="lhRow" class="small muted" style="margin-top:6px"></div>
       <details class="desc"><summary data-i18n="desc"></summary>
         <div class="legend small" id="lhLegend"></div>
       </details>
@@ -687,26 +751,30 @@ nav button{font-family:var(--fb);font-weight:700}
 <!-- TRAINER -->
 <section class="tab" id="tab-tr">
   <div class="pagehead"><span class="k" data-i18n="ph_tr"></span><h2 data-i18n="t_tr"></h2></div>
+  <div class="instsw"><button type="button" class="isw" data-isw="tr"><span class="iswk" aria-hidden="true"></span><span class="iswt"></span></button><span class="isws small" role="status"></span></div>
   <button class="btn alt" id="trSetBtn" data-i18n="tr_set"></button>
   <div class="toolbar">
     <label><span data-i18n="tr_hand"></span><select id="trHand"></select></label>
     <label id="trViewL"><span data-i18n="r_view"></span><select id="trView"></select></label>
     <label id="trTaskL"><span data-i18n="tr_task"></span><select id="trTask"></select></label>
     <label id="trEarL" class="earsel"><span data-i18n="ear_feed"></span><select id="trEar"></select></label>
-    <label><span data-i18n="tr_in"></span><select id="trIn"></select></label>
-    <label><span data-i18n="tr_level"></span><select id="trLevel"></select></label>
+    <label id="baExL"><span data-i18n="ba_ex"></span><select id="baEx"></select></label>
+    <label id="baLabL"><span data-i18n="ba_lab"></span><select id="baLab"></select></label>
+    <label id="trLevelL"><span data-i18n="tr_level"></span><select id="trLevel"></select></label>
     <label id="trLenL"><span data-i18n="tr_len"></span><select id="trLen"></select></label>
     <label id="trAutoL"><input type="checkbox" id="trAuto"><span data-i18n="tr_auto"></span></label>
     <label id="trRefL"><input type="checkbox" id="trRef"><span data-i18n="ear_ref"></span></label>
   </div>
   <div class="card melcard" id="melCard" hidden>
     <div class="melbar">
+      <label id="melTuneL"><span data-i18n="mel_tune"></span><select id="melTune" style="max-width:min(340px,62vw)"></select></label>
       <label id="melModeL"><span data-i18n="mel_mode"></span><select id="melMode"></select></label>
       <label id="earChkL"><span data-i18n="ear_chk"></span><select id="earChk"></select></label>
       <label id="earRhyL"><input type="checkbox" id="earRhy"><span data-i18n="ear_rhy"></span></label>
       <label id="melErrL"><span data-i18n="mel_err"></span><select id="melErr"></select></label>
       <label><span data-i18n="mel_tempo"></span><input type="range" id="melBpm" min="40" max="120" step="2"><b id="melBpmV"></b></label>
       <label id="melClickL"><input type="checkbox" id="melClick"><span data-i18n="mel_click"></span></label>
+      <label id="melVolL"><span data-i18n="mel_vol"></span><input type="range" id="melVol" min="0.1" max="2" step="0.1"><b id="melVolV"></b></label>
       <label id="melLagL"><span data-i18n="mel_lag"></span><input type="range" id="melLag" min="-100" max="150" step="5"><b id="melLagV"></b></label>
     </div>
     <div class="small muted" id="melMic" hidden data-i18n="mel_mic"></div>
@@ -732,7 +800,6 @@ nav button{font-family:var(--fb);font-weight:700}
         <div class="row" style="margin-top:8px"><button class="btn alt" id="trListen" data-i18n="tr_listen"></button><button class="btn alt" id="trLab" data-i18n="tr_labb"></button><button class="btn alt" id="trHint" data-i18n="tr_hintb"></button><button class="btn alt" id="trRestart" data-i18n="tr_again"></button></div>
         <div class="small muted" id="trHL" style="margin-top:6px"></div>
         <div class="score"><span><span data-i18n="tr_ok"></span>: <b id="trOk">0</b></span><span><span data-i18n="tr_streak"></span>: <b id="trStreak">0</b></span><span><span data-i18n="tr_best"></span>: <b id="trBest"></b></span></div>
-        <div class="small muted" id="trMicNote"></div>
       </div>
       <div id="trSum" class="summary" hidden></div>
     </div></div>
@@ -765,11 +832,10 @@ lg_c:'ДО першої октави',lg_dup:'та сама нота в дода
 rule_b:'Нота ДО знаходиться на першому ряду. Октавні звуки розташовані на 4 кнопки вище або нижче в тому самому ряду. Косий ряд 1 → 2 → 3 дає хроматичну гаму. Низькі звуки вгорі.',rule_up:' Низькі звуки вгорі.',
 rule_5:' Ряди 4 і 5 додаткові: ряд 4 повторює ряд 3, ряд 5 повторює ряд 2.',
 rule_p3:'Клавішна клавіатура, вигляд очима виконавця.',rule_p:'Клавішна клавіатура, схема.',desc:'Опис',lg_marks:'Орієнтири: ямка на клавіші {c}, насічка на клавіші {e}',
-l_hint:'Натисніть кнопку: побачите склад акорду і косий ряд (одна тональність).',l_marks:'Орієнтири',lg_dim:'ямка на ДО',lg_hat:'насічка («решітка») на МІ',
+l_hint:'Натисніть кнопку: побачите її назву і косий ряд (одна тональність).',l_marks:'Орієнтири',lg_dim:'ямка на ДО',lg_hat:'насічка («решітка») на МІ',
 l_bass:'БАСИ',l_chords:'АКОРДИ',l_D:'Додатковий бас (велика терція над основним)',l_O:'Основний бас',l_M:'мажор',l_m:'мінор',l_7:'септакорд',
-l_notes:'Звуки',l_row:'Косий ряд тональності',l_7n:'(без квінти)',
 lg_bass:'Баси: основний ряд (підсвічений), додатковий ряд',lg_ch:'Акорди: «M» мажор, «m» мінор, «7» септакорд',
-tr_hand:'Клавіатура',tr_in:'Відповідь',tr_in_s:'на екрані',tr_in_m:'на інструменті (мікрофон)',tr_in_na:'на інструменті (тут недоступно)',tr_play:'Зіграйте на інструменті',tr_wrongm:'Ви зіграли: {x}. Спробуйте ще.',mic_on:'Увімкнути мікрофон',mic_off:'Вимкнути мікрофон',mic_oct:'Не враховувати октаву',mic_heard:'Чую:',mic_wait:'Зіграйте ноту й потримайте її близько секунди.',mic_err:'Немає доступу до мікрофона. Дозвольте його в налаштуваннях браузера.',mic_na:'Перевірка на слух у цьому вікні недоступна: вона працює у файлі застосунку, відкритому в браузері окремо.',mic_lh:'Для лівої клавіатури на слух перевіряються лише баси.',tr_r:'Права',tr_l:'Ліва',tr_task:'Завдання',tr_ts:'Нота на нотному стані',tr_tn:'Назва ноти',tr_level:'Рівень',tr_auto:'Програвати завдання',
+tr_hand:'Клавіатура',tr_play:'Зіграйте на інструменті',tr_wrongm:'Ви зіграли: {x}. Спробуйте ще.',sw_own:'Грати на власному інструменті',sw_scr:'Грати на інтерактивному інструменті на екрані',sw_off:'Зараз ви граєте на екрані. Перемкніть, і програма слухатиме ваш інструмент через мікрофон.',sw_on:'Мікрофон слухає ваш інструмент.',sw_need:'Обрано власний інструмент, але мікрофон вимкнено. Натисніть «Увімкнути мікрофон» нижче.',sw_rh:'Мікрофон слухає. Зіграйте ноту й трохи потримайте: кнопка з цим звуком засвітиться. Якщо таких кнопок кілька, засвітяться всі.',sw_p:'Мікрофон слухає. Зіграйте ноту й трохи потримайте: клавіша засвітиться.',sw_lh:'Мікрофон слухає. Зіграйте бас і трохи потримайте: засвітяться кнопки з цим басом. Акорди тут мікрофон не розпізнає.',mic_on:'Увімкнути мікрофон',mic_off:'Вимкнути мікрофон',mic_oct:'Не враховувати октаву',mic_heard:'Чую:',mic_wait:'Зіграйте ноту й потримайте її близько секунди.',mic_err:'Немає доступу до мікрофона. Дозвольте його в налаштуваннях браузера.',mic_na:'Перевірка на слух у цьому вікні недоступна: вона працює у файлі застосунку, відкритому в браузері окремо.',mic_lh:'Для лівої клавіатури на слух перевіряються лише баси.',tr_r:'Права',tr_l:'Ліва',tr_task:'Завдання',tr_ts:'Нота на нотному стані',tr_tn:'Назва ноти',tr_level:'Рівень',tr_auto:'Програвати завдання',
 tr_listen:'🔊 Прослухати',tr_hintb:'Показати кнопку',tr_labb:'Підказка',a_3:'3 ряди',a_5:'5 рядів',a_p:'клавішна',a_l:'баси й акорди',tr_again:'Новий раунд',tr_ok:'З першої спроби',tr_streak:'Серія',tr_best:'Рекорд',
 tr_q:'Завдання {n} з {len}',tr_find:'Знайдіть кнопку',tr_right:'Правильно!',tr_wrong:'Ви натиснули: {x}. Спробуйте ще.',
 tr_done:'Раунд завершено',tr_res:'З першої спроби: {a} з {len}',tr_time:'Час: {s} с',tr_weak:'Варто повторити:',tr_none:'Помилок немає.',
@@ -778,15 +844,15 @@ lvR:['Білі клавіші, перша октава','Усі клавіші, 
 lvL:['Бас','Бас: основний ряд і додатковий ряд','Мажор і мінор: прості тональності','Мажор, мінор, септакорд: усі'],
 tq_O:'{r}, основний ряд',tq_D:'{r}, додатковий ряд',tr_hl:'Підказок залишилось: {n} з 3',tq_M:'{r} мажор (M)',tq_m:'{r} мінор (m)',tq_7:'{r} септакорд (7)',
 tr_len:'Завдань у раунді',len_auto:'за рівнем',ms:'мс',tr_tm:'Мелодія',tr_hintm:'Показати кнопки',
-lvM:['Чверті, поступовий рух (2 такти)','Чверті й половинні, терції (2 такти)','Додаємо восьмі (2 такти)','Відомі мелодії, 2 такти','Відомі мелодії, 4 такти'],
-mel_frag:'Фрагмент {n} з {len}',mel_mode:'Темп',tr_set:'⚙ Налаштування',mel_micmsg_f:'Мікрофон увімкнено. Грайте у своєму темпі.',kb_show:'⌨ Клавіатура',kb_hide:'Сховати клавіатуру',mm_metro:'за метрономом',mm_free:'вільний',mm_even:'рівний, без метронома',mel_err:'Після помилки',me_stay:'зіграти ноту ще раз',me_next:'йти далі',mel_ready_f:'Натисніть «Старт» і грайте у своєму темпі: програма чекає на кожну ноту. Поточна нота позначена синім.',mel_ready_e:'Натисніть «Старт» і грайте в рівному, зручному для вас темпі: програма оцінить висоту й рівність ритму.',mel_ready_k:' Можна й одразу натискати кнопки.',mel_play_f:'Нота {n} з {len}',mel_again:'Це {x}. Зіграйте ноту ще раз.',mel_wrongn:'Помилка: {x} замість {y}.',mel_res_f:'Висота: {p}% (з першої спроби)',mel_res_e:'Висота: {p}% · Рівність ритму: {r}%',mel_time:'Час: {s} с',mel_fixed:'Виправлено нот: {n}.',mel_errs:'Помилок: {n}.',mel_bpm:'Ваш темп: ≈ {b} ♩/хв.',mel_acc:'Наприкінці ви прискорювалися.',mel_rit:'Наприкінці ви сповільнювалися.',mel_long_short:'Довгі ноти виходять закороткими.',mel_long_long:'Довгі ноти ви затримуєте.',mel_steady:'Темп рівний.',mel_fewr:'Замало чисто зіграних нот, щоб оцінити ритм.',mel_legF:['правильно з першої спроби','правильно після помилки','помилка','поточна нота'],mel_devE:'Числа під нотами: наскільки звук довший («+») чи коротший («−») за потрібну тривалість; червоні відхилення понад 11%.',mel_tempo:'Темп ♩ =',mel_click:'Звук метронома',mel_lag:'Поправка часу',
+lvM:['Четвертні, поступовий рух (2 такти)','Четвертні, половинні й восьмі (2 такти)','Мелодії, короткі уривки (2–5 тактів)','Мелодії, довші уривки (4–10 тактів)'],
+mel_frag:'Фрагмент {n} з {len}',mel_mode:'Темп',kz:'Клавіатура',kz_in:'Збільшити клавіатуру',kz_out:'Зменшити клавіатуру',kz_fit:'Під мелодію',mel_tune:'Мелодія',mel_any:'випадкові уривки',tr_set:'⚙ Налаштування',mel_micmsg_f:'Мікрофон увімкнено. Грайте у своєму темпі.',kb_show:'⌨ Клавіатура',kb_hide:'Сховати клавіатуру',mm_metro:'за метрономом',mm_free:'вільний',mm_even:'рівний, без метронома',mel_err:'Після помилки',me_stay:'зіграти ноту ще раз',me_next:'йти далі',mel_ready_f:'Натисніть «Старт» і грайте у своєму темпі: програма чекає на кожну ноту. Поточна нота позначена синім.',mel_ready_e:'Натисніть «Старт» і грайте в рівному, зручному для вас темпі: програма оцінить висоту й рівність ритму.',mel_ready_k:' Можна й одразу натискати кнопки.',mel_play_f:'Нота {n} з {len}',mel_again:'Це {x}. Зіграйте ноту ще раз.',mel_wrongn:'Помилка: {x} замість {y}.',mel_res_f:'Висота: {p}% (з першої спроби)',mel_res_e:'Висота: {p}% · Рівність ритму: {r}%',mel_time:'Час: {s} с',mel_fixed:'Виправлено нот: {n}.',mel_errs:'Помилок: {n}.',mel_bpm:'Ваш темп: ≈ {b} ♩/хв.',mel_acc:'Наприкінці ви прискорювалися.',mel_rit:'Наприкінці ви сповільнювалися.',mel_long_short:'Довгі ноти виходять закороткими.',mel_long_long:'Довгі ноти ви затримуєте.',mel_steady:'Темп рівний.',mel_fewr:'Замало чисто зіграних нот, щоб оцінити ритм.',mel_legF:['правильно з першої спроби','правильно після помилки','помилка','поточна нота'],mel_devE:'Числа під нотами: наскільки звук довший («+») чи коротший («−») за потрібну тривалість; червоні відхилення понад 11%.',mel_tempo:'Темп ♩ =',mel_click:'Звук метронома',mel_vol:'Гучність метронома',mel_lag:'Поправка часу',
 mel_go:'▶ Старт',mel_stop:'■ Стоп',mel_retry:'↻ Ще раз',mel_next:'Далі →',
 mel_ready:'Натисніть «Старт»: спочатку один вступний такт метронома, потім грайте ноти.',mel_wait:'Вступ: слухайте метроном…',mel_play:'Грайте!',
 mel_pitch:'Висота',mel_rhythm:'Ритм',mel_res:'Висота: {p}% · Ритм: {r}%',
 mel_late:'У середньому ви грали на {ms} мс пізніше за метроном.',mel_early:'У середньому ви грали на {ms} мс раніше за метроном.',mel_ontime:'У середньому ви грали точно в метр.',
 mel_extra:'Зайвих звуків: {n}.',mel_miss:'Пропущено нот: {n}.',
 mel_leg:['вірна нота й ритм','вірна нота, ритм неточний','помилка або пропуск','зараз за метрономом'],mel_dev:'Числа під нотами: відхилення від метронома в мс («+» пізніше, «−» раніше).',
-mel_mic:'Затримку звуку програма вимірює сама за вступними ударами метронома, тому залиште звук метронома увімкненим (у навушниках вона візьме оцінку браузера). Грати можна стакато, нон-легато й легато; повтор однієї ноти грайте окремим натиском. «Поправку часу» змінюйте, лише якщо програма стабільно вважає, що ви граєте раніше чи пізніше.',lag_auto:'виміряно {n} мс',
+mel_mic:'Затримку звуку програма вимірює сама за вступними ударами метронома, тому залиште звук метронома увімкненим і не надто тихим (у навушниках вона візьме оцінку браузера). Грати можна стакато, нон-легато й легато; повтор однієї ноти грайте окремим натиском. «Поправку часу» змінюйте, лише якщо програма стабільно вважає, що ви граєте раніше чи пізніше.',lag_auto:'виміряно {n} мс',
 mel_micmsg:'Мікрофон увімкнено. Натисніть «Старт» і грайте під метроном.',mel_avg:'Середній результат: {a}%',mel_bars:'такти {a}–{b}',mel_exercise:'Вправа',
 cl_t:'скрипковий ключ',cl_b:'басовий ключ',
 foot:'Навчальний тренажер. Звук синтезований.',
@@ -805,11 +871,10 @@ lg_c:'C of the 1st octave (middle C)',lg_dup:'the same note in an extra or main 
 rule_b:'C is in the first row. Octave notes are 4 buttons higher or lower in the same row. The diagonal 1 → 2 → 3 is a chromatic scale. Low notes at the top.',rule_up:' Low notes at the top.',
 rule_5:' Rows 4 and 5 are extra: row 4 repeats row 3, row 5 repeats row 2.',
 rule_p3:'Piano keyboard, player\'s view.',rule_p:'Piano keyboard, scheme.',desc:'Description',lg_marks:'Landmarks: dimple on the {c} key, cross-hatching on the {e} key',
-l_hint:'Press a button to see the chord notes and its diagonal (one key).',l_marks:'Landmarks',lg_dim:'dimple on C',lg_hat:'cross-hatching on E',
+l_hint:'Press a button to see its name and its diagonal (one key).',l_marks:'Landmarks',lg_dim:'dimple on C',lg_hat:'cross-hatching on E',
 l_bass:'BASSES',l_chords:'CHORDS',l_D:'Counterbass (major third above the fundamental)',l_O:'Fundamental bass',l_M:'major',l_m:'minor',l_7:'seventh',
-l_notes:'Notes',l_row:'Diagonal of the key',l_7n:'(no fifth)',
 lg_bass:'Basses: fundamental row (tinted), counterbass row',lg_ch:'Chords: "M" major, "m" minor, "7" seventh',
-tr_hand:'Keyboard',tr_in:'Answer',tr_in_s:'on screen',tr_in_m:'on the instrument (microphone)',tr_in_na:'on the instrument (unavailable here)',tr_play:'Play it on your instrument',tr_wrongm:'You played: {x}. Try again.',mic_on:'Turn microphone on',mic_off:'Turn microphone off',mic_oct:'Ignore the octave',mic_heard:'I hear:',mic_wait:'Play the note and hold it for about a second.',mic_err:'No access to the microphone. Allow it in the browser settings.',mic_na:'Checking by ear is unavailable in this window: it works in the app file opened separately in a browser.',mic_lh:'For the left keyboard only basses are checked by ear.',tr_r:'Right',tr_l:'Left',tr_task:'Task',tr_ts:'Note on staff',tr_tn:'Note name',tr_level:'Level',tr_auto:'Play the task',
+tr_hand:'Keyboard',tr_play:'Play it on your instrument',tr_wrongm:'You played: {x}. Try again.',sw_own:'Play on your own instrument',sw_scr:'Play on the interactive on-screen instrument',sw_off:'You are playing on the screen. Switch over, and the app will listen to your instrument through the microphone.',sw_on:'The microphone is listening to your instrument.',sw_need:'Your own instrument is selected, but the microphone is off. Press "Turn microphone on" below.',sw_rh:'The microphone is listening. Play a note and hold it for a moment: the button with this sound lights up. If there are several, all of them do.',sw_p:'The microphone is listening. Play a note and hold it for a moment: the key lights up.',sw_lh:'The microphone is listening. Play a bass and hold it for a moment: the buttons with this bass light up. Chords are not recognised here.',mic_on:'Turn microphone on',mic_off:'Turn microphone off',mic_oct:'Ignore the octave',mic_heard:'I hear:',mic_wait:'Play the note and hold it for about a second.',mic_err:'No access to the microphone. Allow it in the browser settings.',mic_na:'Checking by ear is unavailable in this window: it works in the app file opened separately in a browser.',mic_lh:'For the left keyboard only basses are checked by ear.',tr_r:'Right',tr_l:'Left',tr_task:'Task',tr_ts:'Note on staff',tr_tn:'Note name',tr_level:'Level',tr_auto:'Play the task',
 tr_listen:'🔊 Listen',tr_hintb:'Show the button',tr_labb:'Hint',a_3:'3 rows',a_5:'5 rows',a_p:'piano keys',a_l:'basses & chords',tr_again:'New round',tr_ok:'First try',tr_streak:'Streak',tr_best:'Best',
 tr_q:'Task {n} of {len}',tr_find:'Find the button',tr_right:'Correct!',tr_wrong:'You pressed: {x}. Try again.',
 tr_done:'Round complete',tr_res:'First try: {a} of {len}',tr_time:'Time: {s} s',tr_weak:'Worth revising:',tr_none:'No mistakes.',
@@ -818,15 +883,15 @@ lvR:['White keys, 1st octave','All keys, 1st octave','White keys, small to 2nd o
 lvL:['Bass','Bass: fundamental row and counterbass row','Major & minor: easy keys','Major, minor, seventh: all'],
 tq_O:'{r}, fundamental row',tq_D:'{r}, counterbass row',tr_hl:'Hints left: {n} of 3',tq_M:'{r} major (M)',tq_m:'{r} minor (m)',tq_7:'{r} seventh (7)',
 tr_len:'Tasks per round',len_auto:'by level',ms:'ms',tr_tm:'Melody',tr_hintm:'Show the buttons',
-lvM:['Quarter notes, stepwise (2 bars)','Quarters and halves, thirds (2 bars)','Adding eighth notes (2 bars)','Well-known tunes, 2 bars','Well-known tunes, 4 bars'],
-mel_frag:'Fragment {n} of {len}',mel_mode:'Tempo',tr_set:'⚙ Settings',mel_micmsg_f:'Microphone is on. Play at your own tempo.',kb_show:'⌨ Keyboard',kb_hide:'Hide keyboard',mm_metro:'with the metronome',mm_free:'free',mm_even:'steady, no metronome',mel_err:'After a mistake',me_stay:'play the note again',me_next:'move on',mel_ready_f:'Press "Start" and play at your own tempo: the app waits for every note. The current note is blue.',mel_ready_e:'Press "Start" and play at a steady tempo of your choice: the app checks the pitch and how even the rhythm is.',mel_ready_k:' You can also just start pressing the buttons.',mel_play_f:'Note {n} of {len}',mel_again:'That is {x}. Play the note again.',mel_wrongn:'Mistake: {x} instead of {y}.',mel_res_f:'Pitch: {p}% (first try)',mel_res_e:'Pitch: {p}% · Even rhythm: {r}%',mel_time:'Time: {s} s',mel_fixed:'Notes corrected: {n}.',mel_errs:'Mistakes: {n}.',mel_bpm:'Your tempo: ≈ {b} ♩/min.',mel_acc:'You sped up towards the end.',mel_rit:'You slowed down towards the end.',mel_long_short:'Long notes come out too short.',mel_long_long:'You hold long notes too long.',mel_steady:'The tempo is steady.',mel_fewr:'Too few cleanly played notes to judge the rhythm.',mel_legF:['right the first time','right after a mistake','mistake','current note'],mel_devE:'Numbers under the notes: how much longer ("+") or shorter ("−") the sound was than written; red means more than 11% off.',mel_tempo:'Tempo ♩ =',mel_click:'Metronome sound',mel_lag:'Timing adjustment',
+lvM:['Quarter notes, stepwise (2 bars)','Quarter, half and eighth notes (2 bars)','Tunes, short fragments (2–5 bars)','Tunes, longer fragments (4–10 bars)'],
+mel_frag:'Fragment {n} of {len}',mel_mode:'Tempo',kz:'Keyboard',kz_in:'Make the keyboard larger',kz_out:'Make the keyboard smaller',kz_fit:'Fit the tune',mel_tune:'Tune',mel_any:'random fragments',tr_set:'⚙ Settings',mel_micmsg_f:'Microphone is on. Play at your own tempo.',kb_show:'⌨ Keyboard',kb_hide:'Hide keyboard',mm_metro:'with the metronome',mm_free:'free',mm_even:'steady, no metronome',mel_err:'After a mistake',me_stay:'play the note again',me_next:'move on',mel_ready_f:'Press "Start" and play at your own tempo: the app waits for every note. The current note is blue.',mel_ready_e:'Press "Start" and play at a steady tempo of your choice: the app checks the pitch and how even the rhythm is.',mel_ready_k:' You can also just start pressing the buttons.',mel_play_f:'Note {n} of {len}',mel_again:'That is {x}. Play the note again.',mel_wrongn:'Mistake: {x} instead of {y}.',mel_res_f:'Pitch: {p}% (first try)',mel_res_e:'Pitch: {p}% · Even rhythm: {r}%',mel_time:'Time: {s} s',mel_fixed:'Notes corrected: {n}.',mel_errs:'Mistakes: {n}.',mel_bpm:'Your tempo: ≈ {b} ♩/min.',mel_acc:'You sped up towards the end.',mel_rit:'You slowed down towards the end.',mel_long_short:'Long notes come out too short.',mel_long_long:'You hold long notes too long.',mel_steady:'The tempo is steady.',mel_fewr:'Too few cleanly played notes to judge the rhythm.',mel_legF:['right the first time','right after a mistake','mistake','current note'],mel_devE:'Numbers under the notes: how much longer ("+") or shorter ("−") the sound was than written; red means more than 11% off.',mel_tempo:'Tempo ♩ =',mel_click:'Metronome sound',mel_vol:'Metronome volume',mel_lag:'Timing adjustment',
 mel_go:'▶ Start',mel_stop:'■ Stop',mel_retry:'↻ Again',mel_next:'Next →',
 mel_ready:'Press "Start": one bar of metronome first, then play the notes.',mel_wait:'Count-in: listen to the metronome…',mel_play:'Play!',
 mel_pitch:'Pitch',mel_rhythm:'Rhythm',mel_res:'Pitch: {p}% · Rhythm: {r}%',
 mel_late:'On average you played {ms} ms after the metronome.',mel_early:'On average you played {ms} ms before the metronome.',mel_ontime:'On average you played right on the beat.',
 mel_extra:'Extra sounds: {n}.',mel_miss:'Missed notes: {n}.',
 mel_leg:['right note and rhythm','right note, rhythm off','wrong or missed','now on the beat'],mel_dev:'Numbers under the notes: deviation from the metronome in ms ("+" late, "−" early).',
-mel_mic:'The app measures the sound delay itself on the count-in clicks, so keep the metronome sound on (with headphones it uses the browser\'s estimate). Staccato, non-legato and legato all work; play a repeated note with a separate press. Change "Timing adjustment" only if the app keeps hearing you early or late.',lag_auto:'measured {n} ms',
+mel_mic:'The app measures the sound delay itself on the count-in clicks, so keep the metronome sound on and not too quiet (with headphones it uses the browser\'s estimate). Staccato, non-legato and legato all work; play a repeated note with a separate press. Change "Timing adjustment" only if the app keeps hearing you early or late.',lag_auto:'measured {n} ms',
 mel_micmsg:'Microphone is on. Press "Start" and play along with the metronome.',mel_avg:'Average result: {a}%',mel_bars:'bars {a}–{b}',mel_exercise:'Exercise',
 cl_t:'treble clef',cl_b:'bass clef',
 foot:'Learning trainer. Synthesised sound.',
@@ -837,20 +902,26 @@ const t=k=>{if(PKEYS[k]&&S.rh==='p'&&S.tr&&S.tr.hand!=='lh'){const q=T[S.lang]&&
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 
 /* ---------------- settings ---------------- */
-const S={lang:'uk',names:'do',flats:false,sound:true,vol:0.7,rh:'3',lab:'none',labL:'none',dup:false,c4:false,marks:true,zoom:1,zoomL:1,view:'scheme',tilt:35,yaw:20,tr:{hand:'rh',task:'staff',level:1,auto:false,input:'screen',anyOct:false,len:'auto',bpm:60,metro:true,micLag:50,micAdj:0,melMode:'metro',onErr:'stay',kbHide:true,ear:false,earRef:true,earChk:'auto',earRhy:true}};
-try{const o=JSON.parse(localStorage.getItem('acc_s')||'{}');Object.assign(S,o);S.tr=Object.assign({hand:'rh',task:'staff',level:1,auto:false,input:'screen',anyOct:false,len:'auto',bpm:60,metro:true,micLag:50,micAdj:0,melMode:'metro',onErr:'stay',kbHide:true,ear:false,earRef:true,earChk:'auto',earRhy:true},o.tr||{});}catch(e){}
+const S={lang:'uk',names:'do',flats:false,sound:true,vol:0.7,rh:'3',lab:'none',labL:'none',dup:false,c4:false,marks:true,zoom:1,zoomL:1,view:'scheme',tilt:35,yaw:20,tr:{hand:'rh',task:'staff',level:1,auto:false,input:'screen',anyOct:false,len:'auto',bpm:60,metro:true,metroVol:1,micLag:50,micAdj:0,melMode:'metro',onErr:'stay',kbHide:true,ear:false,earRef:true,earChk:'auto',earRhy:true,tune:'',lv4:true,taskL:'one',ba:'c2',chl:'name'}};
+try{const o=JSON.parse(localStorage.getItem('acc_s')||'{}');Object.assign(S,o);S.tr=Object.assign({hand:'rh',task:'staff',level:1,auto:false,input:'screen',anyOct:false,len:'auto',bpm:60,metro:true,metroVol:1,micLag:50,micAdj:0,melMode:'metro',onErr:'stay',kbHide:true,ear:false,earRef:true,earChk:'auto',earRhy:true,tune:'',lv4:true,taskL:'one',ba:'c2',chl:'name'},o.tr||{});
+  if(o.tr&&!o.tr.lv4&&o.tr.task==='mel'&&o.tr.hand!=='lh')S.tr.level=[1,1,2,2,3,4][o.tr.level]||1;   // the melody used to have 5 levels
+}catch(e){}
 const saveS=()=>{try{localStorage.setItem('acc_s',JSON.stringify(S))}catch(e){}};
 let BEST={};try{BEST=JSON.parse(localStorage.getItem('acc_best')||'{}')}catch(e){}
+/* records of the 5 old melody levels: 1, 3 and 4 are now m1, m2 and m3; 2 and 5 were other exercises. The old records are kept */
+Object.keys(BEST).forEach(k=>{const m=/^(rh:[^:]+:mel:[^:]+:)([134])(:.*)$/.exec(k);if(m){const q=m[1]+'m'+{1:1,3:2,4:3}[m[2]]+m[3];if(BEST[q]==null)BEST[q]=BEST[k];}});
 const saveBest=()=>{try{localStorage.setItem('acc_best',JSON.stringify(BEST))}catch(e){}};
 
 /* ---------------- notes ---------------- */
 const UA_S=['ДО','ДО♯','РЕ','РЕ♯','МІ','ФА','ФА♯','СОЛЬ','СОЛЬ♯','ЛЯ','ЛЯ♯','СІ'];
 const UA_F=['ДО','РЕ♭','РЕ','МІ♭','МІ','ФА','СОЛЬ♭','СОЛЬ','ЛЯ♭','ЛЯ','СІ♭','СІ'];
+const LAT_S=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];   // Do-Re-Mi in the English version
+const LAT_F=['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'];
 const EN_S=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const EN_F=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
 const pcOf=m=>((m%12)+12)%12;
 const isBlack=m=>[1,3,6,8,10].includes(pcOf(m));
-function nm(m,flats){if(flats===undefined)flats=S.flats;const a=S.names==='do'?(flats?UA_F:UA_S):(flats?EN_F:EN_S);return a[pcOf(m)];}
+function nm(m,flats){if(flats===undefined)flats=S.flats;const a=S.names!=='do'?(flats?EN_F:EN_S):S.lang==='uk'?(flats?UA_F:UA_S):(flats?LAT_F:LAT_S);return a[pcOf(m)];}
 function full(m,flats){const o=Math.floor(m/12)-1;return fmt(t('octf'),{n:nm(m,flats),o:t('oct')[o]||o});}
 const freq=m=>440*Math.pow(2,(m-69)/12);
 const KEYFLAT=pc=>[1,3,8,10].includes(pc); // usual spelling of keys: D♭ E♭ A♭ B♭
@@ -869,8 +940,9 @@ function ensureAudio(){
   return true;
 }
 /* recorded accordion samples (audio/semply.json + audio/nXXX.mp3); falls back to the synth when they are not available */
-const SAMPLES={buf:{},ready:false,maxShift:5};
+const SAMPLES={buf:{},ready:false,maxShift:13};   // samples cover MIDI 53..93, the button keyboards need 40..103
 const BASS={buf:{},ready:false};   // recorded left-hand basses (one sound per pitch, MIDI 36..47), shared by the fundamental and counter-bass rows
+const CHORD={buf:{},ready:false};   // recorded left-hand chords, one sound per button; key = 100 (M), 200 (m) or 300 (7) + pitch class
 async function loadSet(url,dst){
   const r=await fetch(url);if(!r.ok)return false;
   const man=await r.json();
@@ -887,26 +959,27 @@ async function loadSet(url,dst){
 async function loadSamples(){
   try{
     if(!makeAC())return;
-    const [a,b]=await Promise.all([loadSet('audio/semply.json',SAMPLES).catch(()=>false),loadSet('audio/semply_bas.json',BASS).catch(()=>false)]);
-    SAMPLES.ready=a;BASS.ready=b;
-    if(a||b){applyI18n();}
+    const [a,b,c]=await Promise.all([loadSet('audio/semply.json',SAMPLES).catch(()=>false),loadSet('audio/semply_bas.json',BASS).catch(()=>false),loadSet('audio/semply_akord.json',CHORD).catch(()=>false)]);
+    SAMPLES.ready=a;BASS.ready=b;CHORD.ready=c;
+    if(a||b||c){applyI18n();}
   }catch(err){}
 }
 function pickSample(m,pool){
   if(pool==='syn')return null;
   if(pool==='bas')return BASS.ready&&BASS.buf[m]?{s:BASS.buf[m],shift:0}:null;   // basses: exact recorded sound or synth
+  if(pool==='ak')return CHORD.ready&&CHORD.buf[m]?{s:CHORD.buf[m],shift:0}:null;
   if(!SAMPLES.ready)return null;
   if(SAMPLES.buf[m])return{s:SAMPLES.buf[m],shift:0};
   let best=null,d=99;
   for(const k in SAMPLES.buf){const dd=Math.abs(k-m);if(dd<d){d=dd;best=+k;}}
-  return d<=SAMPLES.maxShift?{s:SAMPLES.buf[best],shift:m-best}:null;   // the nearest recorded note, shifted by a few semitones at most
+  return d<=SAMPLES.maxShift?{s:SAMPLES.buf[best],shift:m-best}:null;   // the nearest recorded note, shifted by up to maxShift semitones
 }
 function sampleOn(p){
   const t0=AC.currentTime;
   const src=AC.createBufferSource();src.buffer=p.s.buf;if(p.s.loop){src.loop=true;src.loopStart=p.s.ls;src.loopEnd=p.s.le;}   // basses play once, as recorded
-  if(p.shift)src.detune.value=p.shift*100;
+  const rate=2**(p.shift/12);if(p.shift)src.playbackRate.value=rate;   // not detune: it may be missing in Safari
   const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.7,t0+0.008);
-  src.connect(g);g.connect(master);src.start(t0);
+  src.connect(g);g.connect(master);src.start(t0,rate<1?0.055*(1-rate):0);   // a lowered sample starts slower: skip a part of its attack
   const id=++vid;voices.set(id,{g,oscs:[src]});return id;
 }
 const voices=new Map();let vid=0,synthOff=0;
@@ -1191,8 +1264,9 @@ function lhButtons(){
   }
   return out;
 }
-const lhPool=b=>(b.type==='D'||b.type==='O')?'bas':'syn';   // basses use their recording, chords stay synthesised until recorded
+const lhPool=b=>(b.type==='D'||b.type==='O')?'bas':'syn';   // 'syn' for chords: the synth is their fallback, see lhSound
 function lhNotes(b){const r=48+b.pc;if(b.type==='D'||b.type==='O')return[36+b.pc];if(b.type==='M')return[r,r+4,r+7];if(b.type==='m')return[r,r+3,r+7];return[r,r+4,r+10];}
+function lhSound(b){const k={M:100,m:200,'7':300}[b.type]+b.pc;return CHORD.ready&&CHORD.buf[k]?[[k],'ak']:[lhNotes(b),lhPool(b)];}   // what to play: one recorded chord, or separate notes (bass / synth)
 function renderLH(host,opts){
   opts=opts||{};host.innerHTML='';
   const wrap=document.createElement('div');wrap.className='kbwrap';host.appendChild(wrap);
@@ -1220,26 +1294,26 @@ function renderLH(host,opts){
   });
   wrap.appendChild(svg);
   const api={btns,clear(cls){btns.forEach(b=>b.el.classList.remove(...cls));},flash(b,cls,ms){b.el.classList.add(cls);setTimeout(()=>b.el.classList.remove(cls),ms||450);}};
-  btns.forEach(b=>{let rel=null;bindPress(b.el,()=>{rel=holdNotes(lhNotes(b),lhPool(b));b.el.classList.add('down');if(opts.row){api.clear(['rowhl','sel','dup']);b.el.classList.add('sel');if(b.type!=='D')btns.forEach(o=>{if(o.i===b.i&&o!==b&&o.type!=='D')o.el.classList.add('rowhl');});if(opts.dup&&(b.type==='D'||b.type==='O')){const other=b.type==='D'?'O':'D';btns.forEach(o=>{if(o.type===other&&o.pc===b.pc)o.el.classList.add('dup');});}}opts.onDown&&opts.onDown(b,api);},()=>{rel&&rel();rel=null;b.el.classList.remove('down');});});
+  btns.forEach(b=>{let rel=null;bindPress(b.el,()=>{rel=holdNotes(...lhSound(b));b.el.classList.add('down');if(opts.row){api.clear(['rowhl','sel','dup']);b.el.classList.add('sel');if(b.type!=='D')btns.forEach(o=>{if(o.i===b.i&&o!==b&&o.type!=='D')o.el.classList.add('rowhl');});if(opts.dup&&(b.type==='D'||b.type==='O')){const other=b.type==='D'?'O':'D';btns.forEach(o=>{if(o.type===other&&o.pc===b.pc)o.el.classList.add('dup');});}}opts.onDown&&opts.onDown(b,api);},()=>{rel&&rel();rel=null;b.el.classList.remove('down');});});
   return api;
 }
 function lhDescribe(b){
   const rootName=nm(b.root,b.flats);
-  if(b.type==='D')return{kind:t('l_D'),name:nm(b.pc,b.flats),notes:'',row:rootName};
-  if(b.type==='O')return{kind:t('l_O'),name:rootName,notes:'',row:rootName};
-  const ns=lhNotes(b).map(m=>nm(m,b.flats)).join(' – ');
+  if(b.type==='D')return{kind:t('l_D'),name:nm(b.pc,b.flats)};
+  if(b.type==='O')return{kind:t('l_O'),name:rootName};
   const kind={M:t('l_M'),m:t('l_m'),'7':t('l_7')}[b.type];
-  return{kind:`${b.type}`,name:`${rootName} ${kind}`,notes:`${t('l_notes')}: ${ns}${b.type==='7'?' '+t('l_7n'):''}`,row:rootName};
+  return{kind:`${b.type}`,name:`${rootName} ${kind}`};
 }
 
 /* ---------------- RH tab ---------------- */
-let rhApi=null;
+let rhApi=null,lhApi=null;
 function drawRHTab(){
   const dup=S.dup&&S.rh==='5';$('#lblSame').style.display=S.rh==='5'?'':'none';const v3=S.view==='player';$('#lblView').style.display='';$('#lblTilt').style.display=$('#lblYaw').style.display=v3?'':'none';
   rhApi=renderRH($('#rhKb'),{same:dup,mark:true,onDown:showRH});
   const lg=$('#rhLegend');lg.innerHTML=(S.c4?`<span><i style="border-color:var(--gold)"></i>${t('lg_c')}</span>`:'')+(dup?`<span><i style="border-color:var(--red)"></i>${t('lg_dup')}</span>`:'');
   $('#rhRule').textContent=S.rh==='p'?t(v3?'rule_p3':'rule_p'):(v3?t('rule_b').replace(t('rule_up'),''):t('rule_b'))+(S.rh==='5'?t('rule_5'):'')+(v3&&S.rh==='5'?t('rule_v'):'');
   if(lastRH)showRH(lastRH,true);
+  if(MIC.learn==='rh')learnMark(MIC.judged);drawSw();
 }
 let lastRH=null;
 function showRH(b,silent){
@@ -1251,8 +1325,9 @@ function showRH(b,silent){
 
 /* ---------------- LH tab ---------------- */
 function drawLHTab(){
-  renderLH($('#lhKb'),{row:true,dup:S.dup,onDown:b=>{const d=lhDescribe(b);$('#lhKind').textContent=d.kind;$('#lhName').textContent=d.name;$('#lhNotes').textContent=d.notes;$('#lhRow').textContent=`${t('l_row')}: ${d.row}`;}});
+  lhApi=renderLH($('#lhKb'),{row:true,dup:S.dup,onDown:b=>{const d=lhDescribe(b);$('#lhKind').textContent=d.kind;$('#lhKind').classList.toggle('chord','Mm7'.includes(b.type));$('#lhName').textContent=d.name;}});
   $('#lhLegend').innerHTML=['lg_bass','lg_ch'].concat(S.marks?['lg_marks']:[]).map(k=>`<span>${k==='lg_marks'?fmt(t(k),{c:nm(0,false),e:nm(4,false)}):t(k)}</span>`).join('')+(S.dup?`<span><i style="border-color:var(--red)"></i>${t('lg_dupL')}</span>`:'');
+  if(MIC.learn==='lh')learnMark(MIC.judged);
 }
 
 /* ---------------- trainer ---------------- */
@@ -1260,15 +1335,17 @@ const TR={hints:3,showLab:false,q:null,n:0,ok:0,streak:0,wrong:0,hinted:false,t0
 const COMMON=[0,7,5,2,9,4];
 function rhPool(){const L=[[60,71,1],[60,71,0],[48,83,1],[48,83,0],[43,88,0]][S.tr.level-1]||[60,71,1];const a=availPitches(S.rh).filter(m=>m>=L[0]&&m<=L[1]&&(!L[2]||!isBlack(m)));return a.length?a:availPitches(S.rh);}
 function lhQuestion(){const lv=S.tr.level,all=[...Array(12).keys()];if(earL())return{type:'O',pc:pick(EARL[lv-1]||all)};if(lv===1)return{type:'O',pc:pick(all)};if(lv===2)return{type:pick(['O','D']),pc:pick(all)};if(lv===3)return{type:pick(['M','m']),pc:pick(COMMON)};return{type:pick(['M','m','7']),pc:pick(all)};}
-const qKey=q=>q.mel?'M'+q.mel.id:S.tr.hand==='rh'?'r'+q.m:'l'+q.type+q.pc;
+const qKey=q=>q.ba?'B'+q.ba.id:q.mel?'M'+q.mel.id:S.tr.hand==='rh'?'r'+q.m:'l'+q.type+q.pc;
 function drawTrKb(){
   const opts={labels:'none',only:TR.showLab?(b=>TR.showLab.has(keyOf(b))):null,onDown:trPress};
   TR.api=S.tr.hand==='rh'?renderRH($('#trKb'),opts):renderLH($('#trKb'),opts);
-  if(TR.uB&&TR.q)TR.api.btns.forEach(b=>{if(isRight(b))b.el.classList.add('hint');});
+  if(TR.uB&&TR.q)hintBtns().forEach(b=>b.el.classList.add('hint'));
+  kbTune();
 }
-function roundLen(){if(isMel())return S.tr.level<=3?5:3;const s=S.tr.len;if(s==='auto'||s==null)return S.tr.level>=4?20:10;return +s||10;}
-function trNew(){melAbort(true);TR.len=roundLen();TR.mres=[];TR.hints=3;TR.n=0;TR.ok=0;TR.streak=0;TR.miss={};TR.start=performance.now();TR.q=null;$('#trSum').hidden=true;$('#trPlay').hidden=false;nextQ();}
+function roundLen(){if(myTune())return tuneParts(myTune(),S.tr.level).length;if(isMel())return S.tr.level<=2?5:3;const s=S.tr.len;if(s==='auto'||s==null)return S.tr.level>=4?20:10;return +s||10;}
+function trNew(){melAbort(true);earStopSeq();TR.baLis=false;TR.len=roundLen();TR.mres=[];TR.hints=3;TR.n=0;TR.ok=0;TR.streak=0;TR.miss={};TR.start=performance.now();TR.q=null;$('#trSum').hidden=true;$('#trPlay').hidden=false;if(isBA())baStart();else nextQ();}
 function nextQ(){
+  if(isBA())return;   // a late timer of another task
   if(TR.n>=TR.len)return trFinish();
   let q,k=0;const prev=TR.q?qKey(TR.q):'';
   do{q=isMel()?melQuestion():S.tr.hand==='rh'?{m:pick(rhPool())}:lhQuestion();k++;}while(qKey(q)===prev&&k<20);
@@ -1276,12 +1353,12 @@ function nextQ(){
   if(TR.showLab){TR.showLab=false;drawTrKb();}
   TR.api&&TR.api.clear(['hint']);
   if(isMel()){TR.kbPeek=false;melLayout();melReset(q.mel);}
-  renderQ();$('#trFb').textContent='';$('#trFb').className='fb';
+  renderQ();$('#trFb').textContent='';$('#trFb').className='fb';kbTune();
   if(S.tr.auto||earOn())trListen();
 }
 function qText(q){if(S.tr.hand==='rh')return full(q.m);const r=nm(q.pc,KEYFLAT(q.pc));return fmt(t('tq_'+q.type),{r});}
 function renderQ(){
-  const q=TR.q;if(!q)return;updHints();
+  const q=TR.q;if(!q)return;if(q.ba)return baRender();updHints();
   $('#trCount').textContent=fmt(t(q.mel?'mel_frag':'tr_q'),{n:TR.n+1,len:TR.len});$('#trProg').style.width=(TR.n*100/TR.len)+'%';
   const box=$('#trQ');
   if(q.mel)melRenderPanel();
@@ -1291,8 +1368,8 @@ function renderQ(){
   $('#trOk').textContent=TR.ok;$('#trStreak').textContent=TR.streak;
   const bk=bestKey();$('#trBest').textContent=BEST[bk]!=null?BEST[bk]+(q.mel?'%':'/'+TR.len):'';
 }
-const bestKey=()=>`${S.tr.hand}:${S.tr.hand==='rh'?S.rh+':'+S.tr.task:''}:${S.tr.input}:${S.tr.level}`+(!isMel()&&TR.len!==10?':n'+TR.len:'')+(isMel()?':'+melMode():'')+(earOn()?':ear'+(isMel()?earChk():''):'');
-function isRight(b){const q=TR.q;if(q.mel)return q.mel.pitches.has(b.m);return S.tr.hand==='rh'?b.m===q.m:earL()?(lhPool(b)==='bas'&&b.pc===q.pc):(b.type===q.type&&b.pc===q.pc);}   // by ear both bass rows sound the same, so either counts
+const bestKey=()=>isBA()?'lh:ba:'+TR.q.ba.id:`${S.tr.hand}:${S.tr.hand==='rh'?S.rh+':'+S.tr.task:''}:${S.tr.input}:${isMel()?'m':''}${S.tr.level}`+(!isMel()&&TR.len!==10?':n'+TR.len:'')+(isMel()?':'+melMode():'')+(myTune()?':t-'+S.tr.tune:'')+(earOn()?':ear'+(isMel()?earChk():''):'');
+function isRight(b){const q=TR.q;if(q.ba)return baPart(b)!=null;if(q.mel)return q.mel.pitches.has(b.m);return S.tr.hand==='rh'?b.m===q.m:earL()?(lhPool(b)==='bas'&&b.pc===q.pc):(b.type===q.type&&b.pc===q.pc);}   // by ear both bass rows sound the same, so either counts
 function trAnswer(ok,said,flash,viaMic){
   if(!TR.q||TR.lock)return;const api=TR.api;
   if(ok){
@@ -1310,24 +1387,27 @@ function trAnswer(ok,said,flash,viaMic){
 }
 function trPress(b){
   if(isMel()){melPress(b);return;}
+  if(isBA()){baPress(b);return;}
   const x=S.tr.hand==='rh'?full(b.m):earL()&&lhPool(b)==='bas'?fmt(t('ear_bas'),{r:nm(b.pc,b.flats)}):(b.type==='D'||b.type==='O')?fmt(t('tq_'+b.type),{r:nm(b.pc,b.flats)}):`${nm(b.root,b.flats)} ${{M:t('l_M'),m:t('l_m'),'7':t('l_7')}[b.type]}`;
   trAnswer(isRight(b),x,[b],false);
 }
 function useHint(k){if(TR[k]||TR.hints<=0)return false;TR[k]=true;TR.hints--;updHints();return true;}
 function updHints(){$('#trHL').textContent=fmt(t('tr_hl'),{n:TR.hints});$('#trLab').disabled=$('#trHint').disabled=TR.hints<=0;}
-function trHint(){if(!TR.q||!TR.api||!useHint('uB'))return;if(document.body.classList.contains('kbhide')){TR.kbPeek=true;melLayout();melRenderPanel();melRedraw();}TR.hinted=true;TR.api.btns.forEach(b=>{if(isRight(b))b.el.classList.add('hint');});const h=TR.api.btns.find(isRight);if(h&&h.el.scrollIntoView)h.el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}
+/* the buttons a hint points at; bass and chord: only the middle rows (F♯ to D♭), where every button is found once */
+function hintBtns(){const a=TR.api.btns.filter(isRight);return TR.q.ba?a.filter(b=>b.type!=='D'&&b.i>=5&&b.i<=16):a;}
+function trHint(){if(!TR.q||!TR.api||!useHint('uB'))return;if(document.body.classList.contains('kbhide')){TR.kbPeek=true;melLayout();melRenderPanel();melRedraw();}TR.hinted=true;const hs=hintBtns();hs.forEach(b=>b.el.classList.add('hint'));const h=hs[0];if(h&&TR.q.ba)baSee(h);else if(h&&h.el.scrollIntoView)h.el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}
 const keyOf=b=>b.col!==undefined?b.col+':'+b.i:b.ci!==undefined?b.ci+':'+b.i:'m'+b.m;
 function trLab(){
-  if(!TR.q||!TR.api)return;const bs=TR.api.btns,tg=bs.find(isRight);if(!tg||!useHint('uL'))return;TR.hinted=true;const set=new Set();
+  if(!TR.q||!TR.api)return;const bs=TR.api.btns,tg=hintBtns()[0];if(!tg||!useHint('uL'))return;TR.hinted=true;const set=new Set();
   // the labelled group always contains the right button, but is not centred on it
   if(S.tr.hand==='lh'){const c=Math.max(1,Math.min(18,tg.i+pick([-1,0,1])));bs.forEach(b=>{if(Math.abs(b.i-c)<=1)set.add(keyOf(b));});}
   else if(S.rh==='p'){const c=tg.m+pick([-2,-1,0,1,2]);bs.forEach(b=>{if(Math.abs(b.m-c)<=3)set.add(keyOf(b));});}
   else{const near=(a,r)=>bs.filter(b=>Math.hypot(b.px-a.px,b.py-a.py)<=r);const c=pick(near(tg,50));near(c,50).forEach(b=>set.add(keyOf(b)));}
   TR.showLab=set;drawTrKb();
 }
-function trListen(){if(!TR.q)return;if(isMel()){melListen();return;}if(earOn()){earPlaySingle();return;}if(S.tr.hand==='rh')playNotes([TR.q.m],800);else{const b={type:TR.q.type,pc:TR.q.pc};playNotes(lhNotes(b),900,lhPool(b));}}
+function trListen(){if(!TR.q)return;if(TR.q.ba){baListen();return;}if(isMel()){melListen();return;}if(earOn()){earPlaySingle();return;}if(S.tr.hand==='rh')playNotes([TR.q.m],800);else{const b={type:TR.q.type,pc:TR.q.pc};const [ns,pool]=lhSound(b);playNotes(ns,900,pool);}}
 /* ---------------- by ear ---------------- */
-const earOn=()=>!!S.tr.ear;
+const earOn=()=>!!S.tr.ear&&!isBA();
 const earL=()=>earOn()&&S.tr.hand==='lh';   // left keyboard by ear: basses only (chords are not recorded yet)
 const EARL=[[5,0,7],[5,0,7,2,9,4,11],[...Array(12).keys()]];   // bass sets of the levels, neighbours around C
 const lvLE=()=>EARL.map((a,i)=>i<EARL.length-1?fmt(t('lvLE'),{b:a.map(pc=>nm(pc,KEYFLAT(pc))).join(', ')}):t('lvLE3'));
@@ -1385,7 +1465,7 @@ function earFinish(){
   const per=f.notes.map((n,i)=>{const j=al.map[i];if(j==null){miss++;return{cls:'bad',lbl:'×'};}
     const m=pl[j];if(m===n.m||(S.tr.anyOct&&pcOf(m)===pcOf(n.m))){sc++;return{cls:'ok',lbl:''};}
     if(pcOf(m)===pcOf(n.m)){sc+=.5;oct++;return{cls:'warn',lbl:t('ear_8va'),oct:true};}
-    wrong++;return{cls:'bad',lbl:nm(m),off:true};});
+    wrong++;return{cls:'bad',lbl:nm(m,melFl(m)),off:true};});
   const pitch=Math.round(100*sc/N);
   const res={ear:true,per,pitch,rhythm:null,total:pitch,miss,wrong,oct,extra:al.extra,listens:E.listens,secs:(performance.now()-E.t0)/1000};
   MEL.res=res;if(!MEL.best||res.total>MEL.best.total)MEL.best=res;
@@ -1423,40 +1503,45 @@ function trFinish(){
   if(isMel())return melRoundSummary();
   $('#trProg').style.width='100%';
   const secs=Math.round((performance.now()-TR.start)/1000);const bk=bestKey();
-  if(BEST[bk]==null||TR.ok>BEST[bk]){BEST[bk]=TR.ok;saveBest();}
-  const weak=Object.keys(TR.miss).sort((a,b)=>TR.miss[b]-TR.miss[a]).slice(0,5).map(k=>{if(k[0]==='r')return full(+k.slice(1));const ty=k[1],pc=+k.slice(2);if(earL())return fmt(t('ear_bas'),{r:nm(pc,KEYFLAT(pc))});return fmt(t('tq_'+ty),{r:nm(pc,KEYFLAT(pc))});});
+  const tri=isBA()&&TR.bm.n>0;   // the trial mode: no score, no record
+  if(!tri&&(BEST[bk]==null||TR.ok>BEST[bk])){BEST[bk]=TR.ok;saveBest();}
+  const weak=Object.keys(TR.miss).sort((a,b)=>TR.miss[b]-TR.miss[a]).slice(0,5).map(k=>{if(k[0]==='r')return full(+k.slice(1));const ty=k[1],pc=+k.slice(2);if(earL()||(isBA()&&ty==='O'))return fmt(t('ear_bas'),{r:nm(pc,KEYFLAT(pc))});return fmt(t('tq_'+ty),{r:nm(pc,KEYFLAT(pc))});});
   $('#trPlay').hidden=true;const s=$('#trSum');s.hidden=false;
+  if(tri){s.innerHTML=`<h3>${t('tr_done')}</h3><p>${fmt(t('ba_sum'),{n:TR.bm.n,len:TR.len,w:TR.bm.w,u:TR.bm.u})}</p><p class="small">${fmt(t('tr_time'),{s:secs})}</p><button class="btn gold" id="trAgain2">${t('tr_again')}</button>`;$('#trAgain2').onclick=trNew;return;}
   s.innerHTML=`<h3>${t('tr_done')}</h3><p class="bignote" style="font-size:30px">${fmt(t('tr_res'),{a:TR.ok,len:TR.len})}</p><p class="small">${fmt(t('tr_time'),{s:secs})} · ${t('tr_best')}: ${BEST[bk]}/${TR.len}</p><p class="small"><b>${t('tr_weak')}</b> ${weak.length?weak.join(', '):t('tr_none')}</p><button class="btn gold" id="trAgain2">${t('tr_again')}</button>`;
   $('#trAgain2').onclick=trNew;
 }
 function fillTrSelects(){
   fillSel('#trHand',[['3',t('r_i3')],['5',t('r_i5')],['p',t('r_ip')],['lh',t('t_lh')]],S.tr.hand==='lh'?'lh':S.rh);
-  fillSel('#trTask',[['staff',t('tr_ts')],['name',t('tr_tn')],['mel',t('tr_tm')]],S.tr.task);
+  const ba=isBA();
+  if(S.tr.hand==='lh')fillSel('#trTask',[['one',t('tr_tl')],['ba',t('tr_tba')]],ba?'ba':'one');
+  else fillSel('#trTask',[['staff',t('tr_ts')],['name',t('tr_tn')],['mel',t('tr_tm')]],S.tr.task);
   const can=micAllowed();if(!can&&S.tr.input==='mic')S.tr.input='screen';
-  fillSel('#trIn',[['screen',t('tr_in_s')],['mic',t(can?'tr_in_m':'tr_in_na')]],S.tr.input);$('#trIn').options[1].disabled=!can;
+  drawSw();
   const mic=S.tr.input==='mic';
-  let lv=isMel()?t('lvM'):S.tr.hand==='rh'?t('lvR'):earL()?lvLE():t('lvL');if(mic&&S.tr.hand==='lh'&&!earL())lv=lv.slice(0,2);if(S.tr.level>lv.length)S.tr.level=1;
+  let lv=isMel()?t('lvM'):S.tr.hand==='rh'?t('lvR'):earL()?lvLE():t('lvL');if(mic&&S.tr.hand==='lh'&&!earL()&&!ba)lv=lv.slice(0,2);if(S.tr.level>lv.length)S.tr.level=1;
   $('#micBox').hidden=!mic;$('#micBtn').textContent=t(MIC.on?'mic_off':'mic_on');$('#micOct').checked=S.tr.anyOct;$('#micOctL').style.display=S.tr.hand==='rh'?'':'none';
-  if(mic&&!MIC.on)$('#micMsg').textContent=S.tr.hand==='lh'?t('mic_lh'):'';
-  $('#trMicNote').textContent=can?'':t('mic_na');
+  if(mic&&(!MIC.on||ba))$('#micMsg').textContent=ba?t('ba_tips'):S.tr.hand==='lh'?t('mic_lh'):'';
   fillSel('#trLevel',lv.map((s,i)=>[String(i+1),`${i+1}. ${s}`]),String(S.tr.level));
-  $('#trTaskL').style.display=S.tr.hand==='rh'?'':'none';$('#trViewL').style.display=S.tr.hand==='rh'?'':'none';
+  $('#trViewL').style.display=S.tr.hand==='rh'?'':'none';
   $('#trAuto').checked=S.tr.auto;
-  fillSel('#trEar',[['0',t('ear_off')],['1',t('ear_on')]],S.tr.ear?'1':'0');$('#trEarL').style.display='';
-  const eo=earOn();$('#trAutoL').style.display=eo?'none':'';$('#trRefL').style.display=eo&&!isMel()?'':'none';$('#trRef').checked=S.tr.earRef!==false;
+  fillSel('#trEar',[['0',t('ear_off')],['1',t('ear_on')]],S.tr.ear?'1':'0');$('#trEarL').style.display=$('#trLevelL').style.display=ba?'none':'';
+  $('#baExL').style.display=$('#baLabL').style.display=ba?'':'none';fillSel('#baLab',[['name','C, Cm, G7'],['type','M, m, 7']],S.tr.chl==='type'?'type':'name');fillSel('#baEx',BAX.map(x=>[x.id,baName(x)]),baCurEx().id);
+  const eo=earOn();$('#trAutoL').style.display=eo||ba?'none':'';$('#trRefL').style.display=eo&&!isMel()?'':'none';$('#trRef').checked=S.tr.earRef!==false;
   fillSel('#earChk',[['auto',t('ec_auto')],['each',t('ec_each')],['end',t('ec_end')]],S.tr.earChk||'auto');
   $('#earChkL').style.display=eo?'':'none';$('#earRhyL').style.display=eo?'':'none';$('#earRhy').checked=S.tr.earRhy!==false;$('#melModeL').style.display=eo?'none':'';
   fillSel('#trLen',[['auto',t('len_auto')],['5','5'],['10','10'],['20','20']],String(S.tr.len));
-  const mm=isMel();$('#melCard').hidden=!mm;$('#trListen').style.display=mm&&earOn()?'none':'';$('#trLenL').style.display=mm?'none':'';$('#trLab').style.display=mm?'none':'';$('#trHint').textContent=t(mm?'tr_hintm':'tr_hintb');
+  const mm=isMel();$('#melCard').hidden=!mm&&!ba;$('#trListen').style.display=ba||(mm&&earOn())?'none':'';$('#trLenL').style.display=mm||ba?'none':'';$('#trLab').style.display=mm?'none':'';$('#trHint').textContent=t(mm?'tr_hintm':'tr_hintb');
+  $('#melTuneL').style.display=S.tr.level>=3?'':'none';fillSel('#melTune',[['',t('mel_any')],...TUNES.map(x=>[x.id,x[S.lang]||x.uk])],(TUNES.find(x=>x.id===S.tr.tune)||{id:''}).id);
   fillSel('#melMode',[['metro',t('mm_metro')],['free',t('mm_free')],['even',t('mm_even')]],S.tr.melMode||'metro');
   fillSel('#melErr',[['stay',t('me_stay')],['next',t('me_next')]],S.tr.onErr||'stay');
-  const fr=melFreeM();$('#melErrL').style.display=fr&&!eo?'':'none';$('#melClickL').style.display=fr||eo?'none':'';
+  const fr=melFreeM();$('#melErrL').style.display=fr&&!eo?'':'none';$('#melClickL').style.display=$('#melVolL').style.display=fr||eo?'none':'';
   melSyncCtl();$('#melLagL').style.display=mic&&!fr&&!eo?'':'none';melLayout();$('#melMic').hidden=!(mic&&mm);
 }
-function melSyncCtl(){$('#melBpm').value=S.tr.bpm;$('#melBpmV').textContent=S.tr.bpm;$('#melClick').checked=S.tr.metro;const a=S.tr.micAdj||0;$('#melLag').value=a;$('#melLagV').textContent=(a>0?'+':'')+a+' '+t('ms')+(MEL.loop&&MEL.loopSrc?' · '+fmt(t('lag_auto'),{n:Math.round(MEL.loop*1000)}):'');}
+function melSyncCtl(){$('#melBpm').value=S.tr.bpm;$('#melBpmV').textContent=S.tr.bpm;$('#melClick').checked=S.tr.metro;$('#melVol').value=S.tr.metroVol||1;$('#melVol').disabled=!S.tr.metro;$('#melVolV').textContent=Math.round((S.tr.metroVol||1)*100)+' %';const a=S.tr.micAdj||0;$('#melLag').value=a;$('#melLagV').textContent=(a>0?'+':'')+a+' '+t('ms')+(MEL.loop&&MEL.loopSrc?' · '+fmt(t('lag_auto'),{n:Math.round(MEL.loop*1000)}):'');}
 
 /* ---------------- microphone: pitch by ear ---------------- */
-const MIC={on:false,stream:null,an:null,buf:null,timer:null,cand:null,cnt:0,sil:0,judged:null};
+const MIC={learn:null,busy:false,err:null,on:false,stream:null,an:null,buf:null,timer:null,cand:null,cnt:0,sil:0,judged:null};
 function micAllowed(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('microphone'))return false;return true;}catch(e){return true;}}
 // YIN-style period detection on the time signal
 function detectPitch(x,sr){
@@ -1507,33 +1592,81 @@ async function micStart(){
   catch(e){$('#micMsg').textContent=t('mic_err');return;}
   const src=AC.createMediaStreamSource(MIC.stream);MIC.an=AC.createAnalyser();MIC.an.fftSize=4096;src.connect(MIC.an);MIC.src=src;
   MIC.buf=new Float32Array(4096);MD_CAL();MD_RESET();MIC.on=true;MIC.cand=null;MIC.cnt=0;MIC.judged=null;
-  MIC.timer=setInterval(micTick,25);$('#micBtn').textContent=t('mic_off');$('#micMsg').textContent=t(isMel()?(earEnd()?'ear_micmsg':melFreeM()?'mel_micmsg_f':'mel_micmsg'):'mic_wait');
+  MIC.err=null;drawSw();
+  MIC.timer=setInterval(micTick,25);$('#micBtn').textContent=t('mic_off');$('#micMsg').textContent=t(isMel()?(earEnd()?'ear_micmsg':melFreeM()?'mel_micmsg_f':'mel_micmsg'):isBA()?'ba_tips':'mic_wait');
 }
 function micStop(){
   if(MEL.run){melAbort();melRenderPanel();}
   if(MIC.timer)clearInterval(MIC.timer);MIC.timer=null;
   if(MIC.stream)MIC.stream.getTracks().forEach(x=>x.stop());try{MIC.src&&MIC.src.disconnect();}catch(e){}
   MIC.on=false;MIC.stream=null;$('#micBtn').textContent=t('mic_on');$('#micNote').textContent='';$('#micCents').textContent='';$('#micNeedle').style.opacity=0;$('#micDot').classList.remove('on');
+  learnMark(null);MIC.learn=null;drawSw();
 }
-function micTick(){
-  if(!MIC.on)return;
-  if(isMel()){melMicTick();return;}
-  if((MIC.sk=(MIC.sk||0)+1)%2)return;   // other tasks are analysed every 50 ms
+/* a steady note {n,cents}, {off:true} in silence, nothing while it is not clear yet */
+function micHear(lh){
+  if((MIC.sk=(MIC.sk||0)+1)%2)return;   // analysed every 50 ms
   if(voices.size>0||performance.now()-synthOff<400){MIC.cand=null;MIC.cnt=0;return;}   // ignore the app's own sound
-  const lh=S.tr.hand==='lh',want=lh?16384:4096;
+  const want=lh?16384:4096;
   if(MIC.an.fftSize!==want){MIC.an.fftSize=want;MIC.buf=new Float32Array(want);}
   MIC.an.getFloatTimeDomainData(MIC.buf);
   const r=lh?detectBass(MIC.buf,AC.sampleRate):detectPitch(MIC.buf,AC.sampleRate);
-  if(!r){MIC.cand=null;MIC.cnt=0;if(++MIC.sil>=4){MIC.judged=null;$('#micNeedle').style.opacity=0;}return;}
+  if(!r){MIC.cand=null;MIC.cnt=0;return++MIC.sil>=4?{off:true}:undefined;}
   MIC.sil=0;
   const mf=69+12*Math.log2(r.f/440),n=Math.round(mf),cents=Math.round((mf-n)*100);
   if(n===MIC.cand)MIC.cnt++;else{MIC.cand=n;MIC.cnt=1;}
-  if(MIC.cnt<3)return;
+  return MIC.cnt<3?undefined:{n,cents};
+}
+function micTick(){
+  if(!MIC.on)return;
+  if(MIC.learn){learnTick();return;}
+  if(isBA()){bamTick();return;}
+  if(isMel()){melMicTick();return;}
+  const h=micHear(S.tr.hand==='lh');if(!h)return;
+  if(h.off){MIC.judged=null;$('#micNeedle').style.opacity=0;return;}
+  const {n,cents}=h;
   $('#micNote').textContent=S.tr.hand==='rh'?full(n):nm(n);$('#micCents').textContent=(cents>0?'+':'')+cents+' ¢';
   const nd=$('#micNeedle');nd.style.opacity=1;nd.style.left=(50+cents)+'%';
   if(n===MIC.judged)return;
   if(!TR.q||TR.lock||S.tr.input!=='mic'){MIC.judged=n;return;}
   MIC.judged=n;micJudge(n);
+}
+/* keyboard sections: what is played on the instrument lights up on the screen (nothing is judged) */
+function learnTick(){
+  const h=micHear(MIC.learn==='lh'),n=!h?MIC.judged:h.off?null:h.n;
+  if(n!==MIC.judged){MIC.judged=n;learnMark(n);}
+}
+function learnMark(n){
+  [rhApi,lhApi].forEach(a=>a&&a.clear(['ok']));if(n==null||!MIC.learn)return;
+  const lh=MIC.learn==='lh',pc=pcOf(n),bs=(lh?lhApi:rhApi).btns.filter(b=>lh?lhPool(b)==='bas'&&b.pc===pc:b.m===n);
+  bs.forEach(b=>b.el.classList.add('ok'));
+  const seen=e=>{const r=e.getBoundingClientRect(),k=e.closest('.kbwrap').getBoundingClientRect(),x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+    return x>Math.max(0,k.left)&&x<Math.min(innerWidth,k.right)&&y>Math.max($('nav').getBoundingClientRect().bottom,k.top)&&y<Math.min(innerHeight,k.bottom);};
+  const go=lh?bs.filter(b=>b.type==='O'):bs;   // left: the main bass row
+  if(go.length&&!go.some(b=>seen(b.el)))go[0].el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});   // the player's hands are busy
+  if(lh){$('#lhKind').textContent='';$('#lhKind').classList.remove('chord');$('#lhName').textContent=fmt(t('ear_bas'),{r:nm(pc,KEYFLAT(pc))});}
+  else showRH({m:n,row:bs.length===1?bs[0].row:null});
+}
+/* the switch: in the trainer it is the answer mode (kept in the settings), in a keyboard section it lasts until the section is left */
+function drawSw(){
+  const can0=micAllowed();
+  $$('[data-isw]').forEach(b=>{
+    const k=b.dataset.isw,ba=k==='tr'&&isBA(),can=can0,on=k==='tr'?S.tr.input==='mic':MIC.learn===k;
+    b.classList.toggle('on',on);b.disabled=!can||MIC.busy;b.querySelector('.iswt').textContent=t(on?'sw_scr':'sw_own');
+    b.nextElementSibling.textContent=t(!can?'mic_na':MIC.err===k?'mic_err':!on?(ba?'ba_swoff':'sw_off'):k==='tr'?(MIC.on?(ba?'ba_swon':'sw_on'):'sw_need'):k==='rh'&&S.rh==='p'?'sw_p':'sw_'+k);
+  });
+}
+async function swClick(k){
+  if(MIC.busy)return;MIC.err=null;
+  const on=k==='tr'?S.tr.input!=='mic':MIC.learn!==k;
+  if(MIC.on)micStop();
+  if(k==='tr')setInput(on?'mic':'screen');
+  if(on){
+    MIC.busy=true;drawSw();await micStart();MIC.busy=false;
+    if(!MIC.on){if(k==='tr')setInput('screen');MIC.err=k;}   // no permission: back to the screen
+    else if(!$('#tab-'+k).classList.contains('on')||(k==='tr'&&S.tr.input!=='mic'))micStop();   // left while the browser was asking for permission
+    else if(k!=='tr')MIC.learn=k;
+  }
+  drawSw();
 }
 function micJudge(n){
   const q=TR.q,btns=TR.api.btns;
@@ -1543,35 +1676,66 @@ function micJudge(n){
 
 /* ---------------- melody with a metronome: rhythm + pitch ---------------- */
 const isMel=()=>S.tr.hand==='rh'&&S.tr.task==='mel';
-const MELBPM=[60,66,72,72,80];
+const MELBPM=[60,66,72,80];
 const NIDX={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function parseNote(s){const m=/^([A-G])([#b]?)(\d)$/.exec(s);if(!m)throw new Error('note '+s);return 12*(+m[3]+1)+NIDX[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);}
-function parseBars(str){return str.split('|').map(b=>b.trim().split(/\s+/).map(x=>{const [p,d]=x.split(':');return{m:parseNote(p),d:+d};}));}
-/* melody library: public-domain tunes; bars are separated by |, a note is name+octave:length in quarter notes (C4 = middle C).
-   To add a tune: append an object here. */
+function parseBars(str){return str.split('|').map(b=>b.trim().split(/\s+/).map(x=>{
+  const [,p,d,k]=/^([^:]+):([\d.]+)([~_]?)$/.exec(x);if(p==='R')return{rest:true,d:+d};
+  return{m:parseNote(p),d:+d,p:7*+p.slice(-1)+'CDEFGAB'.indexOf(p[0]),acc:p[1]==='#'?1:p[1]==='b'?-1:0,k};}));}
+/* melody library; bars are separated by |, a note is name+octave:length in quarter notes (C4 = middle C), R = rest,
+   ~ after the length = tied to the next note, _ = slurred to the next note. A short first bar is a pickup.
+   num = beats (quarters) in a bar, 4 if omitted; key = sharps (+) or flats (-) of the key signature.
+   cs / cl = where the short (level 3) and the long (level 4, up to 10 bars) fragments begin and end, in full bars;
+   if omitted: every 2 bars / the whole tune;
+   in a tune with a pickup every fragment starts with its own pickup.
+   A line that ends with //LOCAL is for this computer only: tools/build_site.py and build_offline.py leave it out (rights are not cleared).
+   To add a tune: append an object here. The source scores are in noty/, tests/chrome/test_melodii.py compares them with this list. */
 const TUNES=[
  {id:'ode',uk:'«Ода до радості» (Л. ван Бетховен)',en:'"Ode to Joy" (L. van Beethoven)',bars:'E4:1 E4:1 F4:1 G4:1|G4:1 F4:1 E4:1 D4:1|C4:1 C4:1 D4:1 E4:1|E4:1.5 D4:.5 D4:2|E4:1 E4:1 F4:1 G4:1|G4:1 F4:1 E4:1 D4:1|C4:1 C4:1 D4:1 E4:1|D4:1.5 C4:.5 C4:2'},
- {id:'twinkle',uk:'«Ah! vous dirai-je, maman» (народна)',en:'"Ah! vous dirai-je, maman" (folk)',bars:'C4:1 C4:1 G4:1 G4:1|A4:1 A4:1 G4:2|F4:1 F4:1 E4:1 E4:1|D4:1 D4:1 C4:2|G4:1 G4:1 F4:1 F4:1|E4:1 E4:1 D4:2|G4:1 G4:1 F4:1 F4:1|E4:1 E4:1 D4:2|C4:1 C4:1 G4:1 G4:1|A4:1 A4:1 G4:2|F4:1 F4:1 E4:1 E4:1|D4:1 D4:1 C4:2'},
+ {id:'twinkle',cl:[0,4,12],uk:'«Ah! vous dirai-je, maman» (народна)',en:'"Ah! vous dirai-je, maman" (folk)',bars:'C4:1 C4:1 G4:1 G4:1|A4:1 A4:1 G4:2|F4:1 F4:1 E4:1 E4:1|D4:1 D4:1 C4:2|G4:1 G4:1 F4:1 F4:1|E4:1 E4:1 D4:2|G4:1 G4:1 F4:1 F4:1|E4:1 E4:1 D4:2|C4:1 C4:1 G4:1 G4:1|A4:1 A4:1 G4:2|F4:1 F4:1 E4:1 E4:1|D4:1 D4:1 C4:2'},
  {id:'mary',uk:'«Mary Had a Little Lamb» (народна)',en:'"Mary Had a Little Lamb" (folk)',bars:'E4:1 D4:1 C4:1 D4:1|E4:1 E4:1 E4:2|D4:1 D4:1 D4:2|E4:1 G4:1 G4:2|E4:1 D4:1 C4:1 D4:1|E4:1 E4:1 E4:1 E4:1|D4:1 D4:1 E4:1 D4:1|C4:4'},
  {id:'frere',uk:'«Frère Jacques» (народна)',en:'"Frère Jacques" (folk)',bars:'C4:1 D4:1 E4:1 C4:1|C4:1 D4:1 E4:1 C4:1|E4:1 F4:1 G4:2|E4:1 F4:1 G4:2|G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1|G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1|C4:1 G3:1 C4:2|C4:1 G3:1 C4:2'},
  {id:'clair',uk:'«Au clair de la lune» (народна)',en:'"Au clair de la lune" (folk)',bars:'C4:1 C4:1 C4:1 D4:1|E4:2 D4:2|C4:1 E4:1 D4:1 D4:1|C4:4'},
  {id:'entchen',uk:'«Alle meine Entchen» (народна)',en:'"Alle meine Entchen" (folk)',bars:'C4:1 D4:1 E4:1 F4:1|G4:2 G4:2|A4:1 A4:1 A4:1 A4:1|G4:4|A4:1 A4:1 A4:1 A4:1|G4:4|F4:1 F4:1 F4:1 F4:1|E4:2 E4:2|D4:1 D4:1 D4:1 D4:1|C4:4'},
- {id:'jingle',uk:'«Jingle Bells» (Дж. Пірпонт)',en:'"Jingle Bells" (J. Pierpont)',bars:'E4:1 E4:1 E4:2|E4:1 E4:1 E4:2|E4:1 G4:1 C4:1.5 D4:.5|E4:4'}
+ {id:'jingle',uk:'«Jingle Bells» (Дж. Пірпонт)',en:'"Jingle Bells" (J. Pierpont)',bars:'E4:1 E4:1 E4:2|E4:1 E4:1 E4:2|E4:1 G4:1 C4:1.5 D4:.5|E4:4'},
+ {id:'nich',num:3,cs:[0,2,4,8],uk:'«Ніч яка місячна» (А. Волощенко, В. Овчинников)',en:'"What a Moonlit Night" (A. Voloshchenko, V. Ovchynnikov)',bars:'E5:1 D5:1 C5:1|C5:1 B4:1 A4:1|B4:1 B4:1 B4:1|B4:1 G#4:1 E4:1|E4:1 G#4:1 B4:1|D5:1 C5:1 B4:1|A4:3~|A4:3'},
+ {id:'sosna',num:3,key:-1,cs:[0,5,8,11,15],cl:[0,8,15],uk:'«Горіла сосна, палала» (народна)',en:'"Horila sosna, palala" (Ukrainian folk)',bars:'D4:1 D4:1 E4:1|F4:2 F4:1|E4:2 F4:.5 E4:.5|D4:3_|C4:3|F4:1 F4:1 G4:1|A4:2 F4:1|A4:1 G4:1 F4:1|E4:1 E4:1 F4:1|G4:2 E4:1|G4:1 F4:1 E4:1|D4:1 D4:1 E4:1|F4:2 F4:1|E4:2 E4:1|D4:3'},
+ {id:'kalyna',key:-2,uk:'«Ой, у лузі червона калина» (С. Чарнецький)',en:'"Oi u luzi chervona kalyna" (S. Charnetskyi)',bars:'G4:1 G4:1 Bb4:1 G4:1|A4:.5 Bb4:.5 A4:.5 G4:.5 F#4:1 D4:1|G4:1.5 A4:.5 Bb4:1 A4:1|G4:3 R:1|G4:1 G4:1 C5:1 G4:1|Bb4:.5 A4:.5 G4:.5 F#4:.5 G4:1 D4:1|G4:1.5 A4:.5 Bb4:1 A4:1|G4:2 F4:2'},
+ {id:'shchedryk',num:3,key:-2,uk:'«Щедрик» (М. Леонтович)',en:'"Shchedryk" (M. Leontovych)',bars:'Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1|Bb4:1 A4:.5 Bb4:.5 G4:1'},
+ {id:'wish',num:3,key:1,uk:'«We Wish You a Merry Christmas» (народна)',en:'"We Wish You a Merry Christmas" (traditional)',bars:'D4:1|G4:1 G4:.5 A4:.5 G4:.5 F#4:.5|E4:1 E4:1 E4:1|A4:1 A4:.5 B4:.5 A4:.5 G4:.5|F#4:1 D4:1 D4:1|B4:1 B4:.5 C5:.5 B4:.5 A4:.5|G4:1 E4:1 D4:.5 D4:.5|E4:1 A4:1 F#4:1|G4:2 R:1'},
+ {id:'stezhka',key:1,uk:'«Сонячна стежка» (соль мажор)',en:'"Sunny Path" (G major)',bars:'G4:1 B4:1 A4:1 G4:1|A4:1 C5:1 B4:2|B4:1 D5:1 C5:1 A4:1|G4:1 E4:1 F#4:2|G4:1 B4:1 A4:1 G4:1|A4:1 C5:1 B4:2|A4:1 G4:1 E4:1 F#4:1|G4:4'},
+ {id:'valsyk',num:3,key:-1,cs:[0,4,8],uk:'«Осінній вальс» (ре мінор)',en:'"Autumn Waltz" (D minor)',bars:'A4:2 F4:1|G4:1 F4:1 E4:1|F4:2 D4:1|E4:3|A4:2 F4:1|Bb4:1 A4:1 G4:1|F4:1 E4:1 C#4:1|D4:3'},
+ {id:'vechir',key:-1,uk:'«Тихий вечір» (ре мінор)',en:'"Quiet Evening" (D minor)',bars:'D4:1 E4:1 F4:1 A4:1|G4:1 F4:1 E4:2|F4:1 G4:1 A4:1 F4:1|E4:1 D4:1 C#4:2|D4:1 E4:1 F4:1 A4:1|Bb4:1 A4:.5 G4:.5 A4:2|G4:1 F4:1 E4:1 C#4:1|D4:4'}   // the last three were composed for this app
 ];
-TUNES.forEach(x=>{x.b=parseBars(x.bars);});
-function fragFromBars(bars){
-  const notes=[];let b=0;
-  bars.forEach(bar=>bar.forEach(n=>{notes.push({m:n.m,b,d:n.d});b+=n.d;}));
-  return{notes,num:4,nbars:bars.length,total:b};
+TUNES.forEach(x=>{
+  x.num=x.num||4;x.key=x.key||0;x.ev=[];let b=0;
+  parseBars(x.bars).forEach((bar,i)=>{bar.forEach(n=>{x.ev.push({...n,b});b+=n.d;});if(!i)x.up=b<x.num?b:0;});
+  x.nb=Math.round((b-x.up)/x.num);
+});
+/* full bars a..b of a tune; pre = empty beats before the pickup (they complete its bar, so the beats and the count-in stay in place) */
+function tunePart(x,a,b){
+  const at=k=>k===x.nb?x.up+k*x.num:k*x.num,s=at(a),e=at(b),pre=x.up?x.num-x.up:0,notes=[],rests=[];
+  x.ev.filter(n=>n.b>=s&&n.b<e).forEach(n=>{
+    const bt=n.b-s+pre,q=notes[notes.length-1];
+    if(n.rest)rests.push({b:bt,d:n.d});
+    else if(q&&q.k==='~'&&q.m===n.m){q.seg=(q.seg||[{b:q.b,d:q.d}]).concat({b:bt,d:n.d});q.d+=n.d;q.k=n.k;}
+    else notes.push({...n,b:bt});
+  });
+  const total=e-s+pre;
+  return{notes,rests,num:x.num,key:x.key,pre,nbars:Math.ceil(total/x.num),total,id:x.id+a,
+    cap:()=>`${x[S.lang]||x.uk} · ${fmt(t('mel_bars'),{a:a+1,b})}`};
+}
+function tuneParts(x,level){
+  let c=level===3?x.cs:x.cl||[0,x.nb];if(!c){c=[];for(let k=0;k<=x.nb;k+=2)c.push(k);}
+  return c.slice(1).map((b,i)=>tunePart(x,c[i],b));
 }
 const W7=[0,2,4,5,7,9,11];
 const degM=d=>60+12*Math.floor(d/7)+W7[((d%7)+7)%7];   // scale degree (0 = C4) -> MIDI, C major
-const RHY2=[[1,1,1,1],[2,1,1],[1,1,2],[2,2],[1,2,1]];
-const RHY3=RHY2.concat([[1,1,.5,.5,1],[.5,.5,1,1,1],[1,.5,.5,1,1],[1.5,.5,1,1],[1,1,1.5,.5],[.5,.5,.5,.5,1,1],[2,1,.5,.5]]);
+const RHY=[[1,1,1,1],[2,1,1],[1,1,2],[2,2],[1,2,1]].concat([[1,1,.5,.5,1],[.5,.5,1,1,1],[1,.5,.5,1,1],[1.5,.5,1,1],[1,1,1.5,.5],[.5,.5,.5,.5,1,1],[2,1,.5,.5]]);
 function genFrag(level){
   const bars=2,lo=0,hi=level===1?4:7;
-  const steps=level===1?[1,-1]:level===2?[1,-1,1,-1,2,-2]:[1,-1,1,-1,2,-2,3,-3];
-  const pool=level===1?[[1,1,1,1]]:level===2?RHY2:RHY3;
+  const steps=level===1?[1,-1]:[1,-1,1,-1,2,-2,3,-3];
+  const pool=level===1?[[1,1,1,1]]:RHY;
   const ends=level===1?[[1,1,1,1]]:[[1,1,2],[2,2],[4]];
   let durs=[];for(let k=0;k<bars;k++)durs=durs.concat(k===bars-1?pick(ends):pick(pool));
   const n=durs.length,deg=[pick([0,1,2,3,4].filter(x=>x<=hi))];
@@ -1580,16 +1744,18 @@ function genFrag(level){
   const notes=[];let b=0;durs.forEach((d,i)=>{notes.push({m:degM(deg[i]),b,d});b+=d;});
   return{notes,num:4,nbars:bars,total:b,cap:()=>t('mel_exercise'),id:'g'+Math.random().toString(36).slice(2,7)};
 }
+const myTune=()=>isMel()&&S.tr.level>=3?TUNES.find(x=>x.id===S.tr.tune):null;   // the chosen tune: its fragments go in order
 function libFrag(level){
-  const nb=level===4?2:4,all=[];
-  TUNES.forEach(x=>{for(let s=0;s+nb<=x.b.length;s+=nb)all.push({x,s});});
-  const prev=TR.q&&TR.q.mel?TR.q.mel.id:'';let w,k=0;
-  do{w=pick(all);k++;}while(w.x.id+w.s===prev&&k<20);
-  const f=fragFromBars(w.x.b.slice(w.s,w.s+nb));f.cap=()=>`${w.x[S.lang]||w.x.uk} · ${fmt(t('mel_bars'),{a:w.s+1,b:w.s+nb})}`;
-  f.id=w.x.id+w.s;f.pitches=null;return f;
+  const my=myTune();if(my){const ps=tuneParts(my,level);return ps[TR.n%ps.length];}
+  const all=[];
+  TUNES.forEach(x=>{const seen=new Set();tuneParts(x,level).forEach(f=>{   // a repeated phrase counts once
+    const k=f.notes.map(n=>n.m+':'+n.b+':'+n.d).join(' ');if(!seen.has(k)){seen.add(k);all.push(f);}});});
+  const prev=TR.q&&TR.q.mel?TR.q.mel.id:'';let f,k=0;
+  do{f=pick(all);k++;}while(f.id===prev&&k<20);
+  return f;
 }
 function melQuestion(){
-  const lv=S.tr.level,f=lv>=4?libFrag(lv):genFrag(lv);
+  const lv=S.tr.level,f=lv>=3?libFrag(lv):genFrag(lv);
   f.pitches=new Set(f.notes.map(n=>n.m));
   return{mel:f,id:f.id};
 }
@@ -1620,33 +1786,53 @@ function melGeo(m,flats){
   const SP=[[0,0],[0,1],[1,0],[1,1],[2,0],[3,0],[3,1],[4,0],[4,1],[5,0],[5,1],[6,0]],FP=[[0,0],[1,-1],[1,0],[2,-1],[2,0],[3,0],[4,-1],[4,0],[5,-1],[5,0],[6,-1],[6,0]];
   const [L,acc]=(flats?FP:SP)[pcOf(m)];return{p:(Math.floor(m/12)-1)*7+L,acc};
 }
-function melSVG(f,res,compact,ev){
+function melSVG(f,res,compact,ev,wide){
   const hid=ev&&ev.hide&&ev.hide.size?ev.hide:null,even=!!(hid&&!ev.rhythm);
-  if(even)f={notes:f.notes.map((n,i)=>({m:n.m,b:i,d:1})),num:8,nbars:Math.ceil(f.notes.length/8),total:f.notes.length};   // rhythm hidden: equal spacing, no bars
+  if(even)f={notes:f.notes.map((n,i)=>({m:n.m,p:n.p,acc:n.acc,b:i,d:1})),key:f.key,num:8,nbars:Math.ceil(f.notes.length/8),total:f.notes.length};   // rhythm hidden: equal spacing, no bars
   const lbl=!!res&&res.per.some(p=>p.lbl!==undefined?!!p.lbl:true);
-  const hs=5,yb=72,SH=compact?(lbl?124:98):132,BW=54,LM=74,PAD=12,num=f.num,barW=num*BW+PAD,hr=6.4,N=f.notes.length;
-  const bps=Math.max(1,Math.round(8/num)),nsys=Math.ceil(f.nbars/bps);
-  const W=LM+bps*barW+10,H=nsys*SH-6,Y=p=>yb-(p-30)*hs;
-  const barOf=b=>Math.floor(b/num+1e-9),sysOf=b=>Math.floor(barOf(b)/bps);
-  const xOf=b=>{const br=barOf(b);return LM+(br%bps)*barW+PAD+(b-br*num)*BW;};
+  const hs=5,yb=72,SH=compact?(lbl?124:98):lbl?120:104,PAD=12,num=f.num,pre=f.pre||0,key=f.key||0,LM=74+10*Math.abs(key),hr=6.4,N=f.notes.length;
+  const nfull=f.nbars-(pre?1:0),big=wide&&f.total>=18,up=pre&&nfull>3;   // big: a long fragment on a wide screen takes fewer lines
+  const bps=num===3?(big?4:up||(nfull%3===1&&nfull>1)?2:Math.min(3,nfull)):Math.max(1,Math.round(8/num))*(big?2:1);   // full bars in a line
+  const BW=num===3&&bps===2&&!up?72:54,barW=num*BW+PAD,pw=pre?(num-pre)*BW+PAD:0,nsys=Math.ceil(nfull/bps);
+  const barOf=b=>Math.floor(b/num+1e-9),sysB=br=>Math.max(0,Math.floor((br-(pre?1:0))/bps)),sysOf=b=>sysB(barOf(b));
+  const barX=br=>{const k=br-(pre?1:0);return k<0?LM:LM+(k<bps?pw:0)+(k%bps)*barW;};
+  const barE=br=>barX(br)+PAD+(pre?Math.min(num,f.total-br*num)-(br?0:pre):num)*BW;
+  const W=Math.max(LM+bps*barW,...Array.from({length:f.nbars},(_,br)=>barE(br)))+10,Y=p=>yb-(p-30)*hs;
+  const xOf=b=>{const br=barOf(b);return barX(br)+PAD+(b-(br?br*num:pre))*BW;};
+  const FI=[3,0,4,1,5,2,6],keyAcc=p=>key>0?+FI.slice(0,key).includes(p%7):key<0&&FI.slice(key).includes(p%7)?-1:0;   // sharps: F C G D A E B, flats: backwards
   const parts=[];
   for(let s=0;s<nsys;s++){
-    let g='';
-    for(let k=0;k<5;k++)g+=`<line class="sl" x1="6" x2="${W-4}" y1="${yb-k*10}" y2="${yb-k*10}"/>`;
+    let g='';const brs=Array.from({length:f.nbars},(_,br)=>br).filter(br=>sysB(br)===s),sx2=even?W-4:barE(brs[brs.length-1])+6;
+    for(let k=0;k<5;k++)g+=`<line class="sl" x1="6" x2="${sx2}" y1="${yb-k*10}" y2="${yb-k*10}"/>`;
     g+=`<line class="bar" x1="6" x2="6" y1="${yb-40}" y2="${yb}"/><text class="clef" x="10" y="${yb-5}" font-size="46">𝄞</text>`;
+    (key>0?[38,35,39,36,33,37,34]:[34,37,33,36,32,35,31]).slice(0,Math.abs(key)).forEach((p,k)=>{g+=`<text class="ks" x="${50+10*k}" y="${Y(p)+6.5}">${key>0?'♯':'♭'}</text>`;});
     if(s===0&&!even)g+=`<text class="ts" x="${LM-20}" y="${yb-22}">${num}</text><text class="ts" x="${LM-20}" y="${yb-2}">4</text>`;
-    const b0=s*bps,b1=Math.min(f.nbars,b0+bps);
-    for(let br=b0;br<b1;br++){const x=LM+(br-b0+1)*barW;if(even&&br!==f.nbars-1)continue;
+    for(const br of brs){const x=barE(br);if(even&&br!==f.nbars-1)continue;
       g+=br===f.nbars-1?`<line class="bar" x1="${x-5}" x2="${x-5}" y1="${yb-40}" y2="${yb}"/><line class="bar" style="stroke-width:3.6" x1="${x-1}" x2="${x-1}" y1="${yb-40}" y2="${yb}"/>`:`<line class="bar" x1="${x}" x2="${x}" y1="${yb-40}" y2="${yb}"/>`;}
     g+=`<line class="ph" data-s="${s}" x1="0" x2="0" y1="${yb-56}" y2="${yb+34}"/>`;
     parts.push(g);
   }
-  const geo=f.notes.map((n,i)=>hid&&hid.has(i)?{p:34,acc:0}:melGeo(n.m,S.flats)),grp=new Array(N).fill(null);
+  const geo=f.notes.map((n,i)=>hid&&hid.has(i)?{p:34,acc:0}:n.p!=null?{p:n.p,acc:n.acc}:melGeo(n.m,key?key<0:S.flats)),grp=new Array(N).fill(null);
+  const low=f.notes.map((n,i)=>sysOf(n.seg?n.seg[n.seg.length-1].b:n.b)===nsys-1?Y(geo[i].p)+(n.seg||n.k==='_'||(i&&f.notes[i-1].k==='_')?17:9):0);
+  const H=(nsys-1)*SH+Math.max(SH-6,...low);   // the last line is as high as its lowest note needs
+  const inBar={};   // accidentals: only what differs from the key signature and from the earlier accidentals of the bar
+  geo.forEach((g,i)=>{if(hid&&hid.has(i))return;const k=barOf(f.notes[i].b)+':'+g.p,now=even||inBar[k]===undefined?keyAcc(g.p):inBar[k];
+    g.sign=g.acc===now?'':g.acc>0?'♯':g.acc<0?'♭':'♮';inBar[k]=g.acc;});
   for(let i=0;i<N-1;i++){const a=f.notes[i],b=f.notes[i+1];
-    if(a.d===.5&&b.d===.5&&Number.isInteger(a.b)){const dir=(geo[i].p+geo[i+1].p)/2>=34?'down':'up';grp[i]=grp[i+1]={a:i,b:i+1,dir};i++;}}
+    if(a.d===.5&&b.d===.5&&Number.isInteger(a.b)&&b.b===a.b+.5){const dir=(geo[i].p+geo[i+1].p)/2>=34?'down':'up';grp[i]=grp[i+1]={a:i,b:i+1,dir};i++;}}
   const stemX=(x,dir,i)=>hid&&hid.has(i)?(dir==='up'?x+8:x-8):dir==='up'?x+hr-.8:x-hr+.8,tipY=(yc,dir)=>dir==='up'?yc-33:yc+33;
-  f.notes.forEach((n,i)=>{
-    const {p,acc}=geo[i],x=xOf(n.b),yc=Y(p),dir=grp[i]?grp[i].dir:p>=34?'down':'up',cls=res?res.per[i].cls:'',hq=hid&&hid.has(i);
+  const arc=(x1,x2,y1,y2,dir)=>{const v=dir==='up'?1:-1,h=8+Math.min(7,(x2-x1)/6);return`<path class="tie" d="M${x1} ${y1+8*v} C${x1+(x2-x1)*.25} ${y1+h*v} ${x2-(x2-x1)*.25} ${y2+h*v} ${x2} ${y2+8*v}"/>`;};
+  const join=(b1,b2,p1,p2,dir)=>{const s1=sysOf(b1),s2=sysOf(b2),x1=xOf(b1)+3,x2=xOf(b2)-3,y1=Y(p1),y2=Y(p2);   // a tie or a slur, in two halves over a line break
+    if(s1===s2)parts[s1]+=arc(x1,x2,y1,y2,dir);else{parts[s1]+=arc(x1,barE(barOf(b1)),y1,y1,dir);parts[s2]+=arc(LM-14,x2,y2,y2,dir);}};
+  (f.rests||[]).forEach(r=>{
+    const all=r.d===num,x=all?(barX(barOf(r.b))+barE(barOf(r.b)))/2:xOf(r.b),y=yb-20;
+    parts[sysOf(r.b)]+=`<g class="rest">`+(all||r.d>=4?`<rect x="${x-7}" y="${y-10}" width="14" height="5"/>`:r.d>=2?`<rect x="${x-7}" y="${y-5}" width="14" height="5"/>`
+      :r.d>=1?`<path d="M${x-3} ${y-15} L${x+4} ${y-6} C${x} ${y-2} ${x} ${y+2} ${x+5} ${y+8} C${x-1} ${y+5} ${x-4} ${y+8} ${x+1} ${y+15} C${x-8} ${y+9} ${x-6} ${y+2} ${x+1} ${y+4} L${x-4} ${y-3} C${x} ${y-7} ${x} ${y-10} ${x-3} ${y-15}Z"/>`
+      :`<circle cx="${x-3}" cy="${y-5}" r="2.6"/><path class="rs" d="M${x-3} ${y-4} Q${x+2} ${y-2} ${x+5} ${y-7} L${x} ${y+10}"/>`)
+      +([.75,1.5,3].includes(r.d)&&!all?`<circle cx="${x+11}" cy="${y-5}" r="1.9"/>`:'')+'</g>';
+  });
+  f.notes.forEach((note,i)=>(note.seg||[note]).forEach((n,sg)=>{   // a tied note is drawn as several heads
+    const {p}=geo[i],acc=sg?'':geo[i].sign,x=xOf(n.b),yc=Y(p),dir=grp[i]?grp[i].dir:p>=34?'down':'up',cls=res?res.per[i].cls:'',hq=hid&&hid.has(i);
     let s=`<g class="mn ${cls}${hq?' hid':''}" data-i="${i}">`;
     if(hq){const wd=n.d>=4?22:18;s+=`<rect class="hq${n.d>=2&&!even?' open':''}" x="${x-wd/2}" y="${yc-9}" width="${wd}" height="18" rx="4"/><text class="hqt" x="${x}" y="${yc+4.5}">?</text>`;
       if(!even&&n.d<4){const sx=dir==='up'?x+wd/2-1:x-wd/2+1,ty=tipY(yc,dir);s+=`<line class="sm" x1="${sx}" x2="${sx}" y1="${yc+(dir==='up'?-9:9)}" y2="${ty}"/>`;
@@ -1655,7 +1841,7 @@ function melSVG(f,res,compact,ev){
       s+='</g>';parts[sysOf(n.b)]+=s;return;}
     for(let q=28;q>=p;q-=2)s+=`<line class="ledg" x1="${x-11}" x2="${x+11}" y1="${Y(q)}" y2="${Y(q)}"/>`;
     for(let q=40;q<=p;q+=2)s+=`<line class="ledg" x1="${x-11}" x2="${x+11}" y1="${Y(q)}" y2="${Y(q)}"/>`;
-    if(acc)s+=`<text class="ac" x="${x-hr-10}" y="${yc+6.5}" text-anchor="middle">${acc>0?'♯':'♭'}</text>`;
+    if(acc)s+=`<text class="ac" x="${x-hr-10}" y="${yc+6.5}" text-anchor="middle">${acc}</text>`;
     const open=n.d>=2,whole=n.d>=4;
     s+=`<ellipse class="${open?'ho':'hd'}" cx="${x}" cy="${yc}" rx="${whole?7.4:hr}" ry="${whole?5.2:4.7}" transform="rotate(-20 ${x} ${yc})"/>`;
     if(!whole&&!even){const sx=stemX(x,dir),ty=tipY(yc,dir);
@@ -1664,44 +1850,55 @@ function melSVG(f,res,compact,ev){
     if(!even&&[.75,1.5,3].includes(n.d))s+=`<circle class="dt" cx="${x+hr+5.5}" cy="${yc+(p%2===0?-hs:0)}" r="1.9"/>`;
     s+='</g>';
     const k=sysOf(n.b);parts[k]+=s;
-    if(res){const pr=res.per[i],ms=pr.lbl!==undefined?pr.lbl:pr.dev==null?'×':(pr.dev>=0?'+':'−')+Math.abs(Math.round(pr.dev*100)*10);
+    if(res&&!sg){const pr=res.per[i],ms=pr.lbl!==undefined?pr.lbl:pr.dev==null?'×':(pr.dev>=0?'+':'−')+Math.abs(Math.round(pr.dev*100)*10);
       if(ms)parts[k]+=`<text class="dv${pr.off?' off':''}${pr.oct?' oct':''}" x="${x}" y="${yb+50}">${ms}</text>`;}
-  });
+  }));
+  if(!even)f.notes.forEach((n,i)=>{const d=geo[i].p>=34?'down':'up',nx=f.notes[i+1];
+    (n.seg||[]).slice(1).forEach((b,k)=>join(n.seg[k].b,b.b,geo[i].p,geo[i].p,d));
+    if(n.k==='_'&&nx&&!(hid&&(hid.has(i)||hid.has(i+1))))join(n.seg?n.seg[n.seg.length-1].b:n.b,nx.b,geo[i].p,geo[i+1].p,d);});
   for(let i=0;i<N-1;i++)if(grp[i]&&grp[i].a===i){const g=grp[i],a=f.notes[g.a],b=f.notes[g.b],ya=tipY(Y(geo[g.a].p),g.dir),yb2=tipY(Y(geo[g.b].p),g.dir),sh=g.dir==='up'?2.1:-2.1;
     if(even)continue;parts[sysOf(a.b)]+=`<line class="bm" x1="${stemX(xOf(a.b),g.dir,g.a)}" y1="${ya+sh}" x2="${stemX(xOf(b.b),g.dir,g.b)}" y2="${yb2+sh}"/>`;}
-  let o=`<svg class="melsvg" viewBox="0 0 ${W} ${H}" role="img">`;
+  let o=`<svg class="melsvg" viewBox="0 0 ${W} ${H}" role="img"${big?` style="max-width:${Math.round(W*1.1)}px"`:''}>`;
   parts.forEach((g,s)=>{o+=`<g transform="translate(0 ${s*SH})">${g}</g>`;});
-  return{svg:o+'</svg>',lay:{xOf,sysOf,nsys,SH,yb}};
+  return{svg:o+'</svg>',lay:{xOf,sysOf,nsys,SH,H,yb}};
 }
 
 /* running a fragment: count-in bar, metronome, recording of presses or microphone events */
 const MEL={ear:{listens:0,played:[],t0:0,tm:null},frag:null,state:'idle',attempt:0,run:false,events:[],t0:0,spb:1,nextBeat:0,nBeats:0,endT:0,tm:null,raf:0,res:null,best:null,lis:[],lay:null,cur:-1};
 function melClick(time,acc){
   const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=acc?1568:1046;
-  g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(acc?.9:.6,time+.002);g.gain.exponentialRampToValueAtTime(.0001,time+.05);
+  g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime((acc?.9:.6)*(S.tr.metroVol||1),time+.002);g.gain.exponentialRampToValueAtTime(.0001,time+.05);
   o.connect(g);g.connect(master);o.start(time);o.stop(time+.06);
 }
 const MQM=matchMedia('(max-width:880px), (orientation:landscape) and (max-height:520px)');
 const melMob=()=>MQM.matches;
+const melFl=m=>{const f=MEL.frag,n=f&&f.notes.find(x=>x.acc&&pcOf(x.m)===pcOf(m));return n?n.acc<0:f&&f.key?f.key<0:undefined;};   // name a note as the staff spells it
 const melTitleText=()=>(melMob()&&TR.len?`${Math.min(TR.n+1,TR.len)}/${TR.len} · `:'')+MEL.frag.cap();
-function melDraw(res){const r=melSVG(MEL.frag,res,melMob()&&!document.body.classList.contains('kbhide'),earView());MEL.lay=r.lay;$('#melStaff').innerHTML=r.svg;$('#melTitle').textContent=melTitleText();MEL.cur=-1;}
+const melWide=()=>$('#melStaff').clientWidth>=640;
+function melDraw(res){MEL.wide=melWide();const r=melSVG(MEL.frag,res,melMob()&&!document.body.classList.contains('kbhide'),earView(),MEL.wide);MEL.lay=r.lay;$('#melStaff').innerHTML=r.svg;$('#melTitle').textContent=melTitleText();MEL.cur=-1;}
 function melRedraw(){if(!MEL.frag||!isMel())return;if(MEL.state==='play'&&MEL.fr&&melFreeM())melFreeDraw();else if(MEL.state!=='count'&&MEL.state!=='play')melDraw(MEL.res);}
 /* phone layout: classes on <body>, CSS does the rest */
 function melLayout(){
-  const on=isMel(),b=document.body;b.classList.toggle('melmode',on);
+  const on=isMel(),b=document.body;b.classList.toggle('melmode',on||isBA());b.classList.toggle('bamode',isBA());
   b.classList.toggle('kbhide',on&&S.tr.input==='mic'&&S.tr.kbHide!==false&&!TR.kbPeek);
   document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px');
+}
+function melStrip(){   // sizes of the pinned card; on a computer its settings row (--melbar) scrolls away
+  const c=$('#melCard'),st=document.documentElement.style;st.setProperty('--strip',c.offsetHeight+'px');
+  st.setProperty('--melbar',c.offsetHeight?Math.max(0,Math.round($('#melTitle').getBoundingClientRect().top-c.getBoundingClientRect().top)-4)+'px':'0px');
 }
 function melFocus(){if(!melMob())return;const c=$('#melCard'),top=c.getBoundingClientRect().top+scrollY-$('nav').offsetHeight;if(Math.abs(scrollY-top)>4)scrollTo({top,behavior:'smooth'});}
 function melKbToggle(){S.tr.kbHide=!document.body.classList.contains('kbhide');TR.kbPeek=false;saveS();melLayout();melRenderPanel();melRedraw();}
 function melCur(i){
   if(i===MEL.cur)return;MEL.cur=i;
   $$('#melStaff .mn').forEach(g=>g.classList.toggle('cur',+g.dataset.i===i));
+  const st=$('#melStaff');if(i>=0&&MEL.lay&&MEL.frag.notes[i]&&st.scrollHeight>st.clientHeight+4)   // phone: the line being played goes to the top
+    st.scrollTop=MEL.lay.sysOf(MEL.frag.notes[i].b)*st.firstElementChild.clientHeight*MEL.lay.SH/MEL.lay.H;
 }
 function melReset(frag){
   melAbort(true);MEL.frag=frag;MEL.state='idle';MEL.attempt=0;MEL.res=null;MEL.best=null;MEL.fr=null;
   clearTimeout(MEL.ear.tm);MEL.ear={listens:0,played:[],t0:performance.now(),tm:null};
-  melDraw();melRenderPanel();melLegend();
+  $('#melStaff').scrollTop=0;melDraw();melRenderPanel();melLegend();
 }
 function melLegend(){
   if(earOn()){const each=earChk()==='each',L=[['var(--green)',t(each?'ear_l_ok1':'ear_l_ok')],['#E58A00',t(each?'ear_l_fix':'ear_l_oct')],['var(--red)',t('ear_l_bad')]];
@@ -1757,7 +1954,7 @@ async function melStart(){
   if(earEnd()&&MEL.state==='play'){earFinish();return;}
   if(earEnd()&&MEL.state==='done'){MEL.state='idle';MEL.res=null;MEL.ear.played=[];melDraw();melRenderPanel();return;}
   if(S.tr.input==='mic'&&!MIC.on){await micStart();if(!MIC.on)return;}
-  melStopListen();MD_RESET();melFocus();
+  melStopListen();MD_RESET();melFocus();$('#melStaff').scrollTop=0;
   if(earEnd()){earStart();return;}
   if(melFreeM()){melFreeStart();return;}
   const f=MEL.frag;MEL.spb=60/(S.tr.bpm||60);MEL.events=[];MEL.res=null;MEL.state='count';MEL.run=true;
@@ -1774,17 +1971,17 @@ function melSched(){
 }
 function melFrame(){
   if(!MEL.run)return;
-  const f=MEL.frag,now=AC.currentTime,b=(now-MEL.t0)/MEL.spb,ci=b>=0&&b<f.num;
-  if(b>=f.num&&MEL.state==='count'){MEL.state='play';const m=$('#melMsg');if(m)m.textContent=t('mel_play');}
+  const f=MEL.frag,now=AC.currentTime,b=(now-MEL.t0)/MEL.spb,pre=f.pre||0,ci=b>=0&&b<f.num+pre;   // with a pickup the count goes on up to it
+  if(b>=f.num+pre&&MEL.state==='count'){MEL.state='play';const m=$('#melMsg');if(m)m.textContent=t('mel_play');}
   const big=$('#melBig'),dots=$$('#melDots i'),dr=$('#melDots');
   const bi=b<0?-1:Math.floor(b)%f.num;
-  if(big)big.textContent=ci?String(Math.floor(b)+1):'';
+  if(big)big.textContent=ci?String(bi+1):'';
   if(dr)dr.classList.toggle('ci',ci);
   dots.forEach((d,i)=>d.classList.toggle('on',i===bi));
   const pb=b-f.num;
   $$('#melStaff .ph').forEach(l=>l.classList.remove('on'));
-  if(pb>=-.001&&pb<=f.total+.2&&MEL.lay){
-    const s=MEL.lay.sysOf(Math.min(pb,f.total-.001)),x=MEL.lay.xOf(Math.min(Math.max(pb,0),f.total-.001))-11;
+  if(pb>=pre-.001&&pb<=f.total+.2&&MEL.lay){
+    const s=MEL.lay.sysOf(Math.min(pb,f.total-.001)),x=MEL.lay.xOf(Math.min(Math.max(pb,pre),f.total-.001))-11;
     const l=$(`#melStaff .ph[data-s="${s}"]`);if(l){l.setAttribute('x1',x);l.setAttribute('x2',x);l.classList.add('on');}
     let ci2=-1;f.notes.forEach((n,i)=>{if(pb>=n.b-.001&&pb<n.b+n.d)ci2=i;});melCur(ci2);
   }else melCur(-1);
@@ -1823,11 +2020,11 @@ function melStopListen(){earStopSeq();MEL.lis.forEach(clearTimeout);MEL.lis=[];i
 function melListen(k){
   if(!MEL.frag||(MEL.run&&!(earOn()&&melFreeM())))return;melStopListen();if(!ensureAudio())return;
   const ear=earOn()&&MEL.state!=='done';if(ear){MEL.ear.listens++;const b=$('#earLis');if(b)b.textContent=t('ear_lis')+' · '+MEL.ear.listens;}
-  const spb=60/((S.tr.bpm||60)*(k||1)),cur=!(ear&&S.tr.earRhy===false);
+  const spb=60/((S.tr.bpm||60)*(k||1)),pre=MEL.frag.pre||0,cur=!(ear&&S.tr.earRhy===false);
   MEL.frag.notes.forEach((n,i)=>{let id=null;
-    MEL.lis.push(setTimeout(()=>{id=noteOn(n.m);if(id)TR.seqIds.add(id);if(cur)melCur(i);},n.b*spb*1000));
-    MEL.lis.push(setTimeout(()=>{if(id)noteOff(id);},(n.b+n.d*.9)*spb*1000));});
-  MEL.lis.push(setTimeout(()=>melCur(-1),MEL.frag.total*spb*1000));
+    MEL.lis.push(setTimeout(()=>{id=noteOn(n.m);if(id)TR.seqIds.add(id);if(cur)melCur(i);},(n.b-pre)*spb*1000));
+    MEL.lis.push(setTimeout(()=>{if(id)noteOff(id);},(n.b-pre+n.d*.9)*spb*1000));});
+  MEL.lis.push(setTimeout(()=>melCur(-1),(MEL.frag.total-pre)*spb*1000));
 }
 function melRoundSummary(){
   $('#trProg').style.width='100%';
@@ -1859,8 +2056,8 @@ function melFreeEvent(e){
   let msg='';
   if(ok){fr.st[i]=fr.errs[i]?'warn':'ok';fr.on[i]=e.t-(e.k==='leg'?CFG.legC:0);fr.cur++;}
   else{fr.errs[i]++;fr.st[i]='bad';
-    if(stay)msg=fmt(t('mel_again'),{x:full(e.m)});
-    else{fr.on[i]=e.t;fr.cur++;msg=fmt(t('mel_wrongn'),{x:full(e.m),y:full(want)});}}
+    if(stay)msg=fmt(t('mel_again'),{x:full(e.m,melFl(e.m))});
+    else{fr.on[i]=e.t;fr.cur++;msg=fmt(t('mel_wrongn'),{x:full(e.m,melFl(e.m)),y:full(want,melFl(want))});}}
   if(fr.cur>=N){fr.tEnd=e.t;melFreeFinish();return;}
   melFreeDraw();const m=$('#melMsg');if(m)m.textContent=msg||fmt(t('mel_play_f'),{n:fr.cur+1,len:N});
 }
@@ -2030,6 +2227,352 @@ function melMicTick(){
   if(r.on&&MEL.run&&melFreeM()&&MEL.fr&&MEL.fr.cur<MEL.frag.notes.length&&MD.lastEmit===MEL.frag.notes[MEL.fr.cur].m&&tn-MD.last>.8){const m=$('#melMsg');if(m&&m.textContent!==t('mic_rel'))m.textContent=t('mic_rel');}
 }
 
+/* ---------------- bass and chord: sight-reading on the left keyboard ---------------- */
+/* the app waits for the right button. The spelling of the chords, the chord names above the first chord and the basses follow Viktor's scores (docs/funkcional.md) */
+const isBA=()=>S.tr.hand==='lh'&&S.tr.taskL==='ba';
+const BACH={C:'G3 C4 E4',F:'A3 C4 F4',G:'G3 B3 D4',Bb:'F3 Bb3 D4',Eb:'G3 Bb3 Eb4',D:'A3 D4 F#4',A:'A3 C#4 E4',Am:'A3 C4 E4',Em:'G3 B3 E4',Dm:'A3 D4 F4',Gm:'G3 Bb3 D4',Cm:'G3 C4 Eb4',Bm:'F#3 B3 D4',
+  G7:'F3 B3 D4',C7:'Bb3 C4 E4',D7:'A3 C4 D4',A7:'G3 A3 E4',E7:'G#3 D4 E4',B7:'A3 B3 D#4',F7:'A3 Eb4 F4'};
+/* bars: "A2" = a bass (octave 2 or 3), "Am" = a chord, "C3+C" = together, "-" = a rest, ":1" = its length in quarters instead of u. The last chord is the tonic.
+   A seventh chord stands only before a minor chord; before a major one it is a plain major (Viktor, 30.11.2026) */
+const BAX=[
+ {id:'c2',key:0,num:2,u:1,bpm:72,s:'C3 C|C3 C|F2 F|F2 F|G2 G|G2 G|C3 C|C3 C'},
+ {id:'am3',key:0,num:3,u:1,bpm:84,s:'A2 Am Am|A2 Am Am|D3 Dm Dm|A2 Am Am|E3 E7 E7|E3 E7 E7|A2 Am Am|A2 Am -'},
+ {id:'c4',key:0,num:4,u:1,bpm:80,s:'C3 C G2 C|A2 Am E3 Am|D3 Dm A2 Dm|G2 G D3 G|C3 C G2 C|F2 F C3 F|G2 G D3 G|C3 C C3 -'},
+ {id:'g3',key:1,num:3,u:1,bpm:92,s:'G2 G G|D3 G G|E3 Em Em|B2 Em Em|C3 C C|G2 C C|D3 D D|A2 D D|G2 G G|E3 Em Em|C3 C C|G2 G G|A2 Am Am|D3 D D|G2 G G|G2 G -'},
+ {id:'em2',key:1,num:2,u:.5,bpm:60,s:'E3 Em B2 Em|A2 Am E3 Am|E3 Em B2 Em|B2 B7 F#2 B7|E3 Em B2 Em|A2 Am E3 Am|B2 B7 F#2 B7|E3 Em E3:1'},
+ {id:'f2',key:-1,num:2,u:.5,bpm:66,s:'F2 F C3 F|F2 F C3 F|D3 Dm A2 Dm|D3 Dm A2 Dm|G2 Gm D3 Gm|G2 Gm D3 Gm|C3 C G2 C|C3 C G2 C|F2 F C3 F|D3 Dm A2 Dm|Bb2 Bb F2 Bb|F2 F C3 F|G2 Gm D3 Gm|C3 C G2 C|F2 F C3 F|F2+F:1 F2+F:1'},
+ {id:'dm4',key:-1,num:4,u:1,bpm:92,s:'D3 Dm A2 Dm|G2 Gm D3 Gm|C3 C G2 C|F2 F C3 F|Bb2 Bb F2 Bb|G2 Gm D3 Gm|A2 A7 E3 A7|D3 Dm D3+Dm -'},
+ {id:'am4',key:0,num:4,u:1,bpm:92,s:'A2 Am E3 Am|D3 Dm G2 G|C3 C F2 F|E3 E7 B2 E7|A2 Am E3 Am|D3 Dm A2 Am|D3 Dm E3 E7|A2 Am A2+Am -'},
+ {id:'d3',key:2,num:3,u:1,bpm:108,s:'D3 D D|A2 D D|G2 G G|D3 G G|A2 A A|E3 A A|D3 D D|A2 D D|B2 Bm Bm|F#2 Bm Bm|E3 Em Em|B2 Em Em|A2 A A|E3 A A|D3 D D|D3 D D3+D'},
+ {id:'bb4',key:-2,num:4,u:1,bpm:96,s:'Bb2 Bb F2 Bb|G2 Gm D3 Gm|Eb3 Eb Bb2 Eb|F2 F C3 F|Bb2 Bb D3 D7|G2 Gm Eb3 Eb|C3 Cm F2 F|Bb2 Bb Bb2+Bb -'}
+];
+const baNote=s=>{const L='CDEFGAB'.indexOf(s[0]),acc=s[1]==='#'?1:s[1]==='b'?-1:0;return{p:+s.slice(-1)*7+L,acc,pc:([0,2,4,5,7,9,11][L]+acc+12)%12};};
+const baChord=c=>({type:/7$/.test(c)?'7':/m$/.test(c)?'m':'M',pc:baNote(c.replace(/[m7]$/,'')+'4').pc,ns:BACH[c].split(' ').map(baNote),name:c.replace('b','♭').replace('#','♯')});
+function baParse(x){   // events {br: bar, b: start and d: length in quarters, bass, ch, rest, lab: the chord name, only where the chord changes}
+  if(x.ev)return x.ev;
+  const ev=[];let last='';
+  x.s.split('|').forEach((bar,br)=>{let b=br*x.num;
+    bar.split(' ').forEach(tok=>{const [w,len]=tok.split(':'),e={br,b,d:len?+len:x.u};
+      if(w==='-')e.rest=true;
+      else w.split('+').forEach(k=>{if(/[23]$/.test(k))e.bass=baNote(k);else{e.ch=baChord(k);if(k!==last)e.lab=e.ch.name;last=k;}});
+      ev.push(e);b+=e.d;});});
+  return x.ev=ev;
+}
+const baCurEx=()=>BAX.find(x=>x.id===S.tr.ba)||BAX[0];
+const baName=x=>{const c=baParse(x).filter(e=>e.ch).pop().ch;return`${BAX.indexOf(x)+1}. ${nm(c.pc,KEYFLAT(c.pc))} ${t(c.type==='m'?'l_m':'l_M')}, ${x.num}/4`;};
+
+/* one bass staff; q.res marks what is played: ok = the first try, warn = after a mistake or a hint */
+function baSVG(x,res,wide){
+  const ev=baParse(x),hs=5,hr=6.4,yb=90,SH=134,Y=p=>yb-(p-18)*hs,LM=74+10*Math.abs(x.key),nb=x.s.split('|').length;
+  const PAD=x.num===4?24:26,barW=x.u<1?x.num*72+PAD:x.num*(x.num===4?40:44)+PAD,per=[8,4,2,1].find(n=>n<=nb&&LM+n*barW<=(wide?840:560));
+  const W=LM+per*barW+10,nsys=Math.ceil(nb/per),sysOf=br=>Math.floor(br/per),xOf=e=>LM+(e.br%per)*barW+PAD+(e.b-e.br*x.num)*(barW-PAD)/x.num;
+  const FI=[3,0,4,1,5,2,6],keyAcc=p=>x.key>0?+FI.slice(0,x.key).includes(p%7):x.key<0&&FI.slice(x.key).includes(p%7)?-1:0,cls=i=>res&&res[i]||'';
+  const parts=[];
+  for(let s=0;s<nsys;s++){
+    const brs=Array.from({length:nb},(_,k)=>k).filter(br=>sysOf(br)===s),end=LM+brs.length*barW;let g='';
+    for(let k=0;k<5;k++)g+=`<line class="sl" x1="6" x2="${end}" y1="${yb-k*10}" y2="${yb-k*10}"/>`;
+    g+=`<line class="bar" x1="6" x2="6" y1="${yb-40}" y2="${yb}"/><g class="clef" transform="translate(0 ${yb})"><path d="M11 -30C11 -37 16 -41 22.5 -41C30 -41 35 -36 35 -28.5C35 -17 25 -8.5 11.5 -4L11 -5.4C22 -10.5 29.3 -18 29.3 -28.5C29.3 -35.5 26.5 -39.3 21.5 -39.3C17.5 -39.3 14.3 -37.4 13.6 -34.2Z"/><circle cx="15.2" cy="-30.4" r="4.2"/><circle cx="40" cy="-35" r="2.3"/><circle cx="40" cy="-25" r="2.3"/></g>`;
+    (x.key>0?[24,21]:[20,23]).slice(0,Math.abs(x.key)).forEach((p,k)=>{g+=`<text class="ks" x="${51+10*k}" y="${Y(p)+6.5}">${x.key>0?'♯':'♭'}</text>`;});
+    if(s===0)g+=`<text class="ts" x="${LM-16}" y="${yb-22}">${x.num}</text><text class="ts" x="${LM-16}" y="${yb-2}">4</text>`;
+    else g+=`<text class="bn" x="6" y="${yb-52}">${brs[0]+1}</text>`;
+    brs.forEach((br,k)=>{const q=LM+(k+1)*barW;
+      g+=br===nb-1?`<line class="bar" x1="${q-5}" x2="${q-5}" y1="${yb-40}" y2="${yb}"/><line class="bar" style="stroke-width:3.6" x1="${q-1}" x2="${q-1}" y1="${yb-40}" y2="${yb}"/>`:`<line class="bar" x1="${q}" x2="${q}" y1="${yb-40}" y2="${yb}"/>`;});
+    parts.push(g);
+  }
+  let inBar={},bar=-1;
+  ev.forEach((e,i)=>{
+    const cx=xOf(e);if(e.br!==bar){bar=e.br;inBar={};}
+    if(e.rest){const y=yb-20;parts[sysOf(e.br)]+=`<g class="rest"><path d="M${cx-3} ${y-15} L${cx+4} ${y-6} C${cx} ${y-2} ${cx} ${y+2} ${cx+5} ${y+8} C${cx-1} ${y+5} ${cx-4} ${y+8} ${cx+1} ${y+15} C${cx-8} ${y+9} ${cx-6} ${y+2} ${cx+1} ${y+4} L${cx-4} ${y-3} C${cx} ${y-7} ${cx} ${y-10} ${cx-3} ${y-15}Z"/></g>`;return;}
+    let g='';
+    const ns=[...(e.bass?[e.bass]:[]),...(e.ch?e.ch.ns:[])],n=ns.length,lo=ns[0].p,hi=ns[n-1].p,bm=e.d<1,down=e.ch||bm||lo>=22,sx=down?cx-hr+.8:cx+hr-.8;
+    const X=ns.map((a,k)=>k<n-1&&ns[k+1].p-a.p===1?cx-2*hr+1.4:cx),two=X.some(v=>v<cx);   // a second: the lower head is on the other side of the stem
+    for(let q=28;q<=hi;q+=2)g+=`<line class="ledg" x1="${cx-(X.some((v,k)=>v<cx&&ns[k].p>=q)?22:11)}" x2="${cx+11}" y1="${Y(q)}" y2="${Y(q)}"/>`;
+    ns.forEach((a,k)=>{const now=inBar[a.p]===undefined?keyAcc(a.p):inBar[a.p];
+      if(a.acc!==now)g+=`<text class="ac" x="${(two&&ns.some((c,j)=>X[j]<cx&&Math.abs(c.p-a.p)<3)?cx-3*hr+1.4:cx-hr)-8}" y="${Y(a.p)+6.5}">${a.acc>0?'♯':a.acc<0?'♭':'♮'}</text>`;
+      inBar[a.p]=a.acc;
+      g+=`<ellipse class="hd" cx="${X[k]}" cy="${Y(a.p)}" rx="${hr}" ry="4.7" transform="rotate(-20 ${X[k]} ${Y(a.p)})"/>`;});
+    let tip=down?Y(lo)+33:Y(hi)-33;
+    if(e.ch&&!e.bass&&!bm)tip=Y(hi)+33>Y(lo)+18?Y(hi)+33:Y(lo)+18;
+    if(bm){   // eighths in pairs: a bass and a chord
+      const first=Number.isInteger(e.b),y1=Math.max(Y((first?e:ev[i-1]).bass.p)+27,yb+2);tip=first?y1:y1-6;
+      if(first)parts[sysOf(e.br)]+=`<line class="bm" x1="${sx-.8}" y1="${y1-2}" x2="${xOf(ev[i+1])-hr+1.6}" y2="${y1-8}"/>`;
+    }
+    g+=`<line class="sm" x1="${sx}" x2="${sx}" y1="${down?Y(hi)+1:Y(lo)-1}" y2="${tip}"/>`;
+    parts[sysOf(e.br)]+=`<g class="mn ${cls(i)}" data-i="${i}">${g}</g>`+(e.lab?`<text class="cl" x="${cx}" y="${yb-74}">${S.tr.chl==='type'?e.ch.type:e.lab}</text>`:'');
+  });
+  const H=nsys*SH;
+  return{svg:`<svg class="melsvg basvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${baName(x)}" style="max-width:${Math.round(W*1.1)}px">${parts.map((g,s)=>`<g transform="translate(0 ${s*SH})">${g}</g>`).join('')}</svg>`,sysOf:i=>sysOf(ev[i].br),SH,H};
+}
+function baDraw(){
+  const q=TR.q;if(!q||!q.ba)return;
+  TR.baWide=melWide();q.lay=baSVG(q.ba,q.res,TR.baWide);$('#melStaff').innerHTML=q.lay.svg;baSize();baCur(q.done?-1:q.i);
+}
+function baSize(){const q=TR.q,g=$('#melStaff svg');if(q&&q.lay&&g&&g.clientHeight)$('#melStaff').style.setProperty('--ba2',Math.ceil(2*g.clientHeight*q.lay.SH/q.lay.H)+'px');}   // phone: two lines are seen
+function baCur(i){
+  const q=TR.q,st=$('#melStaff');$$('#melStaff .mn').forEach(g=>g.classList.toggle('cur',+g.dataset.i===i));
+  if(i>=0&&st.firstElementChild&&st.scrollHeight>st.clientHeight+4)st.scrollTop=q.lay.sysOf(i)*st.firstElementChild.clientHeight*q.lay.SH/q.lay.H;
+}
+function baStart(){
+  const x=baCurEx(),ev=baParse(x);
+  TR.q={ba:x,ev,i:-1,res:[],left:new Set(),miss:new Set(),done:false,msg:S.tr.input==='mic'?'ba_startm':'ba_start',mc:''};TR.bm={n:0,w:0,u:0};   // answers by the microphone, other sounds heard, not clear
+  TR.len=ev.filter(e=>!e.rest).length;TR.lock=false;TR.kbPeek=false;
+  melLayout();$('#melStaff').scrollTop=0;baStep();baRender();
+  TR.showLab=false;drawTrKb();
+}
+function baStep(){   // to the next bass or chord
+  const q=TR.q;do q.i++;while(q.i<q.ev.length&&q.ev[q.i].rest);
+  TR.wrong=0;TR.hinted=false;TR.uL=TR.uB=false;q.miss.clear();q.left.clear();
+  if(TR.api){TR.api.clear(['hint']);if(TR.showLab){TR.showLab=false;TR.api.btns.forEach(b=>b.el.querySelectorAll('text').forEach(x=>x.remove()));}}   // not redrawn: a button may still be held
+  const e=q.ev[q.i];if(!e){q.done=true;return;}
+  if(e.bass)q.left.add('bass');if(e.ch)q.left.add('ch');
+}
+function baPart(b){   // which part of the current step this button plays
+  const q=TR.q,e=q.ev[q.i];if(!e)return null;
+  if(q.left.has('bass')&&lhPool(b)==='bas'&&b.pc===e.bass.pc)return'bass';   // either bass row counts
+  return q.left.has('ch')&&b.type===e.ch.type&&b.pc===e.ch.pc?'ch':null;
+}
+const baKey=(e,k)=>k==='bass'?'lO'+e.bass.pc:'l'+e.ch.type+e.ch.pc;
+function baPress(b){
+  const q=TR.q;if(!q||!q.ba||q.done)return;if(TR.baLis)baStop();
+  const e=q.ev[q.i],k=baPart(b),bas=lhPool(b)==='bas';
+  if(!k){
+    if(e.bass&&e.ch&&(bas?b.pc===e.bass.pc:b.type===e.ch.type&&b.pc===e.ch.pc))return;   // this half is already played
+    TR.wrong++;TR.api.flash(b,'bad',500);const w=bas?'bass':'ch';q.miss.add(baKey(e,q.left.has(w)?w:[...q.left][0]));
+    baSay('tr_wrong','bad',bas?fmt(t('ear_bas'),{r:nm(b.pc,b.flats)}):`${nm(b.root,b.flats)} ${t('l_'+b.type)}`);return;
+  }
+  TR.api.flash(b,'ok',350);
+  if(TR.hinted)q.miss.add(baKey(e,k));
+  q.left.delete(k);
+  if(q.left.size){TR.api.clear(['hint']);if(TR.uB)hintBtns().forEach(x=>x.el.classList.add('hint'));baSay(q.left.has('ch')?'ba_ch':'ba_bs','ok');return;}
+  baOk();
+}
+function baOk(){   // the current step is complete
+  const q=TR.q,ok=!TR.wrong&&!TR.hinted;q.res[q.i]=ok?'ok':'warn';
+  if(ok){TR.ok++;TR.streak++;}else{TR.streak=0;q.miss.forEach(m=>{TR.miss[m]=(TR.miss[m]||0)+1;});}
+  const el=$(`#melStaff .mn[data-i="${q.i}"]`);if(el)el.classList.add(q.res[q.i]);
+  TR.n++;baStep();
+  if(q.done){trFinish();q.msg=TR.bm.n?'ba_donem':'ba_done';q.mc='ok';baCur(-1);baPanel();return;}
+  baCur(q.i);const n=q.ev[q.i];baSay(n.bass&&n.ch?(S.tr.input==='mic'?'ba_bothm':'ba_both'):'','');baScore();
+}
+function baSay(k,cls,x){const q=TR.q;q.msg=k;q.mc=cls;q.mx=x;const m=$('#baMsg');if(m){m.textContent=k?fmt(t(k),{x,a:TR.ok,len:TR.len,w:TR.bm.w,u:TR.bm.u}):'';m.className='small '+cls;}}
+function baScore(){
+  updHints();$('#trCount').textContent=fmt(t('ba_n'),{n:Math.min(TR.n+1,TR.len),len:TR.len});$('#trProg').style.width=(TR.n*100/TR.len)+'%';
+  $('#trOk').textContent=TR.ok;$('#trStreak').textContent=TR.streak;const b=BEST[bestKey()];$('#trBest').textContent=b!=null?b+'/'+TR.len:'';
+}
+function baPanel(){
+  const q=TR.q,nx=BAX[BAX.indexOf(q.ba)+1];
+  $('#melTitle').textContent=baName(q.ba);
+  $('#melCtl').innerHTML=`<div class="melctl bactl"><div class="row">${S.tr.input==='mic'?`<span class="batag">${t('ba_tag')}</span>`:''}<span id="baMsg" role="status"></span><button class="btn alt" id="baLis">${t(TR.baLis?'ba_stop':'tr_listen')}</button>${q.done?`<button class="btn alt" id="baAgain">${t('ba_again')}</button>${nx?`<button class="btn gold" id="baNext">${t('ba_next')}</button>`:''}`:''}</div></div>`;
+  $('#baLis').onclick=baListen;if(q.done){$('#baAgain').onclick=trNew;if(nx)$('#baNext').onclick=()=>{S.tr.ba=nx.id;saveS();fillTrSelects();trNew();};}
+  baSay(q.msg,q.mc,q.mx);
+}
+function baRender(){
+  $('#trQ').innerHTML='';$('#trFb').textContent='';$('#trFb').className='fb';
+  const L=t('mel_legF');$('#melLeg').innerHTML=[['var(--green)',L[0]],['#E58A00',L[1]],['var(--blue)',L[3]]].map(([c,s])=>`<span><i style="border-color:${c}"></i>${s}</span>`).join('');
+  baPanel();baDraw();baScore();
+}
+function baSee(b){   // scrolls only the keyboard, and only if the button is out of sight
+  const w=b.el.closest('.kbwrap'),k=w.getBoundingClientRect(),r=b.el.getBoundingClientRect();
+  if(r.top<k.top||r.bottom>k.bottom)w.scrollTop+=(r.top+r.bottom)/2-(k.top+k.bottom)/2;
+  if(r.left<k.left||r.right>k.right)w.scrollLeft+=(r.left+r.right)/2-(k.left+k.right)/2;
+}
+function baListen(){
+  if(TR.baLis){baStop();return;}
+  if(!ensureAudio())return;
+  const q=TR.q,ms=60000/q.ba.bpm,at=e=>60+e.b*ms,list=[];
+  q.ev.forEach(e=>{
+    if(e.bass)list.push([36+e.bass.pc,at(e),e.d*ms*.8,'bas']);
+    if(e.ch){const [ns,pool]=lhSound(e.ch);ns.forEach(m=>list.push([m,at(e),e.d*ms*.6,pool]));}});
+  earSeq(list);TR.baLis=true;
+  q.ev.forEach((e,i)=>{if(!e.rest)TR.seq.push(setTimeout(()=>baCur(i),at(e)));});
+  const z=q.ev[q.ev.length-1];TR.seq.push(setTimeout(baStop,at(z)+z.d*ms));
+  baPanel();
+}
+function baStop(){if(!TR.baLis)return;TR.baLis=false;earStopSeq();const q=TR.q;if(q&&q.ba){baCur(q.done?-1:q.i);baPanel();}}
+/* ---------------- bass and chord: the microphone (a trial mode) ----------------
+   The method and all the numbers are those of analysis/akordy/sluhach.js (measurements: docs/mikrofon.md); tests/chrome/test_ba_mic.py compares the two.
+   1. Level every 10 ms -> where a sound begins and ends. 2. Every 50 ms the last 0.26 s of this sound at most -> scores of 36 chords and 12 basses.
+   3. The exercise knows what is expected: ok / another sound / not clear. Classes: 'maj0'..'711' (type + pitch class), 'b0'..'b11' */
+const CAP={tick:.05,first:.14,skip:.02,win:.256,onN:4,onRef:.1,offN:2.5,offPk:.1,offMs:40,minSnd:.1,tonal:.5,grid:.25,drift:.22,tonB:.65,lowM:43.2,lowDb:-20,lowW:.3,mid:.65,deaf:3,tailS:.15,tailPk:.2,
+  eps:.02,del:.08,min:.8,minB:.6,ok:2,bad:10,quiet:3e-4,noisy:.02,snr:8,held:1.5};
+const CA=(()=>{
+  const STEP={maj:[0,4,7],min:[0,3,7],'7':[0,4,7,10],b:[0]},ID={},LO=60,HI=2500,DEC=.75,HARM=10,M0=36,M1=78,SIG=20,CB=5,B0=M0-2,NB=Math.ceil((69+12*Math.log2(HI/440)+1-B0)*CB);
+  for(const ty in STEP)for(let pc=0;pc<12;pc++){const k=1/Math.sqrt(STEP[ty].length),v=new Array(12).fill(0);STEP[ty].forEach(s=>{v[(pc+s)%12]=k;});ID[ty+pc]={ty,pc,v};}
+  const plan={};let NN=null;
+  function spectrum(z){   // of windowed samples; a sine of amplitude 1 gives about 1
+    const N=z.length;let p=plan[N];
+    if(!p){p=plan[N]={c:new Float64Array(N/2),s:new Float64Array(N/2),r:new Uint32Array(N)};
+      for(let i=0;i<N/2;i++){p.c[i]=Math.cos(2*Math.PI*i/N);p.s[i]=-Math.sin(2*Math.PI*i/N);}
+      for(let i=1,j=0;i<N;i++){let b=N>>1;for(;j&b;b>>=1)j^=b;j^=b;p.r[i]=j;}}
+    const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[p.r[i]]=z[i];
+    for(let L=2;L<=N;L<<=1){const h=L>>1,st=N/L;for(let i=0;i<N;i+=L)for(let k=0;k<h;k++){
+      const a=i+k,b=a+h,c=p.c[k*st],s=p.s[k*st],tr=re[b]*c-im[b]*s,ti=re[b]*s+im[b]*c;re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;}}
+    const m=new Float32Array(N>>1);for(let i=0;i<m.length;i++)m[i]=Math.hypot(re[i],im[i])*4/N;return m;
+  }
+  /* peaks above the local noise floor: {m: exact MIDI pitch, a: amplitude} */
+  function peaks(mag,df,lo,hi,rel,fk){
+    const ps=[],w=Math.round(60/df),flo={};
+    for(let i=Math.max(2,Math.floor(lo/df));i<Math.min(mag.length-2,hi/df);i++)if(mag[i]>1e-7&&mag[i]>=mag[i-1]&&mag[i]>mag[i+1]){
+      const a=Math.log(mag[i-1]+1e-12),b=Math.log(mag[i]+1e-12),c=Math.log(mag[i+1]+1e-12),d=.5*(a-c)/(a-2*b+c);ps.push({f:(i+d)*df,a:Math.exp(b-.25*(a-c)*d)});}
+    let mx=0;for(const p of ps)if(p.a>mx)mx=p.a;
+    const floor=f=>{const k=Math.round(f/60);if(flo[k]===undefined){const c=Math.round(k*60/df),q=mag.slice(Math.max(1,c-w),c+w).sort();flo[k]=q[Math.floor(q.length*.3)];}return flo[k];};
+    return ps.filter(p=>p.a>rel*mx&&p.a>fk*floor(p.f)).map(p=>({m:69+12*Math.log2(p.f/440),a:p.a}));
+  }
+  function gauss(v,m,a){const c=(m-B0)*CB,s=SIG/100*CB,w=Math.ceil(3*s);for(let i=Math.max(0,Math.floor(c-w));i<=Math.min(v.length-1,c+w);i++)v[i]+=a*Math.exp(-.5*((i-c)/s)**2);}
+  const tuning=ps=>{let c=0,s=0;for(const p of ps)if(p.m>50&&p.m<77){const a=2*Math.PI*p.m;c+=p.a*Math.cos(a);s+=p.a*Math.sin(a);}return c||s?Math.atan2(s,c)/(2*Math.PI):0;};
+  /* which notes with their overtones explain the peaks (non-negative least squares) -> 12 pitch classes -> similarity to every class */
+  function match(ps,tn){
+    if(!NN){const A=[];
+      for(let m=M0;m<=M1;m++){const v=new Float64Array(NB);for(let h=1;h<=HARM;h++)gauss(v,m+12*Math.log2(h),DEC**((h-1)*.5));let n=0;for(const q of v)n+=q*q;n=Math.sqrt(n);A.push(v.map(q=>q/n));}
+      NN={A,G:A.map(a=>Float64Array.from(A,b=>{let s=0;for(let i=0;i<NB;i++)s+=a[i]*b[i];return s;}))};}
+    const y=new Float64Array(NB);for(const p of ps)gauss(y,p.m-tn,Math.sqrt(p.a));
+    const n=NN.A.length,x=new Float64Array(n),g=Float64Array.from(NN.A,a=>{let s=0;for(let i=0;i<NB;i++)s-=a[i]*y[i];return s;});
+    for(let it=0;it<60;it++)for(let j=0;j<n;j++){const r=NN.G[j],nx=Math.max(0,x[j]-g[j]/r[j]),d=nx-x[j];if(d){x[j]=nx;for(let k=0;k<n;k++)g[k]+=d*r[k];}}
+    const c=new Array(12).fill(0);for(let j=0;j<n;j++)c[(M0+j)%12]+=x[j]*x[j];
+    let e=0;for(const q of c)e+=q;e=Math.sqrt(e)||1;
+    const S={};for(const id in ID){let s=0;for(let i=0;i<12;i++)s+=Math.sqrt(c[i])*ID[id].v[i];S[id]=s/e;}
+    return S;
+  }
+  /* how much of the peak strength below MIDI 79 lies exactly on the overtones of one bass / of one chord */
+  function harmShare(q){
+    let tot=0,b={s:0,m:0};const w=q.map(p=>{const a=Math.sqrt(p.a);tot+=a;return a;});
+    for(let m0=28;m0<48;m0+=.04){let s=0;
+      for(let i=0;i<q.length;i++){const k=Math.round(2**((q[i].m-m0)/12));if(k<1)continue;const d=(q[i].m-m0-12*Math.log2(k))*5;s+=w[i]*Math.exp(-.5*d*d);}
+      if(s>b.s)b={s,m:m0};}
+    return{s:b.s/(tot||1),m:b.m};
+  }
+  function chordShare(q,id,tn){
+    const c=ID[id];let tot=0,s=0;
+    for(const p of q){const a=Math.sqrt(p.a),m=p.m-tn;let b=0;tot+=a;
+      for(const k of STEP[c.ty])for(let h=1;h<=6;h++){const f=m-12*Math.log2(h);if(f<42.5)break;const d=f-c.pc-k,e=(d-12*Math.round(d/12))*5;b=Math.max(b,Math.exp(-.5*e*e));}
+      s+=a*b;}
+    return s/(tot||1);
+  }
+  /* scores for n samples that end at end (the last CAP.win of them at most); null if this is not a steady tone */
+  function scores(x,end,n,sr){
+    const N=sr>60000?32768:16384,M=Math.min(Math.round(CAP.win*sr),n),df=sr/N,z=new Float32Array(N),o=end-M;
+    for(let i=0;i<M;i++)z[i]=x[o+i]*(.5-.5*Math.cos(2*Math.PI*i/(M-1)))*N/M;
+    const mag=spectrum(z),ps=peaks(mag,df,LO,HI,.03,4);if(ps.length<2)return null;
+    const k=1.5*N/M,share=(lo,hi,q)=>{let e=0,s=0;for(let i=Math.ceil(lo/df);i<hi/df;i++)e+=mag[i]*mag[i];for(const p of q)s+=k*p.a*p.a;return e?Math.min(1,s/e):0;};
+    const ton=share(150,HI,ps.filter(p=>p.m>50));if(ton<CAP.tonal)return null;
+    const tn=tuning(ps),S=match(ps,tn),q=ps.filter(p=>p.m<79);let c=null,b=null,mx=0,lo=0;
+    for(const id in S)if(ID[id].ty!=='b'&&(c===null||S[id]>S[c]))c=id;
+    for(const p of ps){if(p.a>mx)mx=p.a;if(p.m<CAP.lowM&&p.a>lo)lo=p.a;}
+    const h=harmShare(q),add=h.s-chordShare(q,c,tn)+(lo?CAP.lowW*Math.max(0,Math.min(1,(20*Math.log10(lo/mx)-CAP.lowDb)/10)):0);
+    for(const id in S){if(ID[id].ty==='b')S[id]+=add;if(b===null||S[id]>S[b])b=id;}
+    return{S,ton,mid:share(800,2500,peaks(mag,df,800,2500,.0001,3)),best:b,dev:ID[b].ty==='b'?h.m-Math.round(h.m):null};
+  }
+  return{ID,scores};
+})();
+const caFloor=id=>CA.ID[id].ty==='b'?CAP.minB:CAP.min;
+/* one sound against what is expected; tog = bass and chord together: only the chords are compared, the bass itself is not checked */
+const caJudge=(want,tog)=>({want,tog,run:0,wid:null,wrun:0,pd:null,ms:0,mn:0,heard:null,clear:false});
+function caStep(j,r,fin){   // r = scores() of the moment; returns null (go on), 'ok', 'unsure' or {wrong: class}
+  if(r){j.ms+=r.mid;j.mn++;}
+  const dev=r?r.dev:null,voice=!j.tog&&dev!=null&&(j.ms/j.mn<CAP.mid||r.ton<CAP.tonB||Math.abs(dev)>CAP.grid||(j.pd!=null&&Math.abs(dev-j.pd)>CAP.drift));
+  j.pd=dev;
+  const S=r?r.S:{},w=j.want;let b=null;for(const id in S)if((!j.tog||CA.ID[id].ty!=='b')&&(b===null||S[id]>S[b]))b=id;
+  const good=!!r&&!!w&&S[w]>=S[b]-CAP.eps&&S[w]>=caFloor(w);
+  if(!r||(voice&&!(good&&CA.ID[w].ty!=='b'))){j.run=0;j.wid=null;j.wrun=0;return fin?'unsure':null;}   // the guard against a voice does not touch an expected chord
+  if(S[b]>=caFloor(b)){j.heard=b;j.clear=true;}
+  if(!w)return fin?'unsure':null;
+  j.run=good?j.run+1:0;
+  if(j.run>=CAP.ok||(good&&fin))return'ok';
+  const bad=b!==w&&S[b]-S[w]>=CAP.del&&S[b]>=caFloor(b);
+  if(bad&&b===j.wid)j.wrun++;else{j.wid=bad?b:null;j.wrun=bad?1:0;}
+  return bad&&(fin||j.wrun>=CAP.bad)?{wrong:b}:fin?'unsure':null;
+}
+/* the live part: called by micTick every 25 ms */
+const BAM={an:null,t:0,hist:[],noise:Infinity,ref:0,sig:0,prev:{off:-9,pk:0},seg:null,low:0,k:0,loud:false};
+function bamReset(){Object.assign(BAM,{t:0,hist:[],noise:Infinity,ref:0,sig:0,prev:{off:-9,pk:0},seg:null,low:0,k:0,loud:false});}
+function bamTick(){
+  const sr=AC.sampleRate,N=sr>60000?32768:16384,now=AC.currentTime,B=BAM;
+  if(MIC.an.fftSize!==N){MIC.an.fftSize=N;MIC.buf=new Float32Array(N);}
+  if(B.an!==MIC.an){B.an=MIC.an;bamReset();}
+  if(voices.size>0||TR.baLis||performance.now()-synthOff<400){B.seg=null;B.t=0;bamDot();return;}   // ignore the app's own sound
+  if(!B.t||now-B.t>N/sr-.06){B.t=now+(B.t?0:N/sr-.25);B.seg=null;bamDot();return;}   // the beginning or a long delay: wait for new sound
+  MIC.an.getFloatTimeDomainData(MIC.buf);
+  const x=MIC.buf,h=Math.round(sr/100),at=t=>N-Math.round((now-t)*sr),a=Math.exp(-2*Math.PI*100/sr);
+  let i=Math.max(0,at(B.t)-2400),p1=x[i],y1=0,p2=0,y2=0;                 // the level without the hum below 100 Hz
+  for(;B.t+.01<=now;B.t+=.01){
+    const s0=at(B.t),s1=Math.min(N,s0+h);let e=0;
+    for(;i<s1;i++){const u=a*(y1+x[i]-p1);p1=x[i];y1=u;const v=a*(y2+u-p2);p2=u;y2=v;if(i>=s0)e+=v*v;}
+    bamFrame(Math.sqrt(e/h),B.t+.01,x,at,sr);
+  }
+  const g=B.seg;
+  if(g&&now>=g.next-1e-9){bamScore(g,now,false,x,at,sr);while(g.next<=now)g.next+=CAP.tick;}
+  if(B.seg&&B.seg.used&&!B.seg.told&&now-B.seg.used>CAP.held&&TR.q&&!TR.q.done){B.seg.told=true;baSay('ba_rel','');}
+  bamDot();
+}
+function bamFrame(v,t,x,at,sr){
+  const B=BAM;
+  if(!B.seg){B.hist.push(v);if(B.hist.length>300)B.hist.shift();        // the noise is measured only between the sounds (3 s of them)
+    if(++B.k%10===0)B.noise=B.hist.length>=30?Math.max(CAP.quiet,[...B.hist].sort((p,q)=>p-q)[Math.floor(B.hist.length*.1)]):Infinity;
+    if(B.k%100===0)bamNoise();}
+  const pv=B.pv||0;B.pv=v;
+  if(!B.seg){
+    if(!(v>Math.max(B.noise*CAP.onN,B.ref*CAP.onRef)&&pv>B.noise*2.5))return;
+    const q=TR.q,e=q&&q.ba&&!q.done?q.ev[q.i]:null,tog=!!(e&&q.left.size===2);
+    B.seg={on:t-.02,pk:v,tone:t,next:t-.02+CAP.skip+CAP.first,i:q&&q.i,q,j:caJudge(e?bamWant(e,q.left):null,tog)};B.low=0;
+  }
+  const g=B.seg;g.pk=Math.max(g.pk,v);
+  (g.lv=g.lv||[]).push(v);if(g.lv.length>100)g.lv.shift();
+  B.low=v<Math.max(B.noise*CAP.offN,g.pk*CAP.offPk)?B.low+10:0;
+  if(B.low>=CAP.offMs){
+    const off=t-B.low/1000;bamScore(g,off,true,x,at,sr);
+    if(!bamTail(g)){if(off-g.on>=CAP.minSnd){B.ref=B.ref?B.ref*.7+g.pk*.3:g.pk;if(g.j.clear)B.sig=g.pk;}B.prev={off,pk:g.pk};}
+    B.seg=null;
+  }else if(t-g.tone>CAP.deaf){B.hist=g.lv;B.seg=null;B.k=9;}      // long noise without any tone (a fan): it is the new silence
+}
+/* what begins right after a sound and is much quieter is its echo in the room, not a new sound */
+const bamTail=g=>g.on-BAM.prev.off<CAP.tailS&&g.pk<BAM.prev.pk*CAP.tailPk;
+const bamWant=(e,left)=>left.has('ch')?{M:'maj',m:'min','7':'7'}[e.ch.type]+e.ch.pc:'b'+e.bass.pc;
+function bamScore(g,stop,fin,x,at,sr){
+  const end=Math.min(x.length,at(stop)),n=Math.min(end,Math.floor((stop-g.on-CAP.skip)*sr));
+  if(fin&&n<CAP.first*.6*sr){g.used=g.used||stop;return;}
+  const r=n>.043*sr?CA.scores(x,end,n,sr):null;if(r)g.tone=stop;
+  if(g.used||bamTail(g))return;
+  const q=TR.q,v=caStep(g.j,r,fin);
+  if(g.j.heard)$('#micNote').textContent=bamName(g.j.heard);
+  if(!v)return;
+  g.used=stop;
+  if(!q||q!==g.q||q.done||q.i!==g.i||!g.j.want||S.tr.input!=='mic')return;   // the step has changed (a button was pressed on the screen)
+  if(v==='ok')bamGood();
+  else if(v==='unsure'){if(g.j.clear&&stop-g.on>=CAP.minSnd){TR.bm.u++;baSay('ba_unsure','');}}
+  else{TR.bm.w++;baSay('ba_heard','bad',bamName(v.wrong));}
+}
+function bamGood(){
+  const q=TR.q,e=q.ev[q.i];TR.bm.n++;
+  if(TR.hinted)q.left.forEach(k=>q.miss.add(baKey(e,k)));
+  hintBtns().forEach(b=>TR.api.flash(b,'ok',350));
+  q.left.clear();baOk();
+}
+const bamName=id=>{const c=CA.ID[id],r=nm(c.pc,KEYFLAT(c.pc));return c.ty==='b'?fmt(t('ear_bas'),{r}):`${r} ${t({maj:'l_M',min:'l_m','7':'l_7'}[c.ty])}`;};
+function bamNoise(){   // too noisy to rely on the answers: tell it once, until it is quiet again
+  const B=BAM;if(B.noise===Infinity)return;
+  const loud=B.noise>CAP.noisy||(B.sig>0&&B.sig<B.noise*CAP.snr);
+  if(loud!==B.loud){B.loud=loud;$('#micMsg').textContent=t(loud?'ba_loud':'ba_tips');}
+}
+function bamDot(){$('#micDot').classList.toggle('on',!!BAM.seg);}
+Object.assign(T.uk,{tr_tl:'Назва баса або акорду',tr_tba:'Бас і акорд (за нотами)',ba_ex:'Вправа',ba_lab:'Підписи акордів',ba_n:'Бас чи акорд: {n} з {len}',
+ba_start:'Читайте ноти зліва направо. Синім позначено бас або акорд, який треба натиснути.',ba_both:'Тут бас і акорд разом: натисніть їх один за одним у будь-якому порядку.',ba_ch:'Правильно. Тепер акорд.',ba_bs:'Правильно. Тепер бас.',
+ba_done:'Вправу пройдено! З першої спроби: {a} з {len}.',ba_again:'Ще раз',ba_next:'Наступна вправа',ba_stop:'■ Зупинити',ba_fit:'Під вправу',
+ba_tag:'Пробний режим',ba_swoff:'Зараз ви граєте на екрані. Перемкніть, і програма слухатиме ваш інструмент. Для акордів це пробний режим.',ba_swon:'Пробний режим: мікрофон слухає баси й акорди, але може помилятися.',
+ba_tips:'Грайте нон-легато: відпускайте кнопку перед наступним звуком. Рахуйте подумки: голос заважає програмі.',
+ba_loud:'Тут шумно, програма може помилятися. Зменште шум або поставте пристрій ближче.',
+ba_startm:'Читайте ноти зліва направо й грайте на своєму інструменті. Синім позначено бас або акорд, який треба зіграти.',ba_bothm:'Тут бас і акорд разом: зіграйте їх одночасно. Програма перевіряє лише акорд.',
+ba_heard:'Почуто: {x}. Спробуйте ще раз.',ba_unsure:'Програма не розібрала звук. Зіграйте ще раз, трохи довше.',ba_rel:'Відпустіть кнопку перед наступним звуком.',
+ba_donem:'Вправу пройдено!',ba_sum:'Пробний режим: програма зарахувала через мікрофон {n} з {len}. Почула інший звук: {w}. Не розібрала: {u}. Якщо ви грали правильно, це її помилки, тому результат і рекорд не записуються.'});
+Object.assign(T.en,{tr_tl:'Bass or chord name',tr_tba:'Bass and chord (from notes)',ba_ex:'Exercise',ba_lab:'Chord labels',ba_n:'Bass or chord: {n} of {len}',
+ba_start:'Read the notes from left to right. The bass or chord to press is blue.',ba_both:'Here the bass and the chord are together: press them one after the other, in any order.',ba_ch:'Correct. Now the chord.',ba_bs:'Correct. Now the bass.',
+ba_done:'Exercise complete! First try: {a} of {len}.',ba_again:'Once more',ba_next:'Next exercise',ba_stop:'■ Stop',ba_fit:'Fit the exercise',
+ba_tag:'Trial mode',ba_swoff:'You are playing on the screen. Switch over, and the app will listen to your instrument. For chords this is a trial mode.',ba_swon:'Trial mode: the microphone is listening to basses and chords, but it can make mistakes.',
+ba_tips:'Play non-legato: release the button before the next sound. Count silently: a voice disturbs the app.',
+ba_loud:'It is noisy here, so the app can make mistakes. Reduce the noise or put the device closer.',
+ba_startm:'Read the notes from left to right and play them on your instrument. The bass or chord to play is blue.',ba_bothm:'Here the bass and the chord are together: play them at the same time. The app checks only the chord.',
+ba_heard:'Heard: {x}. Try again.',ba_unsure:'The app could not make out the sound. Play it again, a little longer.',ba_rel:'Release the button before the next sound.',
+ba_donem:'Exercise complete!',ba_sum:'Trial mode: the app accepted {n} of {len} through the microphone. Another sound heard: {w}. Not clear: {u}. If you played correctly, these are its mistakes, so the result and the record are not saved.'});
+
 /* ---------------- UI wiring ---------------- */
 function fillSel(sel,opts,val){const el=$(sel);el.innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');el.value=val;}
 function applyI18n(){
@@ -2045,7 +2588,7 @@ function applyI18n(){
   if(micAllowed())$$('[data-i18n=h3]').forEach(e=>e.textContent+=t('h3m'));
 }
 function renderAll(){applyI18n();heroArt();heroSpot();trChips();drawRHTab();drawLHTab();drawTrKb();renderQ();}
-function showTab(id){const was=$('.tab.on');if(was&&was.id!=='tab-'+id)scrollTo(0,0);$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));try{history.replaceState(null,'','#'+id)}catch(e){}}
+function showTab(id){if(id!=='tr')baStop();if(MIC.learn&&MIC.learn!==id)micStop();MIC.err=null;drawSw();const was=$('.tab.on');if(was&&was.id!=='tab-'+id)scrollTo(0,0);$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));if(id==='tr')kbTune();try{history.replaceState(null,'','#'+id)}catch(e){}}
 
 $('#selLang').value=S.lang;$('#chkSound').checked=S.sound;$('#rngVol').value=S.vol;$('#chkSame').checked=S.dup;$('#chkDupL').checked=S.dup;$('#rngZoom').value=S.zoom;$('#rngZoomL').value=S.zoomL;
 $('#chkC4').checked=S.c4;$('#chkMarks').checked=S.marks;
@@ -2068,11 +2611,16 @@ $('#chkSame').onchange=setDup;$('#chkDupL').onchange=setDup;
 $('#rngZoom').oninput=e=>setZoom('R',+e.target.value);
 $('#rngZoomL').oninput=e=>setZoom('L',+e.target.value);
 $('#trHand').onchange=e=>{const v=e.target.value,was=S.tr.hand;S.tr.hand=v==='lh'?'lh':'rh';if(S.tr.hand!==was)S.tr.level=1;if(v!=='lh'&&v!==S.rh){setInst(v);}saveS();fillTrSelects();drawTrKb();trNew();};
-$('#trTask').onchange=e=>{S.tr.task=e.target.value;if(isMel())S.tr.bpm=MELBPM[S.tr.level-1];saveS();fillTrSelects();trNew();};
+$('#baLab').onchange=e=>{S.tr.chl=e.target.value;saveS();if(TR.baLis)baStop();baDraw();};
+$('#baEx').onchange=e=>{S.tr.ba=e.target.value;saveS();trNew();};
+$('#trTask').onchange=e=>{if(S.tr.hand==='lh'){S.tr.taskL=e.target.value;saveS();fillTrSelects();trNew();return;}S.tr.task=e.target.value;if(isMel()){if(S.tr.level>MELBPM.length)S.tr.level=1;S.tr.bpm=MELBPM[S.tr.level-1];}saveS();fillTrSelects();trNew();};
 $('#trLevel').onchange=e=>{S.tr.level=+e.target.value;if(isMel()){S.tr.bpm=MELBPM[S.tr.level-1];melSyncCtl();}saveS();fillTrSelects();trNew();};
 $('#trLen').onchange=e=>{S.tr.len=e.target.value;saveS();trNew();};
 $('#melBpm').oninput=e=>{S.tr.bpm=+e.target.value;$('#melBpmV').textContent=S.tr.bpm;saveS();};
-$('#melClick').onchange=e=>{S.tr.metro=e.target.checked;saveS();};
+$('#melClick').onchange=e=>{S.tr.metro=e.target.checked;melSyncCtl();saveS();};
+$('#melVol').oninput=e=>{S.tr.metroVol=+e.target.value;melSyncCtl();saveS();};
+$('#melVol').onchange=()=>{if(!MEL.run&&ensureAudio())melClick(AC.currentTime+.05,true);};   // one click to hear the new loudness
+$('#melTune').onchange=e=>{S.tr.tune=e.target.value;saveS();trNew();};
 $('#melMode').onchange=e=>{S.tr.melMode=e.target.value;saveS();fillTrSelects();trNew();};
 $('#melErr').onchange=e=>{S.tr.onErr=e.target.value;saveS();fillTrSelects();if(MEL.frag)melReset(MEL.frag);};
 $('#melLag').oninput=e=>{S.tr.micAdj=+e.target.value;melSyncCtl();saveS();};
@@ -2084,15 +2632,17 @@ $('#earRhy').onchange=e=>{S.tr.earRhy=e.target.checked;saveS();melRedraw();};
 $('#trHint').onclick=trHint;$('#trLab').onclick=trLab;$('#trListen').onclick=trListen;$('#trRestart').onclick=trNew;
 $('#chkC4').onchange=e=>{S.c4=e.target.checked;saveS();drawRHTab();if(S.tr.hand==='rh')drawTrKb();};
 $('#chkMarks').onchange=e=>{S.marks=e.target.checked;saveS();drawLHTab();if(S.tr.hand==='lh')drawTrKb();};
-$('#trIn').onchange=e=>{S.tr.input=e.target.value;if(S.tr.input!=='mic'&&MIC.on)micStop();saveS();fillTrSelects();trNew();};
+function setInput(v){S.tr.input=v;if(v!=='mic'&&MIC.on)micStop();saveS();fillTrSelects();trNew();}
+$$('[data-isw]').forEach(b=>b.onclick=()=>swClick(b.dataset.isw));
 $('#micBtn').onclick=()=>{MIC.on?micStop():micStart();};
 $('#micOct').onchange=e=>{S.tr.anyOct=e.target.checked;saveS();};
 $$('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('#hdrSet').onclick=()=>document.body.classList.toggle('hset');
 $('#trSetBtn').onclick=()=>document.body.classList.toggle('setopen');
-MQM.addEventListener('change',()=>{melLayout();if(isMel()){melRenderPanel();melRedraw();}});
+MQM.addEventListener('change',()=>{melLayout();if(isMel()){melRenderPanel();melRedraw();}else if(isBA())baDraw();kbTune();});
 addEventListener('resize',()=>document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px'));
-if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--strip',$('#melCard').offsetHeight+'px')).observe($('#melCard'));
+if(window.ResizeObserver)new ResizeObserver(()=>{if(MEL.frag&&isMel()&&$('#melStaff').clientWidth&&melWide()!==MEL.wide)melRedraw();else if(isBA()&&$('#melStaff').clientWidth){if(melWide()!==TR.baWide)baDraw();else baSize();}}).observe($('#melStaff'));
+if(window.ResizeObserver)new ResizeObserver(()=>{melStrip();if(isBA()||MEL.state==='idle')requestAnimationFrame(()=>{if(isBA()?!TR.n&&!TR.wrong:MEL.state==='idle')kbFit();});}).observe($('#melCard'));   // never while playing
 $$('[data-go]').forEach(c=>c.onclick=()=>showTab(c.dataset.go));
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home','rh','lh','tr'].includes(h))showTab(h);});
 
@@ -2154,7 +2704,7 @@ Object.assign(T.uk,{h_kick:'Кнопковий і клавішний акорд�
 h_lead:'Інтерактивний тренажер, який допоможе швидше опанувати праву й ліву клавіатури акордеона.',foot:'Навчальний тренажер',
 d_head:'Оберіть напрямок',hs_b:'Кнопковий',hs_p:'Клавішний',
 d1_t:'Вивчати клавіатури',d1_s1:'Детально розгляньте будову клавіатури.',d1_s2:'Натискайте потрібну кнопку чи клавішу: слухайте звучання й дивіться ноту на нотному стані.',d1_s3:'Обирайте ракурс погляду на клавіатуру: схема або «очима виконавця» в 3D.',d1_pick:'Оберіть клавіатуру',d1_go:'Почати вивчення →',
-d2_t:'Тренажер',d2_p:'Оберіть, як будете тренуватися:',hs_b2:'Кнопковий',hs_p2:'Клавішний',hs_cap:'Обидва види акордеона можна вивчати й розглядати на цьому сайті.',ti_what:'Тренування',ti_one:'по одній ноті',ti_mel:'фрагментами мелодій',ti_modes:'Режими',ti_m1:'під метроном',ti_m2:'у довільному темпі',ti_m3:'рівно без метронома',ti_note:'Програма підкаже, де ви відхиляєтеся від темпу і на які місця варто звернути увагу.',ti_ear:'На слух',ti_ear_p:'Оберіть «Подача: На слух»: ноти сховані, ви підбираєте ноту чи мелодію й бачите, чи правильно підібрали.',
+d2_t:'Тренуватися',d2_p:'Оберіть, як будете тренуватися:',hs_b2:'Кнопковий',hs_p2:'Клавішний',hs_cap:'Обидва види акордеона можна вивчати й розглядати на цьому сайті.',ti_what:'Тренування',ti_one:'по одній ноті',ti_mel:'фрагментами мелодій',ti_modes:'Режими',ti_m1:'під метроном',ti_m2:'у довільному темпі',ti_m3:'рівно без метронома',ti_note:'Програма підкаже, де ви відхиляєтеся від темпу і на які місця варто звернути увагу.',ti_ear:'На слух',ti_ear_p:'Оберіть «Подача: На слух»: ноти сховані, ви підбираєте ноту чи мелодію й бачите, чи правильно підібрали.',
 w1_t:'На власному інструменті',w1_p:'Граєте на своєму акордеоні. Програма через мікрофон чує, які ноти ви граєте.',
 w2_t:'На інтерактивних інструментах сайту',w2_p:'Натискаєте кнопки й клавіші на екрані.',
 d2_rh:'Права клавіатура →',d2_lh:'Ліва клавіатура'});
@@ -2162,7 +2712,7 @@ Object.assign(T.en,{h_kick:'Button and piano accordion',h_title_html:'Master the
 h_lead:'An interactive trainer that helps you master the right and left accordion keyboards faster.',foot:'Learning trainer',
 d_head:'Choose your path',hs_b:'Button',hs_p:'Piano',
 d1_t:'Learn the keyboards',d1_s1:'Explore how the keyboard is laid out.',d1_s2:'Press a button or key: hear it and see the note on the staff.',d1_s3:'Choose the viewpoint: a diagram or the player\'s view in 3D.',d1_pick:'Pick a keyboard',d1_go:'Start learning →',
-d2_t:'Trainer',d2_p:'Choose how you will practise:',hs_b2:'Button',hs_p2:'Piano',hs_cap:'Both kinds of accordion can be studied and explored on this site.',ti_what:'Practice',ti_one:'one note at a time',ti_mel:'melody fragments',ti_modes:'Modes',ti_m1:'with a metronome',ti_m2:'at your own tempo',ti_m3:'steadily, no metronome',ti_note:'The app shows where you drift from the tempo and which places need attention.',ti_ear:'By ear',ti_ear_p:'Choose “Mode: By ear”: the notes are hidden, you pick out a note or a tune and see whether you got it right.',
+d2_t:'Practise',d2_p:'Choose how you will practise:',hs_b2:'Button',hs_p2:'Piano',hs_cap:'Both kinds of accordion can be studied and explored on this site.',ti_what:'Practice',ti_one:'one note at a time',ti_mel:'melody fragments',ti_modes:'Modes',ti_m1:'with a metronome',ti_m2:'at your own tempo',ti_m3:'steadily, no metronome',ti_note:'The app shows where you drift from the tempo and which places need attention.',ti_ear:'By ear',ti_ear_p:'Choose “Mode: By ear”: the notes are hidden, you pick out a note or a tune and see whether you got it right.',
 w1_t:'On your own instrument',w1_p:'Play your own accordion. The app listens through the microphone to the notes you play.',
 w2_t:'On the site\'s interactive instruments',w2_p:'Press buttons and keys on the screen.',
 d2_rh:'Right keyboard →',d2_lh:'Left keyboard'});
@@ -2214,9 +2764,9 @@ function startTrainer(h){
 $$('[data-train]').forEach(b=>b.onclick=()=>startTrainer(b.dataset.train));
 /* start page: "on your own instrument" / "on the site's instruments" open the trainer with the answer mode set */
 function startWay(w){
-  const sel=$('#trIn');sel.value=w==='mic'?'mic':'screen';sel.onchange({target:sel});
+  setInput(w==='mic'?'mic':'screen');
   showTab('tr');scrollTo({top:0});
-  const tb=$('#tab-tr .toolbar');if(tb){tb.classList.remove('callout');void tb.offsetWidth;tb.classList.add('callout');}
+  const tb=$('#tab-tr .isw');if(tb){tb.classList.remove('callout');void tb.offsetWidth;tb.classList.add('callout');}
 }
 $$('[data-way]').forEach(b=>b.onclick=()=>startWay(b.dataset.way));
 $$('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=$('#'+a.dataset.scroll);scrollTo({top:el.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-10,behavior:'smooth'});});
@@ -2238,10 +2788,50 @@ $$('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=$('#'+a
 })();
 
 /* zoom only the keyboard when the zoom gesture happens over it */
-function setZoom(kind,v){v=Math.max(.2,Math.min(2.2,v));if(kind==='R')S.zoom=v;else S.zoomL=v;$$('svg.kb').forEach(x=>{if(x.dataset.z===kind)x.style.width=(x.dataset.base*v)+'px';});$('#rngZoom').value=S.zoom;$('#rngZoomL').value=S.zoomL;saveS();}
-function zoomAt(w,f,cx,cy){const svg=w.querySelector('svg.kb');if(!svg)return;const kind=svg.dataset.z,r0=svg.getBoundingClientRect(),fx=(cx-r0.left)/r0.width,fy=(cy-r0.top)/r0.height;setZoom(kind,(kind==='R'?S.zoom:S.zoomL)*f);const r1=svg.getBoundingClientRect();w.scrollLeft+=r1.left+fx*r1.width-cx;w.scrollTop+=r1.top+fy*r1.height-cy;}
+const zoomOf=k=>k==='T'?TR.z||S.zoom:k==='R'?S.zoom:S.zoomL;
+function setZoom(kind,v){v=Math.max(.2,Math.min(2.2,v));if(kind==='T')TR.z=v;else if(kind==='R')S.zoom=v;else S.zoomL=v;$$('svg.kb').forEach(x=>{if(x.dataset.z===kind)x.style.width=(x.dataset.base*v)+'px';});$('#rngZoom').value=S.zoom;$('#rngZoomL').value=S.zoomL;saveS();}
+function zoomAt(w,f,cx,cy){const svg=w.querySelector('svg.kb');if(!svg)return;const kind=svg.dataset.z,r0=svg.getBoundingClientRect(),fx=(cx-r0.left)/r0.width,fy=(cy-r0.top)/r0.height;if(kind==='T')TR.zMan=true;setZoom(kind,zoomOf(kind)*f);const r1=svg.getBoundingClientRect();w.scrollLeft+=r1.left+fx*r1.width-cx;w.scrollTop+=r1.top+fy*r1.height-cy;}
 function fitKb(kind){const svg=$(kind==='R'?'#rhKb svg.kb':'#lhKb svg.kb');if(!svg)return;const w=svg.parentElement,vb=svg.viewBox.baseVal,base=+svg.dataset.base;const navH=$('nav').offsetHeight+12,avail=Math.min(w.clientHeight,innerHeight-navH-12);const z=Math.min((avail-22)/(base*vb.height/vb.width),(w.clientWidth-22)/base);setZoom(kind,z);w.scrollTop=0;window.scrollTo({top:window.scrollY+w.getBoundingClientRect().top-navH,behavior:'smooth'});}
 $$('[data-fit]').forEach(b=>b.onclick=()=>fitKb(b.dataset.fit));
+/* melody: the keyboard is scrolled to the range of the fragment; on a computer it is also enlarged to fill its window, until the player
+   changes the size. By ear the range is always the same (all the tunes fit in it), so that it does not give the notes away */
+function kbTune(){
+  const host=$('#trKb'),w=host.querySelector('.kbwrap'),svg=w&&w.querySelector('svg.kb');if(!svg)return;
+  const ba=isBA(),desk=isMel()&&!melMob(),key=ba?'ba':S.rh+S.view;let ctl=host.querySelector('.kbctl');
+  if(TR.kbKey!==key){TR.kbKey=key;TR.zMan=false;TR.z=null;}
+  svg.dataset.z=ba||desk?'T':S.tr.hand==='rh'?'R':'L';svg.style.width=svg.dataset.base*zoomOf(svg.dataset.z)+'px';
+  if(!isMel()&&!ba){if(ctl)ctl.remove();return;}
+  if(!ctl){
+    ctl=document.createElement('div');ctl.className='kbctl';host.prepend(ctl);
+    ctl.innerHTML=`<span>${t('kz')}</span><button type="button" class="btn alt sq" data-kz="-" aria-label="${t('kz_out')}" title="${t('kz_out')}">−</button><button type="button" class="btn alt sq" data-kz="+" aria-label="${t('kz_in')}" title="${t('kz_in')}">+</button><button type="button" class="btn alt" data-kz="fit">${t(ba?'ba_fit':'kz_fit')}</button>`;
+    ctl.querySelectorAll('[data-kz]').forEach(b=>b.onclick=()=>{const k=b.dataset.kz,q=$('#trKb .kbwrap'),r=q.getBoundingClientRect();
+      if(k==='fit'){TR.zMan=false;kbFit();}else zoomAt(q,k==='+'?1.15:1/1.15,r.left+r.width/2,r.top+r.height/2);});
+  }
+  kbFit();
+}
+function kbFit(){
+  const w=$('#trKb .kbwrap'),svg=w&&w.querySelector('svg.kb'),f=MEL.frag,ba=isBA()&&TR.q&&TR.q.ba;if(!(isMel()&&f||ba)||!svg||!w.clientHeight)return;
+  melStrip();
+  let bs;
+  if(ba){   // the rows of the exercise and one more on each side; the row of C (with the dimple) is always seen
+    const pcs=new Set([0]);TR.q.ev.forEach(e=>{if(e.bass)pcs.add(e.bass.pc);if(e.ch)pcs.add(e.ch.pc);});
+    const rows=TR.api.btns.filter(b=>b.type==='O'&&b.i>=5&&b.i<=16&&pcs.has(b.pc)).map(b=>b.i),a=Math.min(...rows)-1,z=Math.max(...rows)+1;
+    bs=TR.api.btns.filter(b=>b.i>=a&&b.i<=z);
+  }else{
+    const ms=f.notes.map(n=>n.m);let lo=earOn()?55:Math.min(...ms)-2,hi=earOn()?76:Math.max(...ms)+2;
+    while(hi-lo<12){lo--;hi++;}
+    bs=TR.api.btns.filter(b=>b.m>=lo&&b.m<=hi);
+  }
+  if(!bs.length)return;
+  const box=()=>{const R=bs.map(b=>b.el.getBoundingClientRect());return{l:Math.min(...R.map(r=>r.left)),r:Math.max(...R.map(r=>r.right)),t:Math.min(...R.map(r=>r.top)),b:Math.max(...R.map(r=>r.bottom)),
+    k:R.map(r=>Math.min(r.width,r.height)).sort((a,b)=>a-b)[R.length>>1]};};
+  if(svg.dataset.z==='T'&&!TR.zMan){const q=box();   // buttons no larger than 72 px
+    const z=Math.min((w.clientHeight-24)/(q.b-q.t),(w.clientWidth-24)/(q.r-q.l),(ba?54:72)/q.k);
+    setZoom('T',zoomOf('T')*(ba?Math.max(z,34/q.k):z));}
+  const q=box(),r=w.getBoundingClientRect();
+  w.scrollTop+=ba&&q.b-q.t<=w.clientHeight-16?q.t-r.top-8:(q.t+q.b)/2-(r.top+r.height/2);w.scrollLeft+=(q.l+q.r)/2-(r.left+r.width/2);
+}
+let kbRz=0;addEventListener('resize',()=>{clearTimeout(kbRz);kbRz=setTimeout(()=>{if(isMel()&&!MEL.run||isBA()&&!TR.n&&!TR.wrong)kbTune();},150);});
 const kbOf=e=>e.target&&e.target.closest?e.target.closest('.kbwrap'):null;
 document.addEventListener('wheel',e=>{if(!e.ctrlKey)return;const w=kbOf(e);if(!w)return;e.preventDefault();zoomAt(w,Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*0.004),e.clientX,e.clientY);},{passive:false});
 let gS=1;document.addEventListener('gesturestart',e=>{if(kbOf(e)){e.preventDefault();gS=1;}});
