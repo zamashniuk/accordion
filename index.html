@@ -130,6 +130,10 @@ main{max-width:1180px;margin:0 auto;padding:20px;width:100%}
 .meter:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.4}
 .meter i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);left:50%;opacity:0;transition:left .08s}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:var(--muted);width:100%}
+#upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;max-width:calc(100vw - 24px);width:max-content;background:#1F1B17;color:#FBFAF7;border-radius:20px;padding:10px 12px 10px 18px;box-shadow:0 10px 30px rgba(31,27,23,.3);font-weight:600}
+#upd[hidden]{display:none}
+#upd #updNo{background:transparent;color:#FBFAF7}
+@media(max-width:480px){#upd span{flex:1 0 100%;text-align:center}}
 /* variant B layout: side navigation */
 body[data-theme=b] header h1{font-size:24px}
 body[data-theme=b] .card,body[data-theme=b] .toolbar,body[data-theme=b] .kbwrap{border-radius:10px}
@@ -622,6 +626,7 @@ nav button{font-family:var(--fb);font-weight:700}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
+<meta name="app-version" content="30.11.2026, cb8f">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-title" content="Акордеон">
@@ -807,7 +812,8 @@ nav button{font-family:var(--fb);font-weight:700}
 </section>
 
 </main>
-<footer data-i18n="foot"></footer>
+<footer><span data-i18n="foot"></span><span id="ver"></span></footer>
+<div id="upd" role="status" hidden><span data-i18n="upd_t"></span><button type="button" class="btn gold" id="updGo" data-i18n="upd_go"></button><button type="button" class="btn" id="updNo" data-i18n="upd_no"></button></div>
 
 <script>
 'use strict';
@@ -936,7 +942,7 @@ function makeAC(){
 }
 function ensureAudio(){
   if(!makeAC())return false;
-  if(AC.state==='suspended')AC.resume().catch(()=>{});
+  if(AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{});   // also 'interrupted': Safari, after a call or Siri
   return true;
 }
 /* recorded accordion samples (audio/semply.json + audio/nXXX.mp3); falls back to the synth when they are not available */
@@ -1337,7 +1343,7 @@ function rhPool(){const L=[[60,71,1],[60,71,0],[48,83,1],[48,83,0],[43,88,0]][S.
 function lhQuestion(){const lv=S.tr.level,all=[...Array(12).keys()];if(earL())return{type:'O',pc:pick(EARL[lv-1]||all)};if(lv===1)return{type:'O',pc:pick(all)};if(lv===2)return{type:pick(['O','D']),pc:pick(all)};if(lv===3)return{type:pick(['M','m']),pc:pick(COMMON)};return{type:pick(['M','m','7']),pc:pick(all)};}
 const qKey=q=>q.ba?'B'+q.ba.id:q.mel?'M'+q.mel.id:S.tr.hand==='rh'?'r'+q.m:'l'+q.type+q.pc;
 function drawTrKb(){
-  const opts={labels:'none',only:TR.showLab?(b=>TR.showLab.has(keyOf(b))):null,onDown:trPress};
+  const lab=TR.showLab,opts={labels:'none',only:lab?(b=>lab.has(keyOf(b))):null,onDown:trPress};   // lab: a key may still move after the hint is over
   TR.api=S.tr.hand==='rh'?renderRH($('#trKb'),opts):renderLH($('#trKb'),opts);
   if(TR.uB&&TR.q)hintBtns().forEach(b=>b.el.classList.add('hint'));
   kbTune();
@@ -1354,7 +1360,7 @@ function nextQ(){
   TR.api&&TR.api.clear(['hint']);
   if(isMel()){TR.kbPeek=false;melLayout();melReset(q.mel);}
   renderQ();$('#trFb').textContent='';$('#trFb').className='fb';kbTune();
-  if(S.tr.auto||earOn())trListen();
+  if((S.tr.auto||earOn())&&!TR.away&&!document.hidden)trListen();   // a late timer must not play the next task after the trainer was left
 }
 function qText(q){if(S.tr.hand==='rh')return full(q.m);const r=nm(q.pc,KEYFLAT(q.pc));return fmt(t('tq_'+q.type),{r});}
 function renderQ(){
@@ -1506,7 +1512,7 @@ function trFinish(){
   const tri=isBA()&&TR.bm.n>0;   // the trial mode: no score, no record
   if(!tri&&(BEST[bk]==null||TR.ok>BEST[bk])){BEST[bk]=TR.ok;saveBest();}
   const weak=Object.keys(TR.miss).sort((a,b)=>TR.miss[b]-TR.miss[a]).slice(0,5).map(k=>{if(k[0]==='r')return full(+k.slice(1));const ty=k[1],pc=+k.slice(2);if(earL()||(isBA()&&ty==='O'))return fmt(t('ear_bas'),{r:nm(pc,KEYFLAT(pc))});return fmt(t('tq_'+ty),{r:nm(pc,KEYFLAT(pc))});});
-  $('#trPlay').hidden=true;const s=$('#trSum');s.hidden=false;
+  $('#trPlay').hidden=true;const s=$('#trSum');s.hidden=false;updShow();
   if(tri){s.innerHTML=`<h3>${t('tr_done')}</h3><p>${fmt(t('ba_sum'),{n:TR.bm.n,len:TR.len,w:TR.bm.w,u:TR.bm.u})}</p><p class="small">${fmt(t('tr_time'),{s:secs})}</p><button class="btn gold" id="trAgain2">${t('tr_again')}</button>`;$('#trAgain2').onclick=trNew;return;}
   s.innerHTML=`<h3>${t('tr_done')}</h3><p class="bignote" style="font-size:30px">${fmt(t('tr_res'),{a:TR.ok,len:TR.len})}</p><p class="small">${fmt(t('tr_time'),{s:secs})} · ${t('tr_best')}: ${BEST[bk]}/${TR.len}</p><p class="small"><b>${t('tr_weak')}</b> ${weak.length?weak.join(', '):t('tr_none')}</p><button class="btn gold" id="trAgain2">${t('tr_again')}</button>`;
   $('#trAgain2').onclick=trNew;
@@ -1541,7 +1547,7 @@ function fillTrSelects(){
 function melSyncCtl(){$('#melBpm').value=S.tr.bpm;$('#melBpmV').textContent=S.tr.bpm;$('#melClick').checked=S.tr.metro;$('#melVol').value=S.tr.metroVol||1;$('#melVol').disabled=!S.tr.metro;$('#melVolV').textContent=Math.round((S.tr.metroVol||1)*100)+' %';const a=S.tr.micAdj||0;$('#melLag').value=a;$('#melLagV').textContent=(a>0?'+':'')+a+' '+t('ms')+(MEL.loop&&MEL.loopSrc?' · '+fmt(t('lag_auto'),{n:Math.round(MEL.loop*1000)}):'');}
 
 /* ---------------- microphone: pitch by ear ---------------- */
-const MIC={learn:null,busy:false,err:null,on:false,stream:null,an:null,buf:null,timer:null,cand:null,cnt:0,sil:0,judged:null};
+const MIC={why:'mic_err',ask:null,back:null,learn:null,busy:false,err:null,on:false,stream:null,an:null,buf:null,timer:null,cand:null,cnt:0,sil:0,judged:null};
 function micAllowed(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('microphone'))return false;return true;}catch(e){return true;}}
 // YIN-style period detection on the time signal
 function detectPitch(x,sr){
@@ -1586,16 +1592,37 @@ function detectBass(x,sr){
   while(f>=freq(47.5))f/=2;while(f<freq(35.5))f*=2;   // report inside one fixed octave: only the pitch class matters for basses
   return{f,rms};
 }
-async function micStart(){
-  if(!ensureAudio())return;
-  try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
-  catch(e){$('#micMsg').textContent=t('mic_err');return;}
-  const src=AC.createMediaStreamSource(MIC.stream);MIC.an=AC.createAnalyser();MIC.an.fftSize=4096;src.connect(MIC.an);MIC.src=src;
-  MIC.buf=new Float32Array(4096);MD_CAL();MD_RESET();MIC.on=true;MIC.cand=null;MIC.cnt=0;MIC.judged=null;
-  MIC.err=null;drawSw();
-  MIC.timer=setInterval(micTick,25);$('#micBtn').textContent=t('mic_off');$('#micMsg').textContent=t(isMel()?(earEnd()?'ear_micmsg':melFreeM()?'mel_micmsg_f':'mel_micmsg'):isBA()?'ba_tips':'mic_wait');
+/* the screen stays on while the microphone listens: nobody touches the phone while playing. Not every browser can do it, and it may be refused (low battery).
+   A hidden page loses the lock; the microphone is then off too and asks for it again when it is back on */
+let WL=null;
+async function awake(on){
+  if(!on){const w=WL;WL=null;if(w&&w.release)w.release().catch(()=>{});return;}
+  if(WL||!navigator.wakeLock)return;
+  const me=WL={};
+  try{const w=await navigator.wakeLock.request('screen');
+    if(WL!==me){w.release().catch(()=>{});return;}   // the microphone was switched off in the meantime
+    WL=w;
+  }catch(e){if(WL===me)WL=null;}
 }
+/* one request at a time: a second stream would replace the first one, which then could not be switched off. Returns 'ok', 'err' or 'off' (cancelled by micStop) */
+async function micStart(){
+  if(MIC.on)return'ok';if(MIC.ask)return'off';
+  MIC.why='mic_err';if(!ensureAudio())return'err';
+  const ask=MIC.ask={};let st=null,src=null;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(MIC.ask===ask)src=AC.createMediaStreamSource(st);}
+  catch(e){if(st)st.getTracks().forEach(x=>x.stop());if(MIC.ask!==ask)return'off';MIC.ask=null;MIC.why=micWhy(e);$('#micMsg').textContent=t(MIC.why);drawSw();return'err';}
+  if(MIC.ask!==ask){st.getTracks().forEach(x=>x.stop());return'off';}
+  st.getTracks().forEach(x=>{x.onended=()=>{if(MIC.stream===st)micLost();};});   // not called by stop(): unplugged or switched off by the system
+  MIC.ask=null;MIC.stream=st;MIC.an=AC.createAnalyser();MIC.an.fftSize=4096;src.connect(MIC.an);MIC.src=src;
+  MIC.buf=new Float32Array(4096);MD_CAL();MD_RESET();MIC.on=true;MIC.cand=null;MIC.cnt=0;MIC.judged=null;
+  MIC.err=null;drawSw();awake(true);
+  MIC.timer=setInterval(micTick,25);$('#micBtn').textContent=t('mic_off');$('#micMsg').textContent=t(isMel()?(earEnd()?'ear_micmsg':melFreeM()?'mel_micmsg_f':'mel_micmsg'):isBA()?'ba_tips':'mic_wait');
+  return'ok';
+}
+const micWhy=e=>{const n=e&&e.name;return n==='NotFoundError'||n==='OverconstrainedError'?'mic_none':n==='NotReadableError'||n==='AbortError'?'mic_used':'mic_err';};
+function micLost(){const k=MIC.learn||'tr';micStop();MIC.why='mic_lost';MIC.err=k;$('#micMsg').textContent=t('mic_lost');drawSw();}
 function micStop(){
+  MIC.ask=MIC.back=null;awake(false);
   if(MEL.run){melAbort();melRenderPanel();}
   if(MIC.timer)clearInterval(MIC.timer);MIC.timer=null;
   if(MIC.stream)MIC.stream.getTracks().forEach(x=>x.stop());try{MIC.src&&MIC.src.disconnect();}catch(e){}
@@ -1618,6 +1645,7 @@ function micHear(lh){
 }
 function micTick(){
   if(!MIC.on)return;
+  if(document.hidden){micHide();return;}   // allowed only after the page had been hidden
   if(MIC.learn){learnTick();return;}
   if(isBA()){bamTick();return;}
   if(isMel()){melMicTick();return;}
@@ -1652,22 +1680,38 @@ function drawSw(){
   $$('[data-isw]').forEach(b=>{
     const k=b.dataset.isw,ba=k==='tr'&&isBA(),can=can0,on=k==='tr'?S.tr.input==='mic':MIC.learn===k;
     b.classList.toggle('on',on);b.disabled=!can||MIC.busy;b.querySelector('.iswt').textContent=t(on?'sw_scr':'sw_own');
-    b.nextElementSibling.textContent=t(!can?'mic_na':MIC.err===k?'mic_err':!on?(ba?'ba_swoff':'sw_off'):k==='tr'?(MIC.on?(ba?'ba_swon':'sw_on'):'sw_need'):k==='rh'&&S.rh==='p'?'sw_p':'sw_'+k);
+    b.nextElementSibling.textContent=t(!can?'mic_na':MIC.err===k?MIC.why:!on?(ba?'ba_swoff':'sw_off'):k==='tr'?(MIC.on?(ba?'ba_swon':'sw_on'):'sw_need'):k==='rh'&&S.rh==='p'?'sw_p':'sw_'+k);
   });
 }
 async function swClick(k){
   if(MIC.busy)return;MIC.err=null;
   const on=k==='tr'?S.tr.input!=='mic':MIC.learn!==k;
-  if(MIC.on)micStop();
+  if(MIC.on||MIC.ask)micStop();
   if(k==='tr')setInput(on?'mic':'screen');
-  if(on){
-    MIC.busy=true;drawSw();await micStart();MIC.busy=false;
-    if(!MIC.on){if(k==='tr')setInput('screen');MIC.err=k;}   // no permission: back to the screen
-    else if(!$('#tab-'+k).classList.contains('on')||(k==='tr'&&S.tr.input!=='mic'))micStop();   // left while the browser was asking for permission
-    else if(k!=='tr')MIC.learn=k;
-  }
+  if(on)await micOpen(k);
   drawSw();
 }
+async function micOpen(k,back){   // k: the section; back: again after the page was hidden
+  MIC.busy=true;drawSw();const r=await micStart();MIC.busy=false;
+  if(r==='err'){if(k==='tr'&&!back)setInput('screen');MIC.err=k;}   // no permission: back to the screen
+  else if(MIC.on&&(!$('#tab-'+k).classList.contains('on')||(k==='tr'&&S.tr.input!=='mic')))micStop();   // left while the browser was asking for permission
+  else if(MIC.on&&k!=='tr')MIC.learn=k;
+  drawSw();
+}
+/* nothing goes on sounding after the trainer is left or the page is hidden. The free tempo has no sound of its own and can be continued */
+function trQuiet(){
+  baStop();
+  if(isMel()){if(MEL.run&&!melFreeM()&&!earEnd()){melAbort();melRenderPanel();}else if(MEL.lis.length)melStopListen();}
+  earStopSeq();
+}
+/* the microphone works only while the page is seen (a phone screen may go off while the hands are on the accordion), then it is switched on again by itself */
+function micHide(){if(!MIC.on)return;const k=MIC.learn||'tr';micStop();MIC.back=k;}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){trQuiet();[...voices.keys()].forEach(noteOff);micHide();return;}
+  if(AC&&AC.state==='interrupted')ensureAudio();
+  const k=MIC.back;MIC.back=null;
+  if(k&&!MIC.on&&!MIC.busy&&$('#tab-'+k).classList.contains('on')&&(k!=='tr'||S.tr.input==='mic'))micOpen(k,true);
+});
 function micJudge(n){
   const q=TR.q,btns=TR.api.btns;
   if(S.tr.hand==='rh'){const ok=S.tr.anyOct?pcOf(n)===pcOf(q.m):n===q.m;trAnswer(ok,full(n),btns.filter(b=>b.m===n),true);}
@@ -2031,7 +2075,7 @@ function melRoundSummary(){
   const R=TR.mres,avg=k=>{const v=R.map(x=>x[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;};
   const secs=Math.round((performance.now()-TR.start)/1000),bk=bestKey(),tot=avg('total');
   if(BEST[bk]==null||tot>BEST[bk]){BEST[bk]=tot;saveBest();}
-  $('#trPlay').hidden=true;const s=$('#trSum');s.hidden=false;
+  $('#trPlay').hidden=true;const s=$('#trSum');s.hidden=false;updShow();
   s.innerHTML=`<h3>${t('tr_done')}</h3><p class="bignote" style="font-size:30px">${fmt(t('mel_avg'),{a:tot})}</p><p class="small">${t('mel_pitch')}: ${avg('pitch')}%${avg('rhythm')!=null?` · ${t('mel_rhythm')}: ${avg('rhythm')}%`:''}</p><p class="small">${fmt(t('tr_res'),{a:TR.ok,len:TR.len})}</p><p class="small">${fmt(t('tr_time'),{s:secs})} · ${t('tr_best')}: ${BEST[bk]}%</p><button class="btn gold" id="trAgain2">${t('tr_again')}</button>`;
   $('#trAgain2').onclick=trNew;
 }
@@ -2573,11 +2617,17 @@ ba_startm:'Read the notes from left to right and play them on your instrument. T
 ba_heard:'Heard: {x}. Try again.',ba_unsure:'The app could not make out the sound. Play it again, a little longer.',ba_rel:'Release the button before the next sound.',
 ba_donem:'Exercise complete!',ba_sum:'Trial mode: the app accepted {n} of {len} through the microphone. Another sound heard: {w}. Not clear: {u}. If you played correctly, these are its mistakes, so the result and the record are not saved.'});
 
+Object.assign(T.uk,{mic_none:'Мікрофон не знайдено. Під’єднайте його й спробуйте ще раз.',mic_used:'Не вдалося ввімкнути мікрофон. Можливо, ним користується інша програма. Закрийте її й спробуйте ще раз.',
+mic_lost:'Мікрофон від’єднався або його вимкнено. Перевірте його й увімкніть знову.',ver:'Версія {v}',upd_t:'Є нова версія тренажера.',upd_go:'Оновити',upd_no:'Пізніше'});
+Object.assign(T.en,{mic_none:'No microphone was found. Connect one and try again.',mic_used:'The microphone could not be turned on. Another program may be using it. Close that program and try again.',
+mic_lost:'The microphone was disconnected or turned off. Check it and turn it on again.',ver:'Version {v}',upd_t:'A new version is ready.',upd_go:'Update',upd_no:'Later'});
+
 /* ---------------- UI wiring ---------------- */
 function fillSel(sel,opts,val){const el=$(sel);el.innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');el.value=val;}
 function applyI18n(){
   document.documentElement.lang=S.lang;document.title=t('title');
   $$('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  const ver=$('meta[name=app-version]');$('#ver').textContent=ver?' · '+fmt(t('ver'),{v:ver.content}):'';   // added by tools/build_site.py and build_offline.py
   fillSel('#selNames',[['do',t('n_do')],['abc',t('n_abc')]],S.names);
   fillSel('#selAcc',[['s',t('a_s')],['f',t('a_f')]],S.flats?'f':'s');
   fillSel('#selInst',[['3',t('r_i3')],['5',t('r_i5')],['p',t('r_ip')]],S.rh);
@@ -2588,7 +2638,23 @@ function applyI18n(){
   if(micAllowed())$$('[data-i18n=h3]').forEach(e=>e.textContent+=t('h3m'));
 }
 function renderAll(){applyI18n();heroArt();heroSpot();trChips();drawRHTab();drawLHTab();drawTrKb();renderQ();}
-function showTab(id){if(id!=='tr')baStop();if(MIC.learn&&MIC.learn!==id)micStop();MIC.err=null;drawSw();const was=$('.tab.on');if(was&&was.id!=='tab-'+id)scrollTo(0,0);$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));if(id==='tr')kbTune();try{history.replaceState(null,'','#'+id)}catch(e){}}
+function showTab(id){
+  const was=$('.tab.on'),out=was&&was.id!=='tab-'+id;TR.away=id!=='tr'&&(TR.away||!!was&&was.id==='tab-tr');
+  if(out){if(was.id==='tab-tr')trQuiet();if(MIC.on||MIC.ask)micStop();}
+  MIC.err=null;drawSw();if(out)scrollTo(0,0);$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));if(id==='tr')kbTune();try{history.replaceState(null,'','#'+id)}catch(e){}updShow();}
+/* a new version: the service worker has already saved it, the open page is still the old one. The notice is not shown in the middle of an exercise */
+let UPD=false;
+function updShow(){$('#upd').hidden=!UPD||($('#tab-tr').classList.contains('on')&&$('#trSum').hidden&&!!(TR.n||TR.wrong||TR.baLis||MEL.run));}
+(function(){
+  $('#updGo').onclick=()=>location.reload();
+  $('#updNo').onclick=()=>{UPD=false;updShow();};
+  document.addEventListener('pointerdown',e=>{if(UPD&&e.target.closest&&e.target.closest('#tab-tr'))$('#upd').hidden=true;},true);
+  if(!('serviceWorker' in navigator)||!navigator.serviceWorker)return;
+  const sw=navigator.serviceWorker;let old=!!sw.controller,at=Date.now();
+  sw.addEventListener('controllerchange',()=>{if(old){UPD=true;updShow();}old=true;});   // the first installation is not an update
+  document.addEventListener('visibilitychange',()=>{   // an installed trainer may stay open for days
+    if(document.hidden||Date.now()-at<36e5)return;at=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});});
+})();
 
 $('#selLang').value=S.lang;$('#chkSound').checked=S.sound;$('#rngVol').value=S.vol;$('#chkSame').checked=S.dup;$('#chkDupL').checked=S.dup;$('#rngZoom').value=S.zoom;$('#rngZoomL').value=S.zoomL;
 $('#chkC4').checked=S.c4;$('#chkMarks').checked=S.marks;
@@ -2632,7 +2698,7 @@ $('#earRhy').onchange=e=>{S.tr.earRhy=e.target.checked;saveS();melRedraw();};
 $('#trHint').onclick=trHint;$('#trLab').onclick=trLab;$('#trListen').onclick=trListen;$('#trRestart').onclick=trNew;
 $('#chkC4').onchange=e=>{S.c4=e.target.checked;saveS();drawRHTab();if(S.tr.hand==='rh')drawTrKb();};
 $('#chkMarks').onchange=e=>{S.marks=e.target.checked;saveS();drawLHTab();if(S.tr.hand==='lh')drawTrKb();};
-function setInput(v){S.tr.input=v;if(v!=='mic'&&MIC.on)micStop();saveS();fillTrSelects();trNew();}
+function setInput(v){S.tr.input=v;if(v!=='mic'&&(MIC.on||MIC.ask))micStop();saveS();fillTrSelects();trNew();}
 $$('[data-isw]').forEach(b=>b.onclick=()=>swClick(b.dataset.isw));
 $('#micBtn').onclick=()=>{MIC.on?micStop():micStart();};
 $('#micOct').onchange=e=>{S.tr.anyOct=e.target.checked;saveS();};
@@ -2764,6 +2830,7 @@ function startTrainer(h){
 $$('[data-train]').forEach(b=>b.onclick=()=>startTrainer(b.dataset.train));
 /* start page: "on your own instrument" / "on the site's instruments" open the trainer with the answer mode set */
 function startWay(w){
+  TR.away=false;
   setInput(w==='mic'?'mic':'screen');
   showTab('tr');scrollTo({top:0});
   const tb=$('#tab-tr .isw');if(tb){tb.classList.remove('callout');void tb.offsetWidth;tb.classList.add('callout');}
