@@ -626,7 +626,7 @@ nav button{font-family:var(--fb);font-weight:700}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
-<meta name="app-version" content="30.11.2026, cb8f">
+<meta name="app-version" content="30.11.2026, c425">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-title" content="Акордеон">
@@ -938,6 +938,7 @@ function makeAC(){
   if(AC)return true;
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
   AC=new C();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=S.vol*0.45;master.connect(comp);comp.connect(AC.destination);
+  AC.addEventListener('statechange',lateFlush);
   return true;
 }
 function ensureAudio(){
@@ -945,6 +946,12 @@ function ensureAudio(){
   if(AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{});   // also 'interrupted': Safari, after a call or Siri
   return true;
 }
+/* Safari on the iPhone does not let the beginning of a touch (pointerdown, where the keys play) turn the sound on, only its end or a click */
+['touchend','pointerup','click','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(AC&&AC.state!=='running')ensureAudio();},{capture:true,passive:true}));
+/* a key released before the sound is on: it sounds shortly as soon as the sound is on, but not if that takes too long */
+let LATE=[];
+function lateDrop(){const a=LATE;LATE=[];a.forEach(noteOff);}
+function lateFlush(){if(AC.state!=='running')return;const a=LATE;LATE=[];setTimeout(()=>a.forEach(noteOff),350);}
 /* recorded accordion samples (audio/semply.json + audio/nXXX.mp3); falls back to the synth when they are not available */
 const SAMPLES={buf:{},ready:false,maxShift:13};   // samples cover MIDI 53..93, the button keyboards need 40..103
 const BASS={buf:{},ready:false};   // recorded left-hand basses (one sound per pitch, MIDI 36..47), shared by the fundamental and counter-bass rows
@@ -1003,11 +1010,15 @@ function noteOn(m,pool){
 }
 function noteOff(id){
   const v=voices.get(id);if(!v)return;voices.delete(id);synthOff=performance.now();
+  if(AC.state!=='running'){v.g.disconnect();v.oscs.forEach(o=>{try{o.stop()}catch(e){}});return;}   // the sound is off: its end must not click when it is turned on
   const t0=AC.currentTime;v.g.gain.cancelScheduledValues(t0);v.g.gain.setValueAtTime(v.g.gain.value,t0);v.g.gain.linearRampToValueAtTime(0,t0+0.09);
   v.oscs.forEach(o=>{try{o.stop(t0+0.12)}catch(e){}});
 }
 function playNotes(notes,ms,pool){const ids=notes.map(m=>noteOn(m,pool)).filter(Boolean);setTimeout(()=>ids.forEach(noteOff),ms||700);}
-function holdNotes(notes,pool){const ids=notes.map(m=>noteOn(m,pool)).filter(Boolean);return()=>ids.forEach(noteOff);}
+function holdNotes(notes,pool){
+  lateDrop();const ids=notes.map(m=>noteOn(m,pool)).filter(Boolean);
+  return()=>{if(ids.length&&AC.state!=='running'&&!document.hidden){LATE=ids;setTimeout(()=>{if(LATE===ids)lateDrop();},1000);}else ids.forEach(noteOff);};
+}
 
 /* ---------------- press binding ---------------- */
 function bindPress(el,onDown,onUp){
