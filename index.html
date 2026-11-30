@@ -360,6 +360,12 @@ nav button{font-family:var(--fb);font-weight:700}
 #tab-rh .bignote,#tab-lh .bignote{font-size:40px;font-weight:600;letter-spacing:-.03em;margin:2px 0 4px;display:inline-block}
 #tab-rh .bignote.pop,#tab-lh .bignote.pop{animation:pop .35s ease}
 #lhKind.chord{font:700 32px/1.1 var(--fh)}   /* chord signs M, m, 7 */
+#rhStaff.blank line{opacity:.3}
+@media(min-width:881px){#rhStaff.blank{display:none}}
+@media(max-width:880px){   /* the card keeps its height: the keyboard below must not move under the finger. The line of #lhKind is as high as a chord sign */
+  #rhFull:empty:before{content:'\00a0'}
+  #lhKind{min-height:35.2px;display:flex;align-items:flex-end}
+}
 #rhStaff:not(:empty){background:var(--cream);border-radius:16px;padding:6px 8px;margin-top:10px;color:var(--ink)}
 #tab-rh .legend,#tab-lh .legend{color:var(--cream)}
 /* trainer feedback */
@@ -375,6 +381,7 @@ nav button{font-family:var(--fb);font-weight:700}
 @media(max-width:560px){
   .pagehead{display:none}
   #tab-rh .bignote,#tab-lh .bignote{font-size:26px}
+  #lhKind{min-height:26.4px}
   #lhKind.chord{font-size:24px}
   #rhStaff:not(:empty){margin-top:0;padding:2px 4px}
 }
@@ -614,6 +621,23 @@ nav button{font-family:var(--fb);font-weight:700}
 .earq{display:flex;align-items:center;justify-content:center;min-height:96px}
 .earq .qbox2{width:64px;height:64px;border:2px dashed #9C9183;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 30px Unbounded,system-ui,sans-serif;color:#7A6F61;background:#F1ECE3}
 .earq.rev{animation:earpop .35s ease}
+/* phones: the keyboard is below the task and must not move under the finger: two lines for the answer, room for the numbers of the score,
+   by ear the note is shown next to its name in the place of the question mark */
+@media(max-width:880px){
+  body:not(.melmode) .score b{display:inline-block;min-width:2.4ch}
+  body:not(.melmode) #trBest{min-width:5.6ch}
+  body:not(.melmode) .score b:empty:before{content:'\00a0'}
+  .earq{height:158px;min-height:0}
+  .earq.rev>div{display:flex;align-items:center;justify-content:center;gap:12px}
+  .earq.rev .staff{width:clamp(120px,calc(100vw - 205px),180px)!important;flex:none}
+  .earq.rev .cap{display:none}
+  .earq.rev .staff+.qname{font-size:20px;line-height:1.2}
+}
+@media(max-width:560px){body:not(.melmode) #trFb{min-height:45px}}
+@media(max-width:480px){
+  .earq.rev .staff+.qname{font-size:16px}
+  .earq.rev .qname:only-child{font-size:28px;line-height:1.2}
+}
 @keyframes earpop{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
 .earbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
 .melctl .earbtns{justify-content:flex-start;margin:0}
@@ -626,7 +650,7 @@ nav button{font-family:var(--fb);font-weight:700}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Unbounded";font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
-<meta name="app-version" content="30.11.2026, c425">
+<meta name="app-version" content="30.11.2026, 775d">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-title" content="Акордеон">
@@ -1271,6 +1295,10 @@ function staffSVG(m,flats){
   return s;
 }
 
+/* phones: before the first note the card already has an empty staff of the same size, so the keyboard below does not move (wide screens: hidden) */
+function rhBlank(){let s='<svg class="staff" viewBox="0 0 260 228" style="width:100%;max-width:300px" aria-hidden="true">';for(let k=0;k<5;k++)s+=`<line x1="10" x2="250" y1="${166-k*14}" y2="${166-k*14}"/>`;
+  $('#rhStaff').innerHTML=s+'</svg>';$('#rhStaff').classList.add('blank');}
+
 /* ---------------- left hand ---------------- */
 function lhButtons(){
   const out=[];
@@ -1336,7 +1364,7 @@ let lastRH=null;
 function showRH(b,silent){
   lastRH={m:b.m,row:b.row};
   $('#rhNote').textContent=nm(b.m);$('#rhFull').textContent=full(b.m);
-  $('#rhStaff').innerHTML=staffSVG(b.m);
+  $('#rhStaff').innerHTML=staffSVG(b.m);$('#rhStaff').classList.remove('blank');
   $('#rhMeta').textContent=(b.row&&S.rh!=='p'?`${t('r_row')}: ${b.row} · `:'')+`${freq(b.m).toFixed(1)} Hz`;
 }
 
@@ -2674,7 +2702,7 @@ $('#selNames').onchange=e=>{S.names=e.target.value;saveS();renderAll();};
 $('#selAcc').onchange=e=>{S.flats=e.target.value==='f';saveS();renderAll();};
 $('#chkSound').onchange=e=>{S.sound=e.target.checked;saveS();};
 $('#rngVol').oninput=e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol*0.45;saveS();};
-function setInst(v){S.rh=v;$('#rhNote').dataset.ph=t(v==='p'?'ph_press_p':'ph_press');$('#selInst').value=v;lastRH=null;$('#rhNote').textContent='';$('#rhFull').textContent='';$('#rhStaff').innerHTML='';$('#rhMeta').textContent='';saveS();drawRHTab();fillTrSelects();if(S.tr.hand==='rh'){drawTrKb();trNew();}}
+function setInst(v){S.rh=v;$('#rhNote').dataset.ph=t(v==='p'?'ph_press_p':'ph_press');$('#selInst').value=v;lastRH=null;$('#rhNote').textContent='';$('#rhFull').textContent='';rhBlank();$('#rhMeta').textContent='';saveS();drawRHTab();fillTrSelects();if(S.tr.hand==='rh'){drawTrKb();trNew();}}
 $('#selInst').onchange=e=>setInst(e.target.value);
 function setView(v){S.view=v;$('#selView').value=v;$('#trView').value=v;saveS();drawRHTab();if(S.tr.hand==='rh')drawTrKb();}
 $('#selView').onchange=e=>setView(e.target.value);$('#trView').onchange=e=>setView(e.target.value);
@@ -2929,7 +2957,7 @@ function descInit(){
   set(S.desc==null?wide:S.desc);
   ds.forEach(d=>d.querySelector('summary').addEventListener('click',()=>{S.desc=!d.open;saveS();setTimeout(()=>set(S.desc),0);}));
 }
-descInit();
+descInit();rhBlank();
 renderAll();trNew();markChk();
 const h0=location.hash.slice(1);showTab(['home','rh','lh','tr'].includes(h0)?h0:'home');
 loadSamples();
